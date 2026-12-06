@@ -15,20 +15,34 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.0] - 2026-12-06
+
 ### Added
 - AI review: review your local changes or a pull/merge request with your own
-  Claude Code CLI and see the findings as inline comments in the diff
+  Claude Code or Codex CLI and see the findings as inline comments in the diff
+- AI review tab in pull/merge requests: pick the model, follow the progress,
+  and see each finding next to the code it points at; click it to jump to
+  the file
 - AI review drafts can be edited or dropped before posting, and are posted
   together as comments, never as an approval; an automatic posting mode
   is available
+- Automatic AI review: Glance can review pull/merge requests on its own,
+  either the ones where your review is requested or all open ones in the
+  repositories you choose, with a daily limit, optional re-review after new
+  pushes and a notification when each review is done
+- Findings are written in the language of the pull/merge request and
+  translated into your app language; you choose which one to post
 - Review guidelines: a repository `.glance/review.md` and personal
   guidelines in Settings are applied to every AI review
-- AI review settings for the CLI path, model and an optional per-run cost
-  limit (no limit by default)
-- The Claude Code CLI is found automatically, including the one bundled
-  with the Claude Code extension for VS Code, Cursor or Windsurf
+- AI review settings for the CLI, its path and model, and an optional
+  per-run cost limit (no limit by default)
+- The Claude Code and Codex CLIs are found automatically, including the ones
+  bundled with VS Code, Cursor or Windsurf extensions
 - AI reviews check the surrounding code before reporting, rank findings
   by severity and use your commit messages to understand the intent
+- Pull/merge request list: a colored band shows your relation to each one
+  (author, approved, commented, review requested), the number of approvals,
+  and a marker for new commits, comments or reviews since you last opened it
 
 ### Changed
 - Updated the Git engine (gitoxide 0.90), the SSH library and other
