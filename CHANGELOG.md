@@ -18,6 +18,11 @@ Release notes management (Model A — single file):
 ## [0.90.1] - 2026-12-10
 
 ### Added
+- Reworked pull/merge request Reviews tab: human and AI reviews in one place,
+  unresolved threads first with resolved ones folded away, filters for
+  unresolved, all, mine and AI, and resolve or reopen right on each thread
+- Pull/merge requests now open on the Reviews tab, with the unresolved count
+  and AI verdict shown next to the reviewers
 - AI review cross-check: Claude Code and Codex review the same change and
   discuss each finding; every finding shows whether they agreed, disagreed
   or it was not checked
