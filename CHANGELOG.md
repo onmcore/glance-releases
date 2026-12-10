@@ -15,6 +15,41 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.1] - 2026-12-10
+
+### Added
+- AI review cross-check: Claude Code and Codex review the same change and
+  discuss each finding; every finding shows whether they agreed, disagreed
+  or it was not checked
+- Structured review guidelines with focus areas and presets, per-repository
+  guidelines, and extra instructions for a single review; the AI can also
+  read the project's own docs
+- Review tone setting, five severity levels with categories, a merge-readiness
+  summary, a severity filter, and list badges showing reviewed pull/merge
+  requests and ones due for a re-review
+- AI reviews run in the background, several at a time, with a queue
+- Re-reviews take earlier AI reviews and the pull/merge request conversation
+  into account
+- Automatic review per repository: choose review requests or all open
+  pull/merge requests, and filter by target or source branch, labels,
+  authors, size, paths, title keywords or passing CI
+- A switch on each pull/merge request to turn automatic re-review on or off
+- Automatic review can approve when nothing blocking is left, re-approves
+  after a rebase that changed nothing, and skips pull/merge requests you
+  have already approved
+- Choose the CLI and model used for automatic reviews, and see login and
+  usage-limit status
+- Fable model option for AI reviews
+- GitHub CI checks now include commit statuses
+
+### Changed
+- A manual AI review no longer signs a pull/merge request up for automatic
+  re-review; use the switch on the pull/merge request instead
+
+### Fixed
+- Automatic re-review after new pushes could be postponed indefinitely
+- Several automatic review fixes around rebases, CI waits and approvals
+
 ## [0.90.0] - 2026-12-06
 
 ### Added
