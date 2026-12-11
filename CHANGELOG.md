@@ -15,6 +15,31 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.2] - 2026-12-11
+
+### Added
+- AI re-reviews check whether earlier review threads were addressed: its own
+  addressed threads are resolved with a short reply, and other threads get a
+  fixed / still-open badge
+- Merge readiness now has four levels (ready to merge, approval recommended,
+  needs review, changes requested), and automatic approval can be limited to
+  "ready to merge" only
+- Before posting, see and exclude each thread reply and resolution that will
+  be sent; the post button counts what goes out
+- Automatic review: a running indicator in the pull/merge request list, a
+  stop button, an "automatic review on" indicator, and a setting to turn off
+  automatic thread resolution
+
+### Fixed
+- Retrying a thread whose reply was posted but resolution failed no longer
+  posts a duplicate reply
+- A temporary GitHub error while resolving threads is shown as retryable
+  instead of skipping the thread
+- Queued team review requests are no longer dropped after an update
+- Posting only thread resolutions no longer fails as an empty comment
+- "Post & approve" is only offered when the pull/merge request can actually
+  be approved
+
 ## [0.90.1] - 2026-12-10
 
 ### Added
