@@ -30,7 +30,18 @@ Release notes management (Model A — single file):
   stop button, an "automatic review on" indicator, and a setting to turn off
   automatic thread resolution
 
+### Changed
+- Smoother UI: the changes list, pull/merge request screen and timeline no
+  longer redraw or reload when nothing changed, and background fetch only
+  refreshes the app when something actually changed on the remote
+- The AI review start card no longer launches the Claude/Codex CLIs
+  repeatedly while hidden
+
 ### Fixed
+- The app could briefly freeze when regaining focus or after file changes
+- A reply being typed on a pull/merge request lost focus every minute
+- Threads from a previously opened pull/merge request or repository could
+  briefly appear on another one
 - Retrying a thread whose reply was posted but resolution failed no longer
   posts a duplicate reply
 - A temporary GitHub error while resolving threads is shown as retryable
