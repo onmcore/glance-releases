@@ -15,6 +15,24 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.3] - 2026-12-12
+
+### Changed
+- Smoother scrolling in the multi-file diff view
+- Reopening a pull/merge request shows its details instantly while it
+  refreshes in the background
+
+### Fixed
+- AI re-reviews no longer raise again a finding the pull/merge request
+  author disputed in a reply; a reply that agrees still keeps a remaining
+  serious problem in the verdict, and replies from other reviewers or bots
+  no longer settle a finding
+- AI review drafts you unchecked before posting are no longer brought back
+  by the next review
+
+### Security
+- Updated third-party dependencies, including a JSON parser security fix
+
 ## [0.90.2] - 2026-12-11
 
 ### Added
