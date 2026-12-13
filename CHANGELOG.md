@@ -15,6 +15,35 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.4] - 2026-12-13
+
+### Added
+- AI re-reviews focus on what changed: new findings are limited to lines
+  changed since the previous review, and findings about code it already
+  reviewed are folded away (critical and major ones still show). The start
+  card offers "Changes | Full" when an earlier review exists, and a chip
+  counts findings that surfaced late
+- AI reviews now report every confirmed finding; the severity floor and
+  comment cap fold extra findings instead of dropping them, and you can still
+  pick them to post
+- Auto review can default to off per repository, reviewing only the
+  pull/merge requests you switch on
+- AI reviews read the project's CLAUDE.md, AGENTS.md and CONTRIBUTING.md from
+  the target branch by default (can be turned off)
+- The pull/merge request number in the detail header opens it in the browser
+
+### Changed
+- Pull/merge request details scroll as one page, with the tab bar pinned on
+  top
+
+### Fixed
+- Pushing all tags with the libgit2 engine failed; a tag that differs on the
+  remote no longer blocks the branch push and is reported instead of being
+  silently overwritten
+- Pushing when the remote is already up to date no longer sends an empty push
+- AI review no longer posts an empty review when only unchecked findings are
+  left
+
 ## [0.90.3] - 2026-12-12
 
 ### Changed
