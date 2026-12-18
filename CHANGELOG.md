@@ -15,6 +15,39 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.5] - 2026-12-19
+
+### Added
+- AI reviews check whether each of their earlier threads was really
+  addressed (a code fix or a valid reply): addressed threads get a reply and
+  are resolved, and a blocking thread resolved without a fix is reopened.
+  Approval waits until blocking findings are settled
+- When the author only replies without pushing, a short run answers the open
+  AI threads (on by default)
+- "Include verdict and model in the posted summary" setting (on by default)
+- AI summaries in the pull/merge request conversation show merge readiness
+  as a colored strip with severity counts, inline comment count and model
+- Auto review status in the list (watching, scheduled time, running) and a
+  one-line status with controls at the top of the AI section
+- Re-reviews fold new minor findings on changed lines after a set number of
+  rounds (3 by default)
+- The review panel shows the guidelines that were sent to the AI
+
+### Changed
+- Activity and commits tabs list the newest first
+- Automatic approval follows merge readiness
+
+### Fixed
+- Auto reviews waiting for a free slot showed as "watching", and Stop or
+  turning auto review off was ignored while waiting
+- GitLab: the approve button is hidden when you can't approve, and a refused
+  approval no longer looks like a token problem
+- The refresh button overlapped the open-in-browser button, and long titles
+  wrapped in half next to the action buttons
+
+### Security
+- Updated third-party dependencies
+
 ## [0.90.4] - 2026-12-13
 
 ### Added
