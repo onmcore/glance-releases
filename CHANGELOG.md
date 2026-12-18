@@ -15,6 +15,25 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.6] - 2026-12-19
+
+### Added
+- AI tasks (preview): describe a task, let AI draft it, review and approve a
+  plan, then have AI implement it in its own worktree. Changes stay inside
+  the approved scope and are committed by Glance after you accept them.
+  Checks, self-review and opening a pull/merge request are not included yet
+- Link Jira issues (Cloud and Server/Data Center) to a task from Settings ›
+  Integrations; the issue is read once and passed to the AI as reference.
+  Other links can be attached as references
+- Role settings for AI tasks: pick the CLI, model and effort for drafting,
+  planning and implementing
+- When the author declines an AI review suggestion for now, the AI judges
+  the reason: a valid reason closes the thread, otherwise it replies asking
+  again
+- Threads the AI can't judge get one reply asking a person, marked "AI: needs
+  a human" on the thread card, in the AI review panel and in the pull/merge
+  request list
+
 ## [0.90.5] - 2026-12-19
 
 ### Added
