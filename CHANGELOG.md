@@ -15,6 +15,42 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.7] - 2026-12-23
+
+### Added
+- AI tasks now go all the way to a pull/merge request: run your build and
+  test commands, let AI review its own changes and fix blocking findings,
+  then push and open the request after you confirm
+- Chat with the AI while it works on a task, and answer its questions on
+  cards in the conversation
+- Run a task in a new worktree or in one you already have. Tasks that share
+  a folder wait for each other
+- See only the files the AI changed, and commit or undo them file by file.
+  Click a file to open its diff next to the conversation
+- AI review: an option to judge code logic only, without using build, CI or
+  test results (off by default)
+- AI review: start a scheduled auto review right away with "Run now"
+
+### Changed
+- AI tasks no longer commit on their own; you choose what to commit
+- Claude can no longer read or write secret files or the .git folder while
+  working on a task
+- AI reviews use fewer tokens
+- The auto review model list shows which model each default uses
+- AI replies to review threads use the language of the original review
+- Critical and major AI review findings are always shown, even past the
+  finding limit
+
+### Fixed
+- LFS files edited before a stash could show as unchanged after the stash
+  was popped or applied, so the edit could be left out of a commit or
+  overwritten by the next checkout
+- Staging a submodule staged its deletion instead of its new commit
+- Starting an AI task could hang in large repositories
+
+### Security
+- Updated third-party dependencies, including OpenSSL 3.5.10
+
 ## [0.90.6] - 2026-12-19
 
 ### Added
