@@ -16,21 +16,21 @@ Glance는 한 가지 집착으로 처음부터 다시 만든 Git GUI입니다 �
 
 Glance는 **지금은 개인·상업적 용도 모두 조건 없이 완전히 무료**입니다 — 평가판 타이머 없음, 기능 잠금 없음, 계정 가입 필요 없음. (향후 버전에 유료 상업 라이선스가 도입될 계획이지만, 이미 받으신 버전에는 영향이 없습니다.)
 
-혼자 개발하고 있습니다 — 본업은 C++ 게임 개발자인데, 이번엔 Rust·Tauri·Solid.js를 새로 배워가며 AI와 페어링해서 개발하고 있어요.
+혼자 개발하고 있습니다 — 본업은 C++ 게임 개발자인데, 이번엔 Rust를 새로 배워가며 AI와 페어링해서 개발하고 있어요.
 
 ### 핵심 특징
 
-- **다른 도구가 멈출 때 빠르게** — 엔터프라이즈 규모 모노레포에서 즉각 반응, [직접 확인하기](docs/manual/performance.ko.md)
+- **다른 도구가 멈출 때 빠르게** — 엔터프라이즈 규모 모노레포에서 즉각 반응, [직접 확인하기](https://onmcore.github.io/glance-releases/manual/ko.html#large)
 - **가벼운 메모리** — GB를 먹는 부류가 아닙니다
-- **Tauri 런타임** — Electron급이 아닌 작은 설치본, Windows 작업 표시줄 진행률 같은 네이티브 디테일까지
+- **네이티브 앱** — Rust로 만들고 내장 브라우저 없이 GPU로 직접 그립니다. Windows 작업 표시줄 진행률 같은 네이티브 디테일까지
 - **풍부한 Git 작업** — branch / merge / rebase / stash / cherry-pick / blame / 히스토리 시각화
-- **GitHub·GitLab 내장** — 로그인(GitHub는 Device Flow, GitLab는 브라우저에서 바로, self-hosted는 토큰) 후 Glance를 벗어나지 않고 PR/MR을 탐색·리뷰·머지 — 인라인 코멘트, 승인, CI 상태, 백그라운드 자동 새로고침까지; [Pull requests](docs/manual/workflows.ko.md#pull-requests) 참고
-- **한 번에 전체 변경 검토** — 파일을 하나씩 열 필요 없이 변경된 모든 파일이 한 스크롤에 표시되고, 단어 단위 하이라이트와 unified/split 레이아웃 지원; [스테이징 & 커밋](docs/manual/workflows.ko.md#스테이징--커밋) 참고
-- **머지하기 전에 미리 안다** — 브랜치를 머지하면 충돌이 날지 실시간 배지로 보여주고, 지금 편집 중인 파일이 동료 브랜치에서도 바뀌었으면 커밋 전에 레이더가 경고; [충돌 예보 & 레이더](docs/manual/workflows.ko.md#충돌-예보--레이더) 참고
-- **내장 충돌 해결** — merge·rebase·cherry-pick 충돌마다 뜨는 시각적인 3-way [머지 에디터](docs/manual/workflows.ko.md#충돌-해결)
-- **터미널 없는 Interactive Rebase** — 로그에서 바로 드래그해 재정렬하거나 squash, 또는 전용 에디터에서 pick/reword/fixup/drop; [Interactive Rebase](docs/manual/workflows.ko.md#interactive-rebase) 참고
-- **네이티브 Worktree, 탭으로** — 현재 작업을 건드리지 않고 다른 브랜치를 별도 폴더에 체크아웃하고, 메뉴를 뒤질 필요 없이 탭 스트립에서 바로 전환; [Worktree](docs/manual/workflows.ko.md#worktree) 참고
-- **네이티브 Git LFS, 파일 잠금까지** — 순수 Rust로 만든 클라이언트라 별도의 `git-lfs` 바이너리가 필요 없음; 파일 하나씩이 아니라 배치로 다운로드하고 인라인 미리보기 지원, 여기에 내장 파일 잠금과 [용량이 어디로 갔는지 한눈에 보여주는 저장공간 분석·원클릭 정리](docs/manual/workflows.ko.md#lfs-저장공간-정리)까지 (대부분의 Git GUI는 둘 다 CLI에 맡김); [Git LFS](docs/manual/workflows.ko.md#파일-탐색) 참고
+- **GitHub·GitLab 내장** — 로그인(GitHub는 Device Flow, GitLab는 브라우저에서 바로, self-hosted는 토큰) 후 Glance를 벗어나지 않고 PR/MR을 탐색·리뷰·머지 — 인라인 코멘트, 승인, CI 상태, 백그라운드 자동 새로고침까지; [Pull requests](https://onmcore.github.io/glance-releases/manual/ko.html#pr) 참고
+- **한 번에 전체 변경 검토** — 파일을 하나씩 열 필요 없이 변경된 모든 파일이 한 스크롤에 표시되고, 단어 단위 하이라이트와 unified/split 레이아웃 지원; [스테이징 & 커밋](https://onmcore.github.io/glance-releases/manual/ko.html#changes) 참고
+- **머지하기 전에 미리 안다** — 브랜치를 머지하면 충돌이 날지 실시간 배지로 보여주고, 지금 편집 중인 파일이 동료 브랜치에서도 바뀌었으면 커밋 전에 레이더가 경고; [충돌 예보 & 레이더](https://onmcore.github.io/glance-releases/manual/ko.html#forecast) 참고
+- **내장 충돌 해결** — merge·rebase·cherry-pick 충돌마다 뜨는 시각적인 3-way [머지 에디터](https://onmcore.github.io/glance-releases/manual/ko.html#merge)
+- **터미널 없는 Interactive Rebase** — 로그에서 바로 드래그해 재정렬하거나 squash, 또는 전용 에디터에서 pick/reword/fixup/drop; [Interactive Rebase](https://onmcore.github.io/glance-releases/manual/ko.html#interactive) 참고
+- **네이티브 Worktree, 탭으로** — 현재 작업을 건드리지 않고 다른 브랜치를 별도 폴더에 체크아웃하고, 메뉴를 뒤질 필요 없이 탭 스트립에서 바로 전환; [Worktree](https://onmcore.github.io/glance-releases/manual/ko.html#window) 참고
+- **네이티브 Git LFS, 파일 잠금까지** — 순수 Rust로 만든 클라이언트라 별도의 `git-lfs` 바이너리가 필요 없음; 파일 하나씩이 아니라 배치로 다운로드하고 인라인 미리보기 지원, 여기에 내장 파일 잠금과 [용량이 어디로 갔는지 한눈에 보여주는 저장공간 분석·원클릭 정리](https://onmcore.github.io/glance-releases/manual/ko.html#lfs)까지 (대부분의 Git GUI는 둘 다 CLI에 맡김); [Git LFS](https://onmcore.github.io/glance-releases/manual/ko.html#files) 참고
 - **바로 비교되는 이미지 diff** — 옛 이미지와 새 이미지를 스와이프하거나 onion-skin으로 겹쳐 비교 (밋밋한 미리보기 두 장 대신)
 
 ### 이런 분께
@@ -54,7 +54,7 @@ Glance는 **지금은 개인·상업적 용도 모두 조건 없이 완전히 �
 
 ## 매뉴얼
 
-Glance가 처음이신가요? [매뉴얼](docs/manual/README.ko.md)에서 시작하기, 핵심 워크플로우, 단축키, 문제 해결을 다룹니다.
+Glance가 처음이신가요? [매뉴얼](https://onmcore.github.io/glance-releases/manual/ko.html)에서 시작하기, 핵심 워크플로우, 단축키, 문제 해결을 다룹니다.
 
 ## 후원하기
 

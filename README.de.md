@@ -16,18 +16,18 @@ Glance ist eine Git-GUI, die von Grund auf mit einer Obsession entwickelt wurde:
 
 Glance ist **jetzt vollständig kostenlos für alle — persönliche und kommerzielle Nutzung gleichermaßen** — kein Trial-Timer, keine Funktionssperrung, keine Kontoerstellung erforderlich. (Eine bezahlte kommerzielle Lizenz ist für eine zukünftige Version geplant; sie wird nicht beeinflussen, was Sie bereits haben.)
 
-Entwickelt als Solo-Projekt — mein Hauptjob ist C++-Spieleentwicklung, aber für dieses Projekt habe ich Rust, Tauri und Solid.js gelernt und mit viel AI-Pairing entwickelt.
+Entwickelt als Solo-Projekt — mein Hauptjob ist C++-Spieleentwicklung, aber für dieses Projekt habe ich Rust gelernt und mit viel AI-Pairing entwickelt.
 
 ### Highlights
 
-- **Schnell, wo andere stottern** — sofortige Reaktion bei Enterprise-Scale-Monorepos; [in Aktion sehen](docs/manual/performance.de.md)
+- **Schnell, wo andere stottern** — sofortige Reaktion bei Enterprise-Scale-Monorepos; [in Aktion sehen](https://onmcore.github.io/glance-releases/manual/de.html#large)
 - **Leicht im Speicherverbrauch** — nicht die gigabyteintensive Sorte
-- **Tauri-Runtime** — kleiner Installer, kein Electron-großer Footprint, mit nativen Besonderheiten wie Windows-Taskleisten-Fortschritt bei langwierigen Operationen
+- **Native App** — in Rust geschrieben und ohne eingebetteten Browser direkt auf der GPU gezeichnet, mit nativen Besonderheiten wie Windows-Taskleisten-Fortschritt bei langwierigen Operationen
 - **Vollständiger Git-Workflow** — Branch, Merge, Rebase, Stash, Cherry-Pick, Blame, Historien-Visualisierung
-- **Integrierte Konfliktlösung** — ein visueller Drei-Wege-[Merge Editor](docs/manual/workflows.de.md#konflikte-lösen) für Merges, Rebases und Cherry-Picks
-- **Interactive Rebase, kein Terminal nötig** — Commits direkt im Verlauf per Drag neu anordnen oder squashen, oder in einem dedizierten Editor pick/reword/fixup/drop; siehe [Interactive Rebase](docs/manual/workflows.de.md#interactive-rebase)
-- **Native Worktrees als Tabs** — checken Sie einen anderen Branch in seinen eigenen Ordner aus, ohne den aktuellen zu beeinträchtigen, und wechseln Sie mit einem Tab-Strip statt durch ein Menü zu graben; siehe [Worktrees](docs/manual/workflows.de.md#worktrees)
-- **Natives Git LFS mit Datei-Sperrung** — reiner Rust-Client, kein externer `git-lfs`-Binary erforderlich; Batch-Downloads und Inline-Vorschau, plus eingebaute Datei-Sperrung und eine [visuelle Speicheranalyse mit One-Click-Bereinigung](docs/manual/workflows.de.md#lfs-speicherbereinigung), die genau zeigt, wo Ihr Speicherplatz geblieben ist (die meisten Git GUIs überlassen beides dem CLI); siehe [Git LFS](docs/manual/workflows.de.md#dateien-erkunden)
+- **Integrierte Konfliktlösung** — ein visueller Drei-Wege-[Merge Editor](https://onmcore.github.io/glance-releases/manual/de.html#merge) für Merges, Rebases und Cherry-Picks
+- **Interactive Rebase, kein Terminal nötig** — Commits direkt im Verlauf per Drag neu anordnen oder squashen, oder in einem dedizierten Editor pick/reword/fixup/drop; siehe [Interactive Rebase](https://onmcore.github.io/glance-releases/manual/de.html#interactive)
+- **Native Worktrees als Tabs** — checken Sie einen anderen Branch in seinen eigenen Ordner aus, ohne den aktuellen zu beeinträchtigen, und wechseln Sie mit einem Tab-Strip statt durch ein Menü zu graben; siehe [Worktrees](https://onmcore.github.io/glance-releases/manual/de.html#window)
+- **Natives Git LFS mit Datei-Sperrung** — reiner Rust-Client, kein externer `git-lfs`-Binary erforderlich; Batch-Downloads und Inline-Vorschau, plus eingebaute Datei-Sperrung und eine [visuelle Speicheranalyse mit One-Click-Bereinigung](https://onmcore.github.io/glance-releases/manual/de.html#lfs), die genau zeigt, wo Ihr Speicherplatz geblieben ist (die meisten Git GUIs überlassen beides dem CLI); siehe [Git LFS](https://onmcore.github.io/glance-releases/manual/de.html#files)
 
 ### Für wen es gedacht ist
 
@@ -50,7 +50,7 @@ Auto-Update ist eingebaut — wählen Sie Ihren Kanal unter **Settings → Updat
 
 ## Handbuch
 
-Neu bei Glance? Das [Handbuch](docs/manual/README.de.md) behandelt die ersten Schritte, zentrale Workflows, Tastenkombinationen und Fehlerbehebung.
+Neu bei Glance? Das [Handbuch](https://onmcore.github.io/glance-releases/manual/de.html) behandelt die ersten Schritte, zentrale Workflows, Tastenkombinationen und Fehlerbehebung.
 
 ## Glance unterstützen
 

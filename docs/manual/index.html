@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance manual</title>
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<script>
+  // ?lang= first, then the saved choice, then the browser.
+  const codes = ["en", "ko", "ja", "zh-Hans", "zh-Hant", "de", "fr", "es", "it", "pt-BR", "nl", "pl", "cs", "ru", "uk", "tr", "vi", "id"];
+  const wanted = [new URLSearchParams(location.search).get("lang")];
+  try { wanted.push(localStorage.getItem("glance-manual-lang")); } catch {}
+  wanted.push(...navigator.languages);
+  let found = "en";
+  for (const tag of wanted) {
+    try {
+      const l = new Intl.Locale(tag).maximize();
+      const code = [`${l.language}-${l.script}`, l.language, l.language === "pt" && "pt-BR"].find((c) => codes.includes(c));
+      if (tag && code) { found = code; break; }
+    } catch {}
+  }
+  location.replace(found + ".html" + location.hash);
+</script>
+</head>
+<body><main style="padding: 32px"><h1>Glance manual</h1><ul><li><a href="en.html" lang="en">English</a></li><li><a href="ko.html" lang="ko">한국어</a></li><li><a href="ja.html" lang="ja">日本語</a></li><li><a href="zh-Hans.html" lang="zh-Hans">简体中文</a></li><li><a href="zh-Hant.html" lang="zh-Hant">繁體中文</a></li><li><a href="de.html" lang="de">Deutsch</a></li><li><a href="fr.html" lang="fr">Français</a></li><li><a href="es.html" lang="es">Español</a></li><li><a href="it.html" lang="it">Italiano</a></li><li><a href="pt-BR.html" lang="pt-BR">Português (Brasil)</a></li><li><a href="nl.html" lang="nl">Nederlands</a></li><li><a href="pl.html" lang="pl">Polski</a></li><li><a href="cs.html" lang="cs">Čeština</a></li><li><a href="ru.html" lang="ru">Русский</a></li><li><a href="uk.html" lang="uk">Українська</a></li><li><a href="tr.html" lang="tr">Türkçe</a></li><li><a href="vi.html" lang="vi">Tiếng Việt</a></li><li><a href="id.html" lang="id">Bahasa Indonesia</a></li></ul></main></body>
+</html>

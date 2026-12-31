@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance ユーザーマニュアル</title>
+<meta name="description" content="Glance は Windows 用の Git アプリです。コミット履歴、ステージング、ブランチ、競合の解決、リベース、PR/MR のレビューを 1 つのウィンドウで行えます。コミットやファイルが多い大きなリポジトリを想定して作られています。" />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja" selected>日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">ダウンロード</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>目次</summary><nav aria-label="目次"><ol><li><a href="#install">インストールと起動</a></li><li><a href="#window">画面の構成</a></li><li><a href="#repos">リポジトリを開く・クローンする</a></li><li><a href="#history">コミット履歴</a></li><li><a href="#changes">変更とコミット</a></li><li><a href="#branches">ブランチとタグ</a></li><li><a href="#remotes">リモート</a></li><li><a href="#merge">マージと競合の解決</a></li><li><a href="#rebase">リベース</a></li><li><a href="#pick">チェリーピック、取り消し、スタッシュ</a></li><li><a href="#review">レビューと比較</a></li><li><a href="#files">ファイル、履歴、Blame</a></li><li><a href="#timeline">タイムラインで元に戻す</a></li><li><a href="#forge">GitHub と GitLab の PR/MR</a></li><li><a href="#ai">AI レビューと AI タスク</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH と署名</a></li><li><a href="#large">大きなリポジトリ</a></li><li><a href="#settings">設定と更新</a></li><li><a href="#shortcuts">キーボードショートカット</a></li><li><a href="#trouble">トラブルシューティング</a></li><li><a href="#privacy">プライバシー</a></li></ol></nav></details>
+<main>
+<h1>Glance ユーザーマニュアル</h1>
+<p>Glance は Windows 用の Git アプリです。コミット履歴、ステージング、ブランチ、競合の解決、リベース、PR/MR のレビューを 1 つのウィンドウで行えます。コミットやファイルが多い大きなリポジトリを想定して作られています。</p>
+<h2 id="install">インストールと起動</h2>
+<p><a href="https://github.com/onmcore/glance-releases/releases/latest">Releases ページ</a>からインストーラー(<code>…-setup.exe</code>)をダウンロードして実行します。64 ビット版 Windows 用で、PC の全ユーザー向けにも、自分だけ向けにもインストールできます。</p>
+<p>ファイルには Windows のコード署名証明書がないため、「Windows によって PC が保護されました」と表示されることがあります。上の Releases ページからダウンロードしたものであれば、<strong>詳細情報</strong>をクリックしてから<strong>実行</strong>をクリックします。以降はアプリが新しいバージョンを知らせ、自分でインストールします。</p>
+<p><a href="https://git-scm.com/download/win">Git for Windows</a> もインストールしてください。インタラクティブ リベース、マージの中止、内蔵ターミナル、GPG 署名など、一部の機能は Git を使います。</p>
+<h3 id="first">最初のリポジトリ</h3>
+<ol>
+<li>Glance を起動し、<b class="ui">リポジトリを開く</b>をクリックしてリポジトリのフォルダーを選びます。まだ手元にないリポジトリは、上部メニューの<b class="ui">ファイル</b> → <b class="ui">リポジトリをクローン</b>を選びます。</li>
+<li>左側の<b class="ui">ブランチ</b>タブにコミット履歴が表示されます。コミットをクリックすると詳細が開きます。</li>
+<li>ファイルを編集すると、<b class="ui">変更</b>タブに件数が付きます。メッセージを入力して <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押すとコミットされます。</li>
+</ol>
+<h2 id="window">画面の構成</h2>
+<p><a class="shot" href="img/ja/home.png"><img src="img/ja/home.png" alt="左にブランチ一覧、中央にコミットグラフ、下にコミット詳細がある Glance のウィンドウ" loading="lazy" /></a></p>
+<p>左サイドバーのアイコンで画面を切り替えます。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>タブ</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">ブランチ</b></td>
+<td>コミットグラフ、ブランチ、リモート、タグ、スタッシュ、サブモジュール</td>
+</tr>
+<tr>
+<td><b class="ui">変更</b></td>
+<td>未コミットの変更、ステージング、コミット</td>
+</tr>
+<tr>
+<td><b class="ui">レビュー</b></td>
+<td>任意の範囲を 1 つに続けて見る差分</td>
+</tr>
+<tr>
+<td><b class="ui">ファイルエクスプローラー</b></td>
+<td>リポジトリ内のすべてのファイル</td>
+</tr>
+<tr>
+<td><b class="ui">タイムライン</b></td>
+<td>HEAD がたどった記録と、元に戻す操作</td>
+</tr>
+</tbody>
+</table></div>
+<p>GitHub または GitLab のリポジトリにアカウントを接続すると、PR/MR タブが現れます。<b class="ui">AI タスク</b>タブは AI に作業を任せる画面で、一番下の歯車は設定です。<kbd>Shift</kbd>+<kbd>F</kbd> でサイドバーを折りたたみます。</p>
+<ul>
+<li><strong>ワークツリータブ</strong>: タイトルバーの下の帯に、ワークツリーごとのタブがあります。クリックで切り替え、<code>+</code> で追加します。右クリックで削除できます。表示中のワークツリーは削除できません。</li>
+<li><strong>ステータスバー</strong>: 変更の件数とファイルスキャンの進行状況を表示します。右端のベルが<b class="ui">通知</b>です。</li>
+<li><strong>下部パネル</strong>: <b class="ui">表示</b> → <b class="ui">パネル</b>から<b class="ui">ターミナル</b>(Git Bash)と<b class="ui">履歴</b>を開きます。<b class="ui">履歴</b>には、過去の操作の手順と所要時間が残ります。</li>
+<li><strong>レイアウト</strong>: <b class="ui">表示</b> → <b class="ui">コミットリストレイアウト</b>で、コミット詳細を下か右に配置します。</li>
+</ul>
+<p><kbd>Ctrl</kbd>+<kbd>P</kbd> を押すと、メニューのコマンドを名前で検索して実行できます。</p>
+<h2 id="repos">リポジトリを開く・クローンする</h2>
+<p><b class="ui">ファイル</b> → <b class="ui">リポジトリを開く</b>または<b class="ui">リポジトリをクローン</b>を使います。左上のリポジトリ名をクリックすると最近使ったリポジトリが表示され、そこから切り替えられます。<b class="ui">削除</b>を選んでも一覧から外れるだけで、ファイルは残ります。最後に開いていたリポジトリは、次回の起動時に開き直されます。</p>
+<p>クローンするには、<b class="ui">リポジトリURL</b>に HTTPS か SSH のアドレス、<b class="ui">ローカルパス</b>に親フォルダーを入力して、<b class="ui">クローン</b>をクリックします。クローンはバックグラウンドで実行されるので、その間も別のリポジトリで作業できます。複数のクローンを同時に実行することもできます。<b class="ui">クローンをキャンセル</b>すると、途中まで作成されたフォルダーは削除されます。</p>
+<h2 id="history">コミット履歴</h2>
+<p><b class="ui">ブランチ</b>タブの一覧には、グラフ、メッセージ、作成者、ハッシュ、日付が表示されます。左のブランチをクリックするとそのブランチの履歴が表示され、他のブランチの横にある目のアイコンで、それらも一緒に表示できます。</p>
+<ul>
+<li><strong>検索</strong>: <kbd>Ctrl</kbd>+<kbd>F</kbd> を押します。対象を<b class="ui">メッセージ</b>、<b class="ui">作成者</b>、<b class="ui">ハッシュ</b>に絞り、<kbd>Enter</kbd> と <kbd>Shift</kbd>+<kbd>Enter</kbd> で結果を移動します。</li>
+<li><strong>第一親のみ</strong>: 一覧のヘッダーにあるボタンを押すと、マージで取り込まれたコミットを折りたたみ、本筋だけを表示します。マージが多くてグラフが広がるときに便利です。</li>
+<li><strong>詳細</strong>: コミットをクリックすると<b class="ui">情報</b>と<b class="ui">変更</b>が開きます。<b class="ui">変更</b>には、変更されたすべてのファイルが 1 つのスクロールにまとめて表示されます。<b class="ui">新しいウィンドウで開く</b>を使うと、そのコミットを別ウィンドウに置いたまま他のコミットを見られます。</li>
+<li><strong>右クリック</strong>: 新しいブランチとタグ、チェリーピック、取り消し、リセット、リベース、比較、パッチのエクスポートがここにあります。</li>
+<li><strong>ファイルの復元</strong>: コミット内のファイルで<b class="ui">このバージョンを復元</b>を選ぶと、そのファイルだけを当時の内容に戻します。</li>
+</ul>
+<h3 id="reset">リセット</h3>
+<p>コミットを右クリックして<b class="ui">このコミットにリセット</b>を選びます。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>モード</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — すべての変更を保持（ステージ済み）</b></td>
+<td>ブランチだけを移動します。ファイルとステージはそのままです。</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — 変更を保持（アンステージ）</b></td>
+<td>ブランチを移動し、すべてのステージを解除します。ファイルはそのままです。</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — すべての変更を破棄</b></td>
+<td>ファイルもそのコミットに合わせます。未コミットの変更は失われます。未追跡の新しいファイルは残ります。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">変更とコミット</h2>
+<p><a class="shot" href="img/ja/changes.png"><img src="img/ja/changes.png" alt="ステージ済みファイルと変更ファイルの一覧、行単位の差分、コミット入力欄がある変更画面" loading="lazy" /></a></p>
+<p><b class="ui">変更</b>タブは、ステージ済み、変更、競合のファイルを分けて表示します。ファイルの変更は自動で反映されます。抜けがあるようなら <kbd>F5</kbd> で再スキャンします。</p>
+<h3 id="staging">ステージング</h3>
+<ul>
+<li><strong>ファイルとフォルダー</strong>: 一覧のボタンか右クリックで、<b class="ui">ステージ</b>と<b class="ui">アンステージ</b>を行います。<kbd>Ctrl</kbd> クリックや <kbd>Shift</kbd> クリックで複数選択できます。</li>
+<li><strong>チェックボックス</strong>: チェックしたファイルは、ステージしていなくても今回のコミットに含まれます。ステージ済みのファイルは常にチェックされています。</li>
+<li><strong>行単位</strong>: 差分の行をクリックするかドラッグして選び、その部分だけをステージまたは破棄します。<kbd>[</kbd> と <kbd>]</kbd> で hunk を移動します。</li>
+<li><strong>破棄</strong>: <b class="ui">変更を破棄</b>は、ファイルまたは選択した行の変更を取り除きます。新しいファイルを破棄すると、ファイルは削除されます。</li>
+<li><strong>すべて破棄</strong>: 変更一覧の先頭にあるごみ箱ボタンは、ステージしていない変更をすべて破棄し、新しいファイルも削除します。<b class="ui">ブランチ</b> → <b class="ui">すべての変更を破棄</b>は、ステージ済みも含めてすべて HEAD の状態に戻しますが、未追跡の新しいファイルは残します。</li>
+</ul>
+<p>差分は<b class="ui">統合ビュー</b>か<b class="ui">分割ビュー</b>で表示でき、行内の変更された文字が強調されます。画像は<b class="ui">スワイプ比較</b>と<b class="ui">重ねて表示</b>で比較します。差分のヘッダーには、ファイルのエンコーディングと改行コードが表示されます。ステージしていないファイルは、その表示をクリックして変換できます。</p>
+<h3 id="commit">コミット</h3>
+<p>下の入力欄にメッセージを入力し、コミットボタンか <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押します。ボタンの横のチップは、何がコミットされるかを示します。ステージもチェックもしていない場合は、すべてがコミットされます。ボタンの矢印から<b class="ui">コミットとプッシュ</b>と<b class="ui">コミットと同期</b>を選べます。</p>
+<p><b class="ui">コミットオプション</b>で次の項目を指定します。</p>
+<ul>
+<li><b class="ui">共著者</b>: 名前とメールアドレスを入力すると <code>Co-authored-by</code> の行が追加されます。<b class="ui">最近の貢献者</b>から選ぶこともできます。</li>
+<li><b class="ui">Sign-off</b>、<b class="ui">作成者</b>、<b class="ui">日付</b></li>
+</ul>
+<p>コミット署名は Git の設定(<code>commit.gpgsign</code>)に従います。パスフレーズのない SSH キーは Glance 自身が署名し、GPG とパスフレーズ付きのキーは Git に任せます。</p>
+<h3 id="amend">修正(Amend)と fixup</h3>
+<p>コミット入力欄のコミットハッシュのチップをクリックします。</p>
+<ul>
+<li>最後のコミット(HEAD)を選ぶと修正(amend)になります。メッセージと作成者が入力され、ステージ領域には修正後の内容が表示されます。</li>
+<li>それより前のコミットを選ぶと、そのコミット向けの fixup コミットを作成します。種類は<b class="ui">メッセージを破棄</b>、<b class="ui">メッセージを置換</b>、<b class="ui">メッセージを結合</b>のいずれかです。コミット一覧の右クリックメニューからも始められます。</li>
+</ul>
+<p>fixup コミットがたまると、コミット一覧の上にバーが表示されます。<b class="ui">まとめる</b>をクリックすると、順番があらかじめ入力された状態でインタラクティブ リベースが開きます。</p>
+<h3 id="onto">別のブランチにコミット</h3>
+<p>コミット入力欄のブランチのチップから、別のブランチか<b class="ui">新しいブランチにコミット</b>を選びます。チェックアウトせずに、ステージ済みの変更だけがそのブランチにコミットされます。現在のブランチ、ファイル、ステージは変わりません。競合する変更の場合は、何も書き込まれません。</p>
+<h2 id="branches">ブランチとタグ</h2>
+<p>ブランチをダブルクリックするか、右クリックして<b class="ui">チェックアウト</b>します。未コミットの変更がある場合は、<b class="ui">変更しない</b>、<b class="ui">スタッシュ</b>、<b class="ui">スタッシュと再適用</b>、<b class="ui">破棄</b>から選びます。リモートブランチをチェックアウトすると、それを追跡するローカルブランチが作成されます。</p>
+<ul>
+<li><strong>作成</strong>: <b class="ui">ブランチ</b> → <b class="ui">新しいブランチ</b>、またはコミットやブランチの右クリックから作成します。</li>
+<li><strong>右クリック</strong>: マージ、リベース、比較、名前の変更、上流の設定、削除があります。</li>
+<li><strong>削除</strong>: ブランチを選んで <kbd>Delete</kbd> を押しても削除できます。そのブランチにしかないコミットがある場合は、件数が示され、もう一度確認されます。チェックアウト中のブランチは削除できません。</li>
+<li><strong>タグ</strong>: メッセージを入力すると注釈付きタグになります。タグを右クリックして、プッシュ、チェックアウト、削除を行います。</li>
+<li><strong>分離 HEAD</strong>: タグやコミットをチェックアウトするとマーカーが表示され、プルとプッシュは使えません。<b class="ui">ここにブランチを作成</b>をクリックしてブランチを作成すれば、コミットを失いません。</li>
+</ul>
+<h2 id="remotes">リモート</h2>
+<p>ツールバーの<b class="ui">フェッチ</b>、<b class="ui">プル</b>、<b class="ui">プッシュ</b>、<b class="ui">同期</b>の各ボタンを押すと、オプションのウィンドウが開きます。リモートは<b class="ui">リポジトリ</b> → <b class="ui">リモートを追加</b>で追加し、サイドバーのリモートを右クリックして編集や削除を行います。</p>
+<ul>
+<li><strong><b class="ui">フェッチ</b></strong>: 複数のリモートをまとめて取得し、新しいブランチ、タグ、コミット数を知らせます。3 分ごとに自動でも実行されます。間隔の変更やオフは、<b class="ui">設定</b> → <b class="ui">Git機能</b>で行います。自動フェッチは、ローカルブランチや、プッシュしていないタグを削除しません。</li>
+<li><strong><b class="ui">プル</b></strong>: <b class="ui">マージ（FFのみ）</b>、<b class="ui">マージ</b>、<b class="ui">リベース</b>から選びます。未コミットの変更のために中断した場合は、スタッシュして再試行するかを確認します。</li>
+<li><strong><b class="ui">プッシュ</b></strong>: 上流の設定とタグのプッシュを選べます。<b class="ui">強制</b>はリモートの履歴を上書きします。<b class="ui">リースで強制</b>は、<b class="ui">Git機能</b>でプッシュのエンジンを Git CLI に切り替えると表示されます。</li>
+<li><strong><b class="ui">同期</b></strong>: プルしてからプッシュする操作を 1 回で行います。強制プッシュはしません。</li>
+</ul>
+<p>実行中の操作は、そのボタンやブランチの行に表示されます。ウィンドウを最小化している場合は、タスクバーのアイコンに進行状況バーが表示されます。</p>
+<h2 id="merge">マージと競合の解決</h2>
+<p>ブランチを右クリックして、現在のブランチにマージします。競合がある場合は、<b class="ui">変更</b>タブにファイルが一覧表示されます。ファイルをクリックするとマージエディターが開きます。</p>
+<p><a class="shot" href="img/ja/merge.png"><img src="img/ja/merge.png" alt="現在、相手と結果が表示されたマージエディター" loading="lazy" /></a></p>
+<ol>
+<li><kbd>[</kbd> と <kbd>]</kbd> で競合を移動します。</li>
+<li><b class="ui">現在を使用</b>か<b class="ui">相手を使用</b>をクリックするか、結果を自分で編集します。</li>
+<li><b class="ui">解決</b>をクリックしてファイルを完了します。バイナリファイルは、どちらを残すかを選びます。</li>
+<li>すべて解決したらコミットします。リベース中は<b class="ui">続行</b>をクリックします。</li>
+</ol>
+<p><b class="ui">中止</b>をクリックすると、開始前の状態に戻ります。<b class="ui">設定</b> → <b class="ui">エディター</b>で<b class="ui">外部マージツール</b>を選んでおくと、ファイルをそのツールで開けます。この設定は Git の <code>merge.tool</code> に保存されます。</p>
+<h3 id="forecast">競合予報とレーダー</h3>
+<ul>
+<li><strong>予報</strong>: ブランチの横の <code>✓</code> は競合なし、<code>⚠</code> は競合が見込まれることを示します。リモートの既定ブランチへのマージを調べます。取得すべきコミットがあるブランチでは、上流からのプルを調べます。Glance が判断できない場合は何も表示しません。バッジをクリックすると、<b class="ui">レビュー</b>タブで該当ファイルを確認できます。</li>
+<li><strong>レーダー</strong>: 編集中のファイルが他のリモートブランチでも変更されている場合は、<b class="ui">変更</b>の一覧とコミット入力欄に表示されます。直近のフェッチで取り込んだ内容までが対象です。</li>
+</ul>
+<p>どちらも知らせるだけで、操作を止めることはありません。</p>
+<h2 id="rebase">リベース</h2>
+<p>ブランチかコミットを右クリックして、その上にリベースします。競合は上の手順で解決してから、<b class="ui">続行</b>をクリックします。</p>
+<h3 id="interactive">インタラクティブ リベース</h3>
+<p>コミットを右クリックして<b class="ui">ここからインタラクティブ リベース</b>を選ぶか、ブランチを右クリックして<b class="ui">インタラクティブ リベース</b>を選びます。一覧でコミットをドラッグしても開きます。</p>
+<p><a class="shot" href="img/ja/rebase.png"><img src="img/ja/rebase.png" alt="コミットの一覧とそれぞれの操作があるインタラクティブ リベースのウィンドウ" loading="lazy" /></a></p>
+<p>各コミットに<b class="ui">維持</b>、<b class="ui">メッセージ変更</b>、<b class="ui">まとめる</b>、<b class="ui">まとめて破棄</b>、<b class="ui">破棄</b>のいずれかを指定します。行のドラッグか <kbd>Alt</kbd>+<kbd>↑</kbd> と <kbd>Alt</kbd>+<kbd>↓</kbd> で順番を入れ替え、<kbd>Ctrl</kbd>+<kbd>Z</kbd> と <kbd>Ctrl</kbd>+<kbd>Y</kbd> で元に戻す、やり直すを行います。<b class="ui">リベース開始</b>で計画を実行します。</p>
+<p>リポジトリの最初のコミットと、リンクされたワークツリーでは使えません。マージコミットは一覧から除かれ、履歴は一直線になります。上限は 1,000 コミットです。プッシュ済みのコミットを編集する場合は、強制プッシュが必要になることが警告されます。</p>
+<h2 id="pick">チェリーピック、取り消し、スタッシュ</h2>
+<h3 id="cherry-pick">チェリーピック</h3>
+<p>コミットを右クリックしてチェリーピックするか、選択したコミットからそのコミットまでをまとめて取り込みます。オプションのウィンドウには<b class="ui">コミットせずに適用</b>、<b class="ui">元コミットの出典を記録</b>、<b class="ui">適用先ブランチ</b>があります。マージコミットの場合は<b class="ui">基準の親</b>も選びます。</p>
+<p>単独で取り込むと競合するコミットは、事前に知らせ、一緒に取り込むとよい以前のコミットを示します。</p>
+<h3 id="revert">取り消し</h3>
+<p>コミットを右クリックして取り消します。変更を打ち消す新しいコミットが作られ、履歴は残ります。</p>
+<h3 id="stash">スタッシュ</h3>
+<p>ツールバーの<b class="ui">スタッシュ</b>ボタンで変更を退避します。オプションは<b class="ui">ステージされていない変更を除外</b>と<b class="ui">ステージ済みの変更をワークツリーに保持</b>です。サイドバーのスタッシュをクリックすると内容を表示でき、<b class="ui">ポップ</b>、<b class="ui">適用</b>、<b class="ui">削除</b>を実行できます。適用で競合した場合、スタッシュは残ります。</p>
+<h3 id="patch">パッチ</h3>
+<p>コミットを右クリックし、<b class="ui">パッチとしてエクスポート</b>で <code>.patch</code> ファイルを書き出します。受け取ったパッチは<b class="ui">リポジトリ</b> → <b class="ui">パッチを適用</b>で適用します。変わるのはファイルだけなので、ステージとコミットは自分で行います。</p>
+<h2 id="review">レビューと比較</h2>
+<p><b class="ui">レビュー</b>タブは、2 つの地点の間で変わったすべての内容を、ファイル順に続けて表示します。</p>
+<p><a class="shot" href="img/ja/review.png"><img src="img/ja/review.png" alt="上部に範囲チップがあり、複数ファイルの差分が並ぶレビュー画面" loading="lazy" /></a></p>
+<ul>
+<li>範囲チップで<b class="ui">基準</b>と<b class="ui">比較対象</b>を選びます。ブランチ、タグ、最近のコミット、<b class="ui">ワーキングツリー</b>を指定できます。</li>
+<li>コミット一覧で <kbd>Shift</kbd> を押しながら 2 つ目のコミットをクリックすると、その間の変更が表示されます。</li>
+<li>ブランチ、タグ、コミットの右クリックメニューで比較を選んでも、この画面が開きます。</li>
+</ul>
+<p>10,000 ファイルを超える場合は、先頭の 10,000 件だけが一覧に表示されます。</p>
+<h2 id="files">ファイル、履歴、Blame</h2>
+<p><b class="ui">ファイルエクスプローラー</b>タブでファイルをクリックすると、構文ハイライト付きで開きます。Markdown は<b class="ui">プレビュー</b>と<b class="ui">ソース</b>、CSV と TSV は<b class="ui">テーブル</b>と<b class="ui">ソース</b>を切り替えられます。<kbd>Ctrl</kbd>+<kbd>F</kbd> でファイル内を検索します。</p>
+<p>ファイルを右クリックすると、次の操作ができます。</p>
+<ul>
+<li><b class="ui">ファイル履歴</b>: そのファイルを変更したコミット</li>
+<li><b class="ui">Blame</b>: 各行を最後に変更したコミット。行を右クリックして<b class="ui">このコミットで再Blame</b>を選ぶと、さらに遡れます。</li>
+</ul>
+<p><b class="ui">変更</b>の一覧から Blame を開くと、未コミットの行も示されます。</p>
+<h2 id="timeline">タイムラインで元に戻す</h2>
+<p><b class="ui">タイムライン</b>タブは、リポジトリの reflog を時間順に表示します。コミット、チェックアウト、リセット、リベースなど HEAD が移動したすべての記録で、他のツールで行った操作も含まれます。</p>
+<p><a class="shot" href="img/ja/timeline.png"><img src="img/ja/timeline.png" alt="時間順の項目と復元ボタンがあるタイムライン画面" loading="lazy" /></a></p>
+<p>項目を選んで、次の操作を行います。</p>
+<ul>
+<li><b class="ui">このポイントから新しいブランチを作成</b>: 他は何も変えずに、その時点をブランチとして残します。失われたコミットを探すときは、まずこれを試してください。</li>
+<li><b class="ui">このコミットを現在のブランチにチェリーピック</b></li>
+<li><b class="ui">現在のブランチをこのポイントにリセット</b>: hard reset です。追跡中のファイルに未コミットの変更がある間は実行されません。直前に行ったものは<b class="ui">元に戻す</b>ことができます。</li>
+</ul>
+<p>一度もコミットしていない変更は reflog に含まれないため、この方法では復元できません。</p>
+<h2 id="forge">GitHub と GitLab の PR/MR</h2>
+<h3 id="login">サインイン</h3>
+<p><b class="ui">設定</b> → <b class="ui">連携</b>で、<b class="ui">アカウントを追加</b>をクリックします。</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">ブラウザーでコード認証</b>または<b class="ui">個人アクセストークン</b></li>
+<li><strong>GitLab</strong>: <b class="ui">ブラウザログイン</b>または<b class="ui">個人アクセストークン</b></li>
+</ul>
+<p>GitHub Enterprise やセルフマネージドの GitLab は、アドレスを入力すると Glance が種類を判別します。アカウントは複数追加でき、リポジトリごとに選んだアカウントが記憶されます。トークンは Windows の資格情報ストアに保存されます。</p>
+<h3 id="pr">レビューとマージ</h3>
+<p>PR/MR タブの一覧で項目をクリックします。<b class="ui">レビュー</b>、<b class="ui">アクティビティ</b>、<b class="ui">コミット</b>、<b class="ui">チェック</b>、<b class="ui">変更ファイル</b>の各タブがあります。</p>
+<ul>
+<li><strong>行コメント</strong>: <b class="ui">変更ファイル</b>で行にコメントし、スレッドに返信したり、解決状態を変更したりします。</li>
+<li><strong>レビューの送信</strong>: <b class="ui">承認</b>、<b class="ui">変更をリクエスト</b>、<b class="ui">コメント</b>。選べる項目はサービスによって異なります。</li>
+<li><strong>作成</strong>: 一覧の上の <code>+</code> をクリックします。ソースブランチとターゲットブランチは入力済みです。</li>
+<li><strong>マージ</strong>: <b class="ui">マージ</b>をクリックして方式を選びます。<b class="ui">ソースブランチを削除</b>も指定できます。</li>
+<li><strong>古くなった場合</strong>: <b class="ui">ブランチ更新</b>か<b class="ui">リベース</b>のボタンが表示されます。</li>
+</ul>
+<p>一覧は自動で更新されます。間隔の変更やオフは、<b class="ui">連携</b>の<b class="ui">更新間隔</b>で行います。</p>
+<h3 id="notifications">通知</h3>
+<p>メンションとレビュー依頼は、<b class="ui">通知</b>と Windows の通知で知らせます。Glance は 5 分ごとに確認します。</p>
+<h2 id="ai">AI レビューと AI タスク</h2>
+<p>これらの機能では、PC にインストールしてサインインした <strong>Claude Code</strong> または <strong>Codex</strong> の CLI を Glance が実行します。利用量と料金は、その CLI のアカウントに計上されます。CLI とモデルは<b class="ui">設定</b> → <b class="ui">連携</b>で選びます。AI タスクの実装ステップには Claude Code が必要です。</p>
+<p><strong>PC の外に送られるもの</strong>: レビュー対象の差分、AI が読むリポジトリのファイル、指示、レビューガイドラインは、選んだ CLI を通じて Anthropic または OpenAI に送られます。PR/MR のレビューでは、Glance に接続した GitHub または GitLab のトークンがその実行に渡され、PR/MR の内容を読みます。会社のコードの場合は、送ってよいかを確認してください。</p>
+<h3 id="ai-review">AI レビュー</h3>
+<p><b class="ui">レビュー</b>タブか PR/MR で<b class="ui">AI レビュー</b>をクリックします。重大度の付いた指摘の一覧が表示されます。編集し、不要なものを外して、選んだものだけを投稿します。設定で<b class="ui">すぐ登録</b>にすると、確認なしで投稿されます。自動レビューは、オンにしたリポジトリの新しい PR/MR やレビュー依頼を監視します。</p>
+<p>Codex は、リポジトリの外のファイルを読むことを止められません。信頼できない PR/MR には Claude を使ってください。</p>
+<h3 id="ai-tasks">AI タスク</h3>
+<p><b class="ui">AI タスク</b>タブで<b class="ui">新規タスク</b>をクリックします。自分で書くか、Jira の課題リンクを添付します。</p>
+<ol>
+<li>AI が計画を提案します。内容を読んで<b class="ui">承認</b>をクリックします。</li>
+<li>AI が、新しいワークツリーか既存のワークツリーでファイルを編集します。チャットで指示を追加できます。</li>
+<li>変更されたファイルを確認してから、コミットするか元に戻します。自動でコミットされることはありません。</li>
+<li>ビルドやテストのコマンドを実行し、AI にセルフレビューをさせます。</li>
+<li>確認後にプッシュして PR/MR を作成します。</li>
+</ol>
+<p>チェックでは、AI が書いたコードがあなたの PC 上で実行されます。先に変更内容を確認してください。</p>
+<h2 id="lfs">Git LFS</h2>
+<p>LFS 対応は内蔵されているため、<code>git-lfs</code> をインストールする必要はありません。<code>.gitattributes</code> に <code>filter=lfs</code> と指定されている場所で動作します。ダウンロードを <code>git-lfs</code> に任せる場合は、<b class="ui">Git機能</b>で変更します。</p>
+<ul>
+<li><strong>ロック</strong>: ファイルを右クリックすると<b class="ui">ロック</b>と<b class="ui">ロック解除</b>ができます。<b class="ui">ロックのみ表示</b>で、ロックされたファイルだけを一覧にします。</li>
+<li><strong>LFS 追跡の漏れ</strong>: 大きな新規バイナリファイルには <code>LFS?</code> のバッジが付きます。右クリックして<b class="ui">LFSに変換</b>を選びます。</li>
+<li><strong>復元</strong>: ポインターのままのファイルは、上部メニューの<b class="ui">LFS</b> → <b class="ui">チェック・復元</b>で探して復元します。</li>
+<li><strong>ディスク容量</strong>: <b class="ui">LFS</b> → <b class="ui">ストレージ</b>では、ローカルの LFS ファイルが使う容量を<b class="ui">使用中</b>(現在のコミット)、<b class="ui">保持</b>(ブランチとタグ)、<b class="ui">古いバージョン</b>(過去の履歴)、<b class="ui">孤立</b>(どこからも使われていない)に分けて表示します。<b class="ui">整理</b>ボタンは<b class="ui">孤立</b>のファイルを削除します。<b class="ui">古いバージョン</b>は、そのオプションをオンにした場合に限り、リモートにあるものだけが削除されます。削除したファイルはごみ箱に入らないため、実行する前に一覧を確認してください。</li>
+</ul>
+<p>サブモジュールの初期化と更新はサイドバーから行い、追加は<b class="ui">リポジトリ</b> → <b class="ui">サブモジュールを追加</b>で行います。</p>
+<h2 id="ssh">SSH と署名</h2>
+<p><b class="ui">設定</b> → <b class="ui">SSHキー</b>で管理します。</p>
+<ol>
+<li><b class="ui">+ キーを生成</b>をクリックしてキーを作成します。Ed25519 を推奨します。</li>
+<li>公開キーを GitHub または GitLab に登録します。</li>
+<li>ホストごとに別のキーを使うには、<b class="ui">+ ホストを追加</b>をクリックします。<code>~/.ssh/config</code> を直接編集し、他のエントリはそのまま残します。</li>
+</ol>
+<p>サーバーに初めて接続するときは、ホストキーが表示され、信頼するかを確認されます。保存されたキーと異なる場合は、以前と新しいフィンガープリントが表示されます。管理者に確認するまで信頼しないでください。</p>
+<h2 id="large">大きなリポジトリ</h2>
+<ul>
+<li>コミット一覧は見えている分だけを描画し、ファイルの変更は変わった部分だけを再スキャンします。</li>
+<li>インデックスが 100 MB を超えるような非常に大きなリポジトリでは、メモリを節約するために、プル、マージなどの操作を Git CLI に任せます。操作ログに 1 行で記録されます。</li>
+<li><b class="ui">Git設定</b>に<b class="ui">巨大リポジトリ向け推奨設定</b>が表示されたら、内容を読んで<b class="ui">適用</b>をクリックします。</li>
+<li>操作に何分もかかり、原因が Windows Defender の場合は通知されます。信頼できるリポジトリのフォルダーは、Windows セキュリティで除外に追加できます。</li>
+</ul>
+<h2 id="settings">設定と更新</h2>
+<p><a class="shot" href="img/ja/settings.png"><img src="img/ja/settings.png" alt="左に分類、右に項目がある設定画面" loading="lazy" /></a></p>
+<p><kbd>Ctrl</kbd>+<kbd>,</kbd> を押すと設定が開きます。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分類</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git設定</b></td>
+<td><code>user.name</code> や <code>user.email</code> などの Git 設定(グローバルまたはリポジトリごと)</td>
+</tr>
+<tr>
+<td><b class="ui">Git機能</b></td>
+<td>Git の実行ファイル、機能ごとのエンジン、自動フェッチ、プルの既定値</td>
+</tr>
+<tr>
+<td><b class="ui">言語・用語</b></td>
+<td>言語と Git 用語の表示方法</td>
+</tr>
+<tr>
+<td><b class="ui">外観</b></td>
+<td>テーマ、表示倍率、コードのフォントとサイズ、日付の形式、アニメーション</td>
+</tr>
+<tr>
+<td><b class="ui">エディター</b></td>
+<td>差分アルゴリズム、外部の差分ツールとマージツール</td>
+</tr>
+<tr>
+<td><b class="ui">更新</b></td>
+<td>更新の確認とチャンネル</td>
+</tr>
+<tr>
+<td><b class="ui">SSHキー</b></td>
+<td>SSH キーとホスト</td>
+</tr>
+<tr>
+<td><b class="ui">連携</b></td>
+<td>GitHub と GitLab のアカウント、Jira 連携、AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>一部の Git 用語(Fetch、Blame)は、初期設定では英語表記です。用語ごとの表記は<b class="ui">言語・用語</b>で変更できます。</p>
+<p>アプリが更新を知らせたら、ダウンロードして<b class="ui">インストール・再起動</b>をクリックします。自分で確認するには、<b class="ui">ヘルプ</b> → <b class="ui">更新を確認</b>を使います。既定のチャンネルは Stable です。<b class="ui">Previewチャンネル更新もチェック</b>をオンにすると、Preview ビルドも受け取れます。</p>
+<h2 id="shortcuts">キーボードショートカット</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>キー</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>コマンドを検索して実行</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>コミット、または表示中のファイル内を検索</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>設定</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>サイドバーの折りたたみ・展開</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>ターミナルを開く・閉じる</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>変更を再スキャン</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>選択したブランチを削除</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>前または次の hunk。マージエディターでは前または次の競合</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>コミット。AI タスクの入力欄では送信</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>ウィンドウやメニューを閉じる</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>インタラクティブ リベースでコミットを移動</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>インタラクティブ リベースで元に戻す・やり直す</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>ターミナルでのコピーと貼り付け</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">トラブルシューティング</h2>
+<p><strong>変更したファイルが表示されない。</strong> <kbd>F5</kbd> を押します。新しいファイルだけが表示されない場合は、Git の設定 <code>status.showUntrackedFiles</code> が <code>no</code> でないかを確認してください。その場合は<b class="ui">変更</b>画面に表示されます。</p>
+<p><strong>リモートやリポジトリの設定が消えたように見える。</strong> リポジトリのフォルダーが別の Windows アカウントの所有になっていると、リポジトリ設定は読み込まれず、<b class="ui">リポジトリ設定は無視されます (別ユーザーの所有)</b>と表示されます。フォルダーの所有者を確認してください。</p>
+<p><strong>「<b class="ui">インデックス修復</b>」のウィンドウが表示される。</strong> Git のインデックス情報が壊れています。<b class="ui">今すぐ修復</b>をクリックすると、ファイルの内容を確認してインデックスだけを書き直します。HEAD ファイルが壊れた場合も、修復ウィンドウが表示されます。</p>
+<p><strong>リセットで戻りすぎた、またはブランチを削除した。</strong> <a href="#timeline">タイムライン</a>でその時点を探し、そこからブランチを作成します。</p>
+<p><strong>アプリが予期せず終了した。</strong> 次回起動時に、診断情報を送るかどうかを確認されます(Stable と Preview のビルド)。</p>
+<p><strong>不具合を報告するには</strong>、<b class="ui">ヘルプ</b> → <b class="ui">バグレポート</b>を使います。GitHub アカウントは必要ありません。タイトルと説明を入力します。<b class="ui">最近のログを含める</b>と<b class="ui">現在のウィンドウのスクリーンショットを含める</b>は、内容をプレビューするか、オフにできます。公開の場で相談する場合は、<a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> または <a href="https://github.com/onmcore/glance-releases/discussions">discussion</a> を開いてください。</p>
+<h2 id="privacy">プライバシー</h2>
+<p>Glance の利用にアカウントは不要で、利用統計は収集しません。設定とリポジトリ一覧は、あなたの PC に残ります。Glance がネットワークを使うのは次の場合です。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>タイミング</th>
+<th>送信先と内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更新の確認</td>
+<td>Glance のサーバー: 現在のバージョン、OS、CPU の種類</td>
+</tr>
+<tr>
+<td>設定の更新ページ</td>
+<td>最新の Git バージョンを GitHub で調べる</td>
+</tr>
+<tr>
+<td>作成者の画像の表示</td>
+<td>メールアドレスのハッシュを Gravatar へ。アカウントを接続している場合は GitHub や GitLab にも問い合わせる</td>
+</tr>
+<tr>
+<td>fetch、pull、push、LFS</td>
+<td>設定したリモート</td>
+</tr>
+<tr>
+<td>アカウントを接続した場合</td>
+<td>GitHub または GitLab: PR/MR の読み書きと通知の確認</td>
+</tr>
+<tr>
+<td>PR の説明と Markdown 内の画像</td>
+<td>画像が指すアドレス</td>
+</tr>
+<tr>
+<td>AI 機能</td>
+<td>選んだ CLI を通じて Anthropic または OpenAI へ。Jira を接続している場合は課題を取得</td>
+</tr>
+<tr>
+<td>クラッシュレポート</td>
+<td>Sentry(米国)。ウィンドウで送信をクリックした場合のみ</td>
+</tr>
+<tr>
+<td>不具合の報告</td>
+<td>非公開の GitHub リポジトリ。送信した場合のみ</td>
+</tr>
+</tbody>
+</table></div>
+<p>クラッシュレポートには、エラーの内容、OS とアプリのバージョン、仮名化されたデバイス識別子、ファイルパスやブランチ名が含まれることがあります。Windows のユーザー名は削除されます。送信前に内容を確認できます。詳しくは<a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">プライバシーポリシー</a>をご覧ください。</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

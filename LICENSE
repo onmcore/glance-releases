@@ -57,6 +57,9 @@ sold; the Licensor reserves all rights not expressly granted.
    소프트웨어는 각자의 라이선스가 적용되는 오픈 소스 및 제3자 구성 요소를
    포함합니다. 해당 목록과 고지는 THIRD_PARTY_LICENSES 및 앱 내 "라이선스
    보기"에서 확인할 수 있으며, 각 라이선스가 우선 적용됩니다.
+   GNU LGPL 이 적용되는 구성 요소에 대해서는 제5조에도 불구하고, 사용자는
+   자신의 사용을 위해 해당 구성 요소를 수정·교체할 수 있으며, 그러한 수정을
+   디버깅하기 위한 범위에서 소프트웨어를 리버스 엔지니어링할 수 있습니다.
 
 8. 보증의 부인
    소프트웨어는 "있는 그대로(AS IS)" 제공되며, 명시적·묵시적 어떠한 보증도
@@ -133,6 +136,9 @@ Software, the User agrees to this Agreement.
    The Software includes open-source and third-party components subject
    to their own licenses, listed in THIRD_PARTY_LICENSES and the in-app
    "View Licenses" screen. Those licenses govern their components.
+   Notwithstanding Section 5, for components licensed under the GNU LGPL,
+   the User may modify and replace those components for the User's own use,
+   and may reverse engineer the Software for debugging such modifications.
 
 8. Disclaimer of Warranty
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
@@ -189,6 +195,7 @@ Software, the User agrees to this Agreement.
 
 7. 第三者コンポーネント
    ソフトウェアは、各自のライセンスが適用される、オープンソース及び第三者コンポーネントを含みます。該当するリスト及び通知は、THIRD_PARTY_LICENSES 及びアプリ内「ライセンス表示」で確認でき、各ライセンスが優先的に適用されます。
+   GNU LGPL が適用されるコンポーネントについては、第5条にかかわらず、ユーザーは自己の使用のために当該コンポーネントを修正及び交換することができ、かかる修正をデバッグするためにソフトウェアをリバースエンジニアリングすることができます。
 
 8. 保証の免責
    ソフトウェアは「現状のまま」提供され、明示的又は黙示的にいかなる保証も提供されません。これには、商品性、特定目的への適合性、非侵害に関する黙示的保証が含まれますが、これらに限定されません。
@@ -238,6 +245,7 @@ Diese Vereinbarung ist ein rechtsverbindliches Abkommen zwischen dem Urheberrech
 
 7. Komponenten von Drittanbietern
    Die Software enthält Open-Source- und Komponenten von Drittanbietern, die ihren eigenen Lizenzbedingungen unterliegen. Diese sind in der Datei THIRD_PARTY_LICENSES und auf der Anwendungsseite „Lizenzen anzeigen" aufgeführt und unterliegen diesen Lizenzen.
+   Ungeachtet von Abschnitt 5 darf der Nutzer Komponenten, die der GNU LGPL unterliegen, für den eigenen Gebrauch ändern und austauschen sowie die Software zum Debuggen solcher Änderungen einem Reverse Engineering unterziehen.
 
 8. Gewährleistungsausschluss
    DIE SOFTWARE WIRD OHNE MÄNGELHAFTUNG UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STILLSCHWEIGENDE GARANTIE ZUR VERFÜGUNG GESTELLT, EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF GEWÄHRLEISTUNGEN ZUR MARKTGÄNGIGKEIT, EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND NICHTVERLETZUNG VON RECHTEN DRITTER.

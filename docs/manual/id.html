@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panduan Glance</title>
+<meta name="description" content="Glance adalah aplikasi Git untuk Windows. Riwayat, staging, cabang, penyelesaian konflik, rebase, serta review pull request dan merge request dilakukan dalam satu jendela. Aplikasi ini dibuat dengan mempertimbangkan repositori besar yang berisi banyak commit dan file." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id" selected>Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">Unduh</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><ol><li><a href="#install">Instalasi dan menjalankan pertama kali</a></li><li><a href="#window">Jendela</a></li><li><a href="#repos">Membuka dan meng-clone repositori</a></li><li><a href="#history">Riwayat commit</a></li><li><a href="#changes">Perubahan dan commit</a></li><li><a href="#branches">Cabang dan tag</a></li><li><a href="#remotes">Remote</a></li><li><a href="#merge">Merge dan menyelesaikan konflik</a></li><li><a href="#rebase">Rebase</a></li><li><a href="#pick">Cherry-pick, revert, dan stash</a></li><li><a href="#review">Review dan perbandingan</a></li><li><a href="#files">File, riwayat, dan blame</a></li><li><a href="#timeline">Kembali dengan linimasa</a></li><li><a href="#forge">Pull request GitHub dan GitLab</a></li><li><a href="#ai">Review AI dan tugas AI</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH dan penandatanganan</a></li><li><a href="#large">Repositori besar</a></li><li><a href="#settings">Pengaturan dan pembaruan</a></li><li><a href="#shortcuts">Pintasan keyboard</a></li><li><a href="#trouble">Pemecahan masalah</a></li><li><a href="#privacy">Privasi</a></li></ol></nav></details>
+<main>
+<h1>Panduan Glance</h1>
+<p>Glance adalah aplikasi Git untuk Windows. Riwayat, staging, cabang, penyelesaian konflik, rebase, serta review pull request dan merge request dilakukan dalam satu jendela. Aplikasi ini dibuat dengan mempertimbangkan repositori besar yang berisi banyak commit dan file.</p>
+<h2 id="install">Instalasi dan menjalankan pertama kali</h2>
+<p>Unduh penginstal (<code>…-setup.exe</code>) dari <a href="https://github.com/onmcore/glance-releases/releases/latest">halaman Releases</a> lalu jalankan. Penginstal ini untuk Windows 64-bit, dan Anda dapat memasangnya untuk semua pengguna PC atau hanya untuk diri sendiri.</p>
+<p>File ini tidak memiliki sertifikat penandatanganan kode Windows, sehingga Anda mungkin melihat "Windows melindungi PC Anda". Jika Anda mengunduhnya dari halaman Releases di atas, klik <strong>Info selengkapnya</strong>, lalu <strong>Tetap jalankan</strong>. Setelah itu aplikasi sendiri yang memberi tahu versi baru dan memasangnya.</p>
+<p>Pasang juga <a href="https://git-scm.com/download/win">Git for Windows</a>. Beberapa fitur memakai Git: rebase interaktif, membatalkan merge, terminal bawaan, dan penandatanganan GPG.</p>
+<h3 id="first">Repositori pertama Anda</h3>
+<ol>
+<li>Jalankan Glance, klik <b class="ui">Buka Repositori</b>, lalu pilih folder repositori. Jika Anda belum memilikinya, pilih <b class="ui">File</b> → <b class="ui">Clone Repositori</b> dari menu atas.</li>
+<li>Tab <b class="ui">Cabang</b> di kiri menampilkan riwayat commit. Klik sebuah commit untuk melihat detailnya.</li>
+<li>Saat Anda mengubah file, sebuah angka muncul di tab <b class="ui">Perubahan</b>. Ketik pesan lalu tekan <kbd>Ctrl</kbd>+<kbd>Enter</kbd> untuk commit.</li>
+</ol>
+<h2 id="window">Jendela</h2>
+<p><a class="shot" href="img/id/home.png"><img src="img/id/home.png" alt="Jendela Glance dengan cabang di kiri, grafik commit di tengah, dan detail commit di bawah" loading="lazy" /></a></p>
+<p>Ikon di bilah sisi kiri berpindah antarlayar.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Yang ditampilkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Cabang</b></td>
+<td>Grafik commit, cabang, remote, tag, stash, dan submodul</td>
+</tr>
+<tr>
+<td><b class="ui">Perubahan</b></td>
+<td>Perubahan yang belum di-commit, staging, dan commit</td>
+</tr>
+<tr>
+<td><b class="ui">Review</b></td>
+<td>Rentang apa pun sebagai satu diff yang berkesinambungan</td>
+</tr>
+<tr>
+<td><b class="ui">Penjelajah File</b></td>
+<td>Semua file di repositori</td>
+</tr>
+<tr>
+<td><b class="ui">Linimasa</b></td>
+<td>Di mana saja HEAD pernah berada, dan cara kembali</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hubungkan akun ke repositori GitHub atau GitLab maka tab PR/MR muncul. Di tab <b class="ui">Tugas AI</b> Anda menyerahkan pekerjaan ke AI, dan roda gigi di bagian bawah membuka pengaturan. <kbd>Shift</kbd>+<kbd>F</kbd> melipat bilah sisi.</p>
+<ul>
+<li><strong>Tab worktree</strong>: deretan di bawah bilah judul punya satu tab per worktree. Klik untuk berpindah dan gunakan <code>+</code> untuk menambah. Klik kanan untuk menghapusnya. Worktree yang sedang Anda tempati tidak dapat dihapus.</li>
+<li><strong>Bilah status</strong>: menampilkan jumlah perubahan dan progres pemindaian file. Lonceng di ujung kanan adalah <b class="ui">Notifikasi</b>.</li>
+<li><strong>Panel bawah</strong>: <b class="ui">Tampilan</b> → <b class="ui">Panel</b> membuka <b class="ui">Terminal</b> (Git Bash) dan <b class="ui">Riwayat Operasi</b>. <b class="ui">Riwayat Operasi</b> menyimpan langkah dan durasi operasi sebelumnya.</li>
+<li><strong>Tata letak</strong>: <b class="ui">Tampilan</b> → <b class="ui">Tata Letak Daftar Commit</b> menempatkan detail commit di bawah atau di kanan.</li>
+</ul>
+<p>Tekan <kbd>Ctrl</kbd>+<kbd>P</kbd> untuk mencari perintah menu berdasarkan nama lalu menjalankannya.</p>
+<h2 id="repos">Membuka dan meng-clone repositori</h2>
+<p>Gunakan <b class="ui">File</b> → <b class="ui">Buka Repositori</b> atau <b class="ui">Clone Repositori</b>. Klik nama repositori di kiri atas untuk melihat repositori terakhir dan berpindah dari sana. Memilih <b class="ui">Lepas</b> hanya menghapusnya dari daftar; file tetap ada. Repositori yang terakhir terbuka akan kembali saat Anda menjalankan aplikasi lagi.</p>
+<p>Untuk meng-clone, isi alamat HTTPS atau SSH di <b class="ui">URL Repositori</b> dan folder induk di <b class="ui">Jalur Lokal</b>, lalu klik <b class="ui">Clone</b>. Proses clone berjalan di latar belakang sehingga Anda bisa bekerja di tempat lain, dan beberapa clone dapat berjalan sekaligus. Perintah <b class="ui">Batalkan clone</b> menghapus folder yang belum lengkap.</p>
+<h2 id="history">Riwayat commit</h2>
+<p>Daftar di tab <b class="ui">Cabang</b> menampilkan grafik, pesan, penulis, hash, dan tanggal. Klik cabang di kiri untuk melihat riwayatnya, dan gunakan ikon mata di samping cabang lain untuk menampilkannya juga.</p>
+<ul>
+<li><strong>Pencarian</strong>: tekan <kbd>Ctrl</kbd>+<kbd>F</kbd>. Persempit ke <b class="ui">Pesan</b>, <b class="ui">Penulis</b>, atau <b class="ui">Hash</b>, dan pindah antarhasil dengan <kbd>Enter</kbd> dan <kbd>Shift</kbd>+<kbd>Enter</kbd>.</li>
+<li><strong>Induk pertama saja</strong>: tombol di kepala daftar melipat commit yang masuk lewat merge dan menyisakan garis utama. Berguna saat merge membuat grafik melebar.</li>
+<li><strong>Detail</strong>: klik sebuah commit untuk <b class="ui">Info</b> dan <b class="ui">Perubahan</b>. Tab <b class="ui">Perubahan</b> menampilkan semua file yang berubah dalam satu gulungan. Perintah <b class="ui">Buka di jendela baru</b> menyimpan sebuah commit di jendela sendiri selagi Anda melihat yang lain.</li>
+<li><strong>Klik kanan</strong>: cabang dan tag baru, cherry-pick, revert, reset, rebase, perbandingan, dan ekspor patch ada di sini.</li>
+<li><strong>Memulihkan file</strong>: pilih <b class="ui">Pulihkan Versi Ini</b> pada file di sebuah commit untuk mengembalikan hanya file itu ke keadaan saat itu.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Klik kanan sebuah commit dan pilih <b class="ui">Reset ke Commit Ini</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — Pertahankan semua perubahan (di-stage)</b></td>
+<td>Hanya memindahkan cabang. File dan staging tetap apa adanya.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — Pertahankan perubahan (belum di-stage)</b></td>
+<td>Memindahkan cabang dan meng-unstage semuanya. File tetap ada.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — Buang semua perubahan</b></td>
+<td>File ikut disamakan dengan commit. Perubahan yang belum di-commit hilang; file baru yang tidak dilacak dibiarkan.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Perubahan dan commit</h2>
+<p><a class="shot" href="img/id/changes.png"><img src="img/id/changes.png" alt="Layar perubahan dengan file yang di-stage dan diubah, diff per baris, dan kotak commit" loading="lazy" /></a></p>
+<p>Tab <b class="ui">Perubahan</b> memisahkan file yang di-stage, diubah, dan berkonflik. Perubahan file muncul sendiri; jika ada yang tampak hilang, tekan <kbd>F5</kbd> untuk memindai lagi.</p>
+<h3 id="staging">Staging</h3>
+<ul>
+<li><strong>File dan folder</strong>: jalankan <b class="ui">Stage</b> dan <b class="ui">Unstage</b> dengan tombol di daftar atau lewat klik kanan. Pilih beberapa sekaligus dengan klik <kbd>Ctrl</kbd> atau <kbd>Shift</kbd>.</li>
+<li><strong>Kotak centang</strong>: file yang dicentang masuk ke commit ini meskipun belum Anda stage. File yang di-stage selalu tercentang.</li>
+<li><strong>Baris tertentu</strong>: klik atau seret melewati baris di diff, lalu stage atau buang hanya baris itu. <kbd>[</kbd> dan <kbd>]</kbd> melompat antar-hunk.</li>
+<li><strong>Membuang</strong>: <b class="ui">Buang perubahan</b> menghapus perubahan pada sebuah file atau pada baris yang dipilih. Membuang file baru akan menghapus file itu.</li>
+<li><strong>Membuang semuanya</strong>: tombol tempat sampah di kepala daftar file yang diubah membuang semua perubahan yang belum di-stage dan menghapus file baru. <b class="ui">Cabang</b> → <b class="ui">Buang Semua Perubahan</b> mengembalikan semuanya, termasuk yang di-stage, ke HEAD tetapi mempertahankan file baru yang tidak dilacak.</li>
+</ul>
+<p>Diff dapat ditampilkan sebagai <b class="ui">Tampilan menyatu</b> atau <b class="ui">Tampilan terpisah</b>, dengan karakter yang berubah disorot di dalam setiap baris. Gambar dibandingkan dengan mode <b class="ui">Geser</b> dan <b class="ui">Tumpuk transparan</b>. Kepala diff menampilkan pengodean dan akhiran baris file; untuk file yang belum di-stage, klik label itu untuk mengonversinya.</p>
+<h3 id="commit">Commit</h3>
+<p>Ketik pesan di kotak bawah lalu tekan tombol commit atau <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Chip di samping tombol menunjukkan apa yang akan di-commit. Jika tidak ada yang di-stage atau dicentang, semuanya di-commit. Panah pada tombol menawarkan <b class="ui">Commit dan Push</b> dan <b class="ui">Commit dan Sinkronkan</b>.</p>
+<p>Di bawah <b class="ui">Opsi commit</b>:</p>
+<ul>
+<li><b class="ui">Rekan penulis</b>: isi nama dan email untuk menambahkan baris <code>Co-authored-by</code>, atau pilih dari <b class="ui">Kontributor terbaru</b>.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Penulis</b>, <b class="ui">Tanggal</b></li>
+</ul>
+<p>Penandatanganan commit mengikuti konfigurasi Git Anda (<code>commit.gpgsign</code>). Glance menandatangani sendiri dengan kunci SSH tanpa enkripsi; GPG dan kunci berfrasa sandi diserahkan ke Git.</p>
+<h3 id="amend">Amend dan fixup</h3>
+<p>Klik chip hash commit di kotak commit.</p>
+<ul>
+<li>Pilih commit terakhir (HEAD) untuk meng-amend-nya. Pesan dan penulis terisi, dan area stage menampilkan hasil amend.</li>
+<li>Pilih commit yang lebih lama untuk membuat commit fixup baginya: <b class="ui">buang pesan</b>, <b class="ui">ganti pesan</b>, atau <b class="ui">gabung pesan</b>. Anda juga bisa memulai dari menu klik kanan di daftar commit.</li>
+</ul>
+<p>Setelah commit fixup menumpuk, sebuah bilah muncul di atas daftar commit. <b class="ui">Gabungkan</b> membuka rebase interaktif dengan urutan yang sudah terisi.</p>
+<h3 id="onto">Commit ke cabang lain</h3>
+<p>Pilih cabang lain, atau <b class="ui">Commit ke cabang baru</b>, dari chip cabang di kotak commit. Hanya perubahan yang di-stage yang di-commit ke sana, tanpa checkout. Cabang, file, dan staging Anda saat ini tidak berubah. Jika perubahan itu akan berkonflik, tidak ada yang ditulis.</p>
+<h2 id="branches">Cabang dan tag</h2>
+<p>Klik dua kali sebuah cabang, atau klik kanan, untuk <b class="ui">Checkout</b>. Jika ada perubahan yang belum di-commit, Anda memilih <b class="ui">Pertahankan perubahan</b>, <b class="ui">Stash</b>, <b class="ui">Stash dan terapkan lagi</b>, atau <b class="ui">Buang</b>. Checkout cabang remote membuat cabang lokal yang melacaknya.</p>
+<ul>
+<li><strong>Membuat</strong>: <b class="ui">Cabang</b> → <b class="ui">Cabang Baru</b>, atau klik kanan sebuah commit atau cabang.</li>
+<li><strong>Klik kanan</strong>: merge, rebase, bandingkan, ganti nama, atur upstream, dan hapus.</li>
+<li><strong>Menghapus</strong>: Anda juga bisa memilih cabang lalu menekan <kbd>Delete</kbd>. Jika ada commit yang hanya terdapat di cabang itu, Anda diberi tahu jumlahnya dan ditanya lagi. Cabang yang sedang di-checkout tidak dapat dihapus.</li>
+<li><strong>Tag</strong>: tambahkan pesan untuk membuat tag beranotasi. Klik kanan sebuah tag untuk mem-push, checkout, atau menghapusnya.</li>
+<li><strong>Detached HEAD</strong>: checkout tag atau commit menampilkan penanda, dan pull serta push tidak tersedia. Klik <b class="ui">Buat cabang di sini</b> untuk membuat cabang agar commit Anda tidak hilang.</li>
+</ul>
+<h2 id="remotes">Remote</h2>
+<p>Tombol <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b>, dan <b class="ui">Sinkronkan</b> di bilah alat membuka jendela berisi opsinya. Tambahkan remote dengan <b class="ui">Repositori</b> → <b class="ui">Tambah Remote</b>, dan klik kanan remote di bilah sisi untuk mengubah atau menghapusnya.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: dapat mengambil beberapa remote sekaligus dan melaporkan cabang baru, tag, dan jumlah commit. Proses ini juga berjalan setiap 3 menit; ubah intervalnya atau matikan di <b class="ui">Pengaturan</b> → <b class="ui">Fitur Git</b>. Fetch otomatis tidak pernah menghapus tag yang belum di-push atau cabang lokal.</li>
+<li><strong><b class="ui">Pull</b></strong>: pilih <b class="ui">Merge (FF saja)</b>, <b class="ui">Merge</b>, atau <b class="ui">Rebase</b>. Jika perubahan yang belum di-commit menghalanginya, Anda ditanya apakah akan di-stash lalu dicoba lagi.</li>
+<li><strong><b class="ui">Push</b></strong>: opsi untuk mengatur upstream dan mem-push tag. <b class="ui">Force</b> menimpa riwayat remote. <b class="ui">Force with lease</b> muncul saat Anda mengganti mesin push ke Git CLI di <b class="ui">Fitur Git</b>.</li>
+<li><strong><b class="ui">Sinkronkan</b></strong>: pull, lalu push, dalam satu langkah. Tidak pernah force-push.</li>
+</ul>
+<p>Operasi yang sedang berjalan terlihat pada tombolnya atau baris cabang, dan pada ikon taskbar saat jendela diminimalkan.</p>
+<h2 id="merge">Merge dan menyelesaikan konflik</h2>
+<p>Klik kanan sebuah cabang untuk me-merge-nya ke cabang saat ini. Jika ada konflik, file-nya tercantum di tab <b class="ui">Perubahan</b>. Klik salah satu untuk membuka editor merge.</p>
+<p><a class="shot" href="img/id/merge.png"><img src="img/id/merge.png" alt="Editor merge yang menampilkan Ours, Theirs, dan hasilnya" loading="lazy" /></a></p>
+<ol>
+<li>Pindah antarkonflik dengan <kbd>[</kbd> dan <kbd>]</kbd>.</li>
+<li>Klik <b class="ui">Pakai Ours</b> atau <b class="ui">Pakai Theirs</b>, atau ubah sendiri hasilnya.</li>
+<li>Klik <b class="ui">Selesaikan</b> untuk menyelesaikan file. Untuk file biner, pilih sisi mana yang dipertahankan.</li>
+<li>Setelah semuanya selesai, commit. Saat rebase, klik <b class="ui">Lanjutkan</b>.</li>
+</ol>
+<p><b class="ui">Abort</b> mengembalikan Anda ke titik awal. Pilih <b class="ui">Alat Merge Eksternal</b> di <b class="ui">Pengaturan</b> → <b class="ui">Editor</b> untuk membuka file di alat tersebut. Pilihan ini disimpan di Git sebagai <code>merge.tool</code>.</p>
+<h3 id="forecast">Prakiraan konflik dan radar</h3>
+<ul>
+<li><strong>Prakiraan</strong>: <code>✓</code> di samping cabang berarti tidak ada konflik, <code>⚠</code> berarti konflik diperkirakan terjadi. Yang diperiksa adalah merge ke cabang bawaan remote, atau, untuk cabang dengan commit masuk, pull dari upstream-nya. Jika Glance tidak dapat memastikannya, tidak ada yang ditampilkan. Klik lencana untuk melihat file di tab <b class="ui">Review</b>.</li>
+<li><strong>Radar</strong>: jika file yang sedang Anda ubah juga berubah di cabang remote lain, daftar <b class="ui">Perubahan</b> dan kotak commit memberitahukannya. Radar mengetahui apa yang dibawa fetch terakhir Anda.</li>
+</ul>
+<p>Keduanya hanya memberi informasi; tidak ada yang memblokir apa pun.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Klik kanan sebuah cabang atau commit untuk rebase ke atasnya. Selesaikan konflik seperti di atas, lalu klik <b class="ui">Lanjutkan</b>.</p>
+<h3 id="interactive">Rebase interaktif</h3>
+<p>Klik kanan sebuah commit dan pilih <b class="ui">Rebase interaktif dari sini</b>, atau klik kanan sebuah cabang dan pilih <b class="ui">Rebase interaktif</b>. Menyeret commit di daftar juga membukanya.</p>
+<p><a class="shot" href="img/id/rebase.png"><img src="img/id/rebase.png" alt="Jendela rebase interaktif dengan daftar commit dan aksi untuk masing-masing" loading="lazy" /></a></p>
+<p>Beri setiap commit aksi <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b>, atau <b class="ui">drop</b>. Ubah urutan dengan menyeret baris atau dengan <kbd>Alt</kbd>+<kbd>↑</kbd> dan <kbd>Alt</kbd>+<kbd>↓</kbd>, serta urungkan atau ulangi dengan <kbd>Ctrl</kbd>+<kbd>Z</kbd> dan <kbd>Ctrl</kbd>+<kbd>Y</kbd>. <b class="ui">Mulai Rebase</b> menerapkan rencana.</p>
+<p>Fitur ini tidak tersedia untuk commit pertama repositori atau di worktree tertaut. Commit merge tidak dimasukkan ke daftar dan riwayat menjadi linear. Batasnya 1.000 commit. Jika Anda mengubah commit yang sudah di-push, Anda diperingatkan bahwa force push akan diperlukan.</p>
+<h2 id="pick">Cherry-pick, revert, dan stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Klik kanan sebuah commit untuk cherry-pick, atau ambil seluruh rangkaian dari commit yang dipilih sampai commit ini. Jendela opsi memuat <b class="ui">Terapkan tanpa commit</b>, <b class="ui">Catat commit sumber</b>, dan <b class="ui">Terapkan ke</b>. Untuk commit merge, Anda juga harus memilih <b class="ui">Induk mainline</b>.</p>
+<p>Jika sebuah commit akan berkonflik bila diambil sendirian, Anda diberi tahu lebih dulu dan diperlihatkan commit sebelumnya yang layak dibawa serta.</p>
+<h3 id="revert">Revert</h3>
+<p>Klik kanan sebuah commit untuk me-revert-nya. Commit baru membatalkan perubahannya dan riwayat tetap ada.</p>
+<h3 id="stash">Stash</h3>
+<p>Tombol <b class="ui">Stash</b> di bilah alat menyisihkan perubahan, dengan opsi <b class="ui">Kecualikan perubahan yang belum di-stage</b> dan <b class="ui">Biarkan perubahan yang di-stage di working tree</b>. Klik sebuah stash di bilah sisi untuk melihatnya serta menjalankan <b class="ui">Pop</b>, <b class="ui">Terapkan</b>, atau <b class="ui">Drop</b>. Jika penerapannya berkonflik, stash dipertahankan.</p>
+<h3 id="patch">Patch</h3>
+<p>Klik kanan sebuah commit dan gunakan <b class="ui">Ekspor sebagai Patch</b> untuk menulis file <code>.patch</code>. Terapkan patch yang Anda terima dengan <b class="ui">Repositori</b> → <b class="ui">Terapkan Patch</b>. Hanya file yang berubah, jadi stage dan commit sendiri.</p>
+<h2 id="review">Review dan perbandingan</h2>
+<p>Tab <b class="ui">Review</b> menampilkan semua yang berubah di antara dua titik, file demi file.</p>
+<p><a class="shot" href="img/id/review.png"><img src="img/id/review.png" alt="Layar review dengan chip rentang di atas dan diff beberapa file" loading="lazy" /></a></p>
+<ul>
+<li>Tentukan <b class="ui">Basis</b> dan <b class="ui">Bandingkan dengan</b> dengan chip rentang: cabang, tag, commit terbaru, atau <b class="ui">Working tree</b>.</li>
+<li>Di daftar commit, klik <kbd>Shift</kbd> pada commit kedua untuk melihat apa yang ada di antaranya.</li>
+<li>Memilih bandingkan dari menu klik kanan cabang, tag, atau commit juga membuka layar ini.</li>
+</ul>
+<p>Di atas 10.000 file, hanya 10.000 pertama yang dicantumkan.</p>
+<h2 id="files">File, riwayat, dan blame</h2>
+<p>Klik sebuah file di tab <b class="ui">Penjelajah File</b> untuk membukanya dengan penyorotan sintaks. Markdown beralih antara <b class="ui">Pratinjau</b> dan <b class="ui">Sumber</b>, CSV dan TSV antara <b class="ui">Tabel</b> dan <b class="ui">Sumber</b>. <kbd>Ctrl</kbd>+<kbd>F</kbd> mencari di dalam file.</p>
+<p>Klik kanan sebuah file untuk:</p>
+<ul>
+<li><b class="ui">Riwayat File</b>: commit yang mengubahnya</li>
+<li><b class="ui">Blame</b>: commit terakhir yang mengubah setiap baris. Klik kanan sebuah baris dan pilih <b class="ui">Blame ulang pada commit ini</b> untuk menelusuri lebih jauh.</li>
+</ul>
+<p>Buka Blame dari daftar <b class="ui">Perubahan</b> maka baris yang belum di-commit juga ditandai.</p>
+<h2 id="timeline">Kembali dengan linimasa</h2>
+<p>Tab <b class="ui">Linimasa</b> menampilkan reflog repositori menurut urutan waktu: setiap commit, checkout, reset, rebase, dan perpindahan HEAD lainnya, termasuk yang dilakukan dengan alat lain.</p>
+<p><a class="shot" href="img/id/timeline.png"><img src="img/id/timeline.png" alt="Layar linimasa dengan entri berurutan waktu dan tombol pemulihan" loading="lazy" /></a></p>
+<p>Pilih sebuah entri, lalu:</p>
+<ul>
+<li><b class="ui">Cabang baru dari titik ini</b>: menyimpan titik itu sebagai cabang tanpa mengubah apa pun yang lain. Coba ini dulu saat mencari commit yang hilang.</li>
+<li><b class="ui">Cherry-pick commit ini ke cabang saat ini</b></li>
+<li><b class="ui">Reset cabang saat ini ke titik ini</b>: hard reset. Tidak akan dijalankan selama file yang dilacak punya perubahan yang belum di-commit. Reset yang baru saja Anda lakukan dapat dibatalkan dengan <b class="ui">Urungkan</b>.</li>
+</ul>
+<p>Perubahan yang tidak pernah Anda commit tidak ada di reflog dan tidak bisa dikembalikan dengan cara ini.</p>
+<h2 id="forge">Pull request GitHub dan GitLab</h2>
+<h3 id="login">Masuk akun</h3>
+<p>Buka <b class="ui">Pengaturan</b> → <b class="ui">Integrasi</b> dan klik <b class="ui">Tambah akun</b>.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Masuk dengan kode di browser</b> atau <b class="ui">Token akses pribadi</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Masuk lewat browser</b> atau <b class="ui">Token akses pribadi</b></li>
+</ul>
+<p>Untuk GitHub Enterprise atau GitLab yang dikelola sendiri, isi alamatnya dan Glance mendeteksi jenisnya. Anda dapat menambahkan beberapa akun, dan setiap repositori mengingat akun yang Anda pilih. Token disimpan di penyimpanan kredensial Windows.</p>
+<h3 id="pr">Review dan merge</h3>
+<p>Klik sebuah item dalam daftar di tab PR/MR. Tabnya adalah <b class="ui">Review</b>, <b class="ui">Aktivitas</b>, <b class="ui">Commit</b>, <b class="ui">Pemeriksaan</b>, dan <b class="ui">File berubah</b>.</p>
+<ul>
+<li><strong>Komentar baris</strong>: beri komentar pada baris di <b class="ui">File berubah</b>, balas utas, dan ubah status selesainya.</li>
+<li><strong>Mengirim review</strong>: <b class="ui">Setujui</b>, <b class="ui">Minta perubahan</b>, atau <b class="ui">Komentar</b>. Pilihan yang tersedia bergantung pada layanan.</li>
+<li><strong>Membuat</strong>: klik <code>+</code> di atas daftar. Cabang sumber dan tujuan sudah terisi.</li>
+<li><strong>Merge</strong>: klik <b class="ui">Merge</b> dan pilih metode. Anda juga bisa memilih <b class="ui">Hapus cabang sumber</b>.</li>
+<li><strong>Tertinggal</strong>: tombol <b class="ui">Perbarui cabang</b> atau <b class="ui">Rebase</b> muncul.</li>
+</ul>
+<p>Daftar disegarkan sendiri. Ubah intervalnya atau matikan dengan <b class="ui">Interval penyegaran</b> di <b class="ui">Integrasi</b>.</p>
+<h3 id="notifications">Notifikasi</h3>
+<p>Penyebutan dan permintaan review muncul di <b class="ui">Notifikasi</b> dan sebagai notifikasi Windows. Glance memeriksa setiap 5 menit.</p>
+<h2 id="ai">Review AI dan tugas AI</h2>
+<p>Untuk fitur ini Glance menjalankan CLI <strong>Claude Code</strong> atau <strong>Codex</strong> yang sudah Anda pasang dan masuki akunnya di PC Anda. Pemakaian dan biaya dibebankan ke akun CLI itu. Pilih CLI dan model di <b class="ui">Pengaturan</b> → <b class="ui">Integrasi</b>. Langkah implementasi pada tugas AI memerlukan Claude Code.</p>
+<p><strong>Yang keluar dari PC Anda</strong>: diff yang akan di-review, file repositori yang dibaca AI, instruksi Anda, dan pedoman review dikirim lewat CLI pilihan Anda ke Anthropic atau OpenAI. Saat me-review pull request, token GitHub atau GitLab yang Anda hubungkan ke Glance diteruskan ke proses itu agar dapat membaca request-nya. Untuk kode perusahaan, pastikan Anda diizinkan mengirimnya.</p>
+<h3 id="ai-review">Review AI</h3>
+<p>Klik <b class="ui">Review AI</b> di tab <b class="ui">Review</b> atau pada pull request. Anda mendapat daftar temuan, masing-masing dengan tingkat keparahan. Ubah, keluarkan yang tidak Anda inginkan, dan kirim hanya yang dipilih. Jika Anda mengaktifkan <b class="ui">Kirim langsung</b> di pengaturan, hasil dikirim tanpa bertanya. Review otomatis memantau repositori yang Anda aktifkan untuk pull request atau permintaan review baru.</p>
+<p>Codex tidak bisa dicegah membaca file di luar repositori. Gunakan Claude untuk pull request yang tidak Anda percayai.</p>
+<h3 id="ai-tasks">Tugas AI</h3>
+<p>Klik <b class="ui">Tugas baru</b> di tab <b class="ui">Tugas AI</b>. Tulis sendiri atau lampirkan tautan issue Jira.</p>
+<ol>
+<li>AI mengusulkan rencana. Bacalah lalu klik <b class="ui">Setujui</b>.</li>
+<li>AI mengubah file, di worktree baru atau yang sudah Anda miliki. Anda bisa menambahkan instruksi di obrolan.</li>
+<li>Periksa file yang berubah, lalu commit atau batalkan perubahannya. Tidak ada yang di-commit sendiri.</li>
+<li>Jalankan perintah build dan test Anda dan biarkan AI me-review pekerjaannya sendiri.</li>
+<li>Setelah Anda konfirmasi, Glance mem-push dan membuka pull request.</li>
+</ol>
+<p>Pemeriksaan menjalankan kode tulisan AI di PC Anda. Lihat dulu apa yang berubah.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>Dukungan LFS sudah bawaan, jadi Anda tidak perlu memasang <code>git-lfs</code>. Fitur ini berlaku di mana pun <code>.gitattributes</code> menyatakan <code>filter=lfs</code>. Jika ingin <code>git-lfs</code> yang mengunduh, ubah di <b class="ui">Fitur Git</b>.</p>
+<ul>
+<li><strong>Penguncian</strong>: klik kanan sebuah file untuk <b class="ui">Kunci</b> dan <b class="ui">Buka Kunci</b>. <b class="ui">Terkunci Saja</b> hanya mencantumkan file yang terkunci.</li>
+<li><strong>File besar yang tidak dilacak LFS</strong>: file biner baru yang besar mendapat lencana <code>LFS?</code>. Klik kanan lalu pilih <b class="ui">Ubah ke LFS</b>.</li>
+<li><strong>Pemulihan</strong>: temukan dan pulihkan file yang tertinggal sebagai pointer dengan <b class="ui">LFS</b> → <b class="ui">Periksa &amp; Pulihkan</b> di menu atas.</li>
+<li><strong>Ruang disk</strong>: <b class="ui">LFS</b> → <b class="ui">Penyimpanan</b> membagi ruang yang dipakai file LFS lokal menjadi <b class="ui">Dipakai</b> (commit saat ini), <b class="ui">Dipertahankan</b> (cabang dan tag), <b class="ui">Versi lama</b> (riwayat lebih lama), dan <b class="ui">Yatim</b> (tidak dipakai di mana pun). Tombol <b class="ui">Bersihkan</b> menghapus file dalam kategori <b class="ui">Yatim</b>. File dalam kategori <b class="ui">Versi lama</b> hanya dihapus jika Anda mengaktifkan opsi itu, dan hanya jika remote memilikinya. File yang dihapus tidak masuk ke Keranjang Sampah, jadi periksa daftarnya sebelum melanjutkan.</li>
+</ul>
+<p>Inisialisasi dan perbarui submodul dari bilah sisi, dan tambahkan dengan <b class="ui">Repositori</b> → <b class="ui">Tambah Submodul</b>.</p>
+<h2 id="ssh">SSH dan penandatanganan</h2>
+<p>Kelola di <b class="ui">Pengaturan</b> → <b class="ui">Kunci SSH</b>.</p>
+<ol>
+<li>Klik <b class="ui">+ Buat kunci</b> untuk membuat kunci. Ed25519 disarankan.</li>
+<li>Tambahkan kunci publik ke GitHub atau GitLab.</li>
+<li>Untuk memakai kunci berbeda per host, klik <b class="ui">+ Tambah host</b>. Ini mengubah <code>~/.ssh/config</code> secara langsung dan membiarkan entri lain.</li>
+</ol>
+<p>Saat pertama kali terhubung ke sebuah server, Anda diperlihatkan kunci host-nya dan ditanya apakah akan mempercayainya. Jika berbeda dari yang tersimpan, Anda melihat fingerprint lama dan baru. Jangan percayai sebelum Anda memastikannya ke administrator.</p>
+<h2 id="large">Repositori besar</h2>
+<ul>
+<li>Daftar commit hanya menggambar yang terlihat, dan perubahan file hanya memindai ulang yang berubah.</li>
+<li>Di repositori yang sangat besar, misalnya dengan index lebih dari 100 MB, pull, merge, dan operasi serupa diserahkan ke Git CLI untuk menghemat memori. Log operasi mencatatnya dalam satu baris.</li>
+<li>Jika <b class="ui">Disarankan untuk repositori sangat besar</b> muncul di <b class="ui">Git Config</b>, bacalah lalu klik <b class="ui">Terapkan</b>.</li>
+<li>Jika sebuah operasi memakan waktu bermenit-menit dan penyebabnya Windows Defender, Anda diberi tahu. Untuk folder repositori yang Anda percayai, Anda bisa menambahkan pengecualian di Keamanan Windows.</li>
+</ul>
+<h2 id="settings">Pengaturan dan pembaruan</h2>
+<p><a class="shot" href="img/id/settings.png"><img src="img/id/settings.png" alt="Layar pengaturan dengan kategori di kiri dan opsi di kanan" loading="lazy" /></a></p>
+<p>Tekan <kbd>Ctrl</kbd>+<kbd>,</kbd> untuk membuka pengaturan.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Isinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git Config</b></td>
+<td>Konfigurasi Git seperti <code>user.name</code> dan <code>user.email</code>, secara global atau per repositori</td>
+</tr>
+<tr>
+<td><b class="ui">Fitur Git</b></td>
+<td>Program Git, mesin per fitur, fetch otomatis, pull bawaan</td>
+</tr>
+<tr>
+<td><b class="ui">Bahasa &amp; Istilah</b></td>
+<td>Bahasa dan cara istilah Git ditampilkan</td>
+</tr>
+<tr>
+<td><b class="ui">Tampilan</b></td>
+<td>Tema, skala, font dan ukuran kode, format tanggal, animasi</td>
+</tr>
+<tr>
+<td><b class="ui">Editor</b></td>
+<td>Algoritma diff, alat diff dan merge eksternal</td>
+</tr>
+<tr>
+<td><b class="ui">Pembaruan</b></td>
+<td>Pemeriksaan pembaruan dan kanal</td>
+</tr>
+<tr>
+<td><b class="ui">Kunci SSH</b></td>
+<td>Kunci dan host SSH</td>
+</tr>
+<tr>
+<td><b class="ui">Integrasi</b></td>
+<td>Akun GitHub dan GitLab, koneksi Jira, AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dalam bahasa Korea dan Jepang, beberapa istilah Git (Fetch, Blame) awalnya berbahasa Inggris. Masing-masing bisa Anda ubah di <b class="ui">Bahasa &amp; Istilah</b>.</p>
+<p>Saat aplikasi menawarkan pembaruan, unduh lalu klik <b class="ui">Pasang &amp; Mulai Ulang</b>. Untuk memeriksa sendiri, gunakan <b class="ui">Bantuan</b> → <b class="ui">Periksa Pembaruan</b>. Stable adalah kanal bawaan; aktifkan <b class="ui">Periksa juga pembaruan kanal Preview</b> untuk mendapatkan juga build Preview.</p>
+<h2 id="shortcuts">Pintasan keyboard</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Cari dan jalankan perintah</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Cari commit, atau di dalam file yang sedang dilihat</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Pengaturan</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Lipat atau bentangkan bilah sisi</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Buka atau tutup terminal</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Pindai perubahan lagi</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Hapus cabang yang dipilih</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Hunk sebelumnya atau berikutnya; konflik sebelumnya atau berikutnya di editor merge</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Commit; di kotak tugas AI: kirim</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Tutup jendela dan menu</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Pindahkan commit dalam rebase interaktif</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Urungkan dan ulangi dalam rebase interaktif</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Salin dan tempel di terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Pemecahan masalah</h2>
+<p><strong>File yang berubah tidak muncul.</strong> Tekan <kbd>F5</kbd>. Jika hanya file baru yang hilang, periksa apakah pengaturan Git <code>status.showUntrackedFiles</code> bernilai <code>no</code>. Layar <b class="ui">Perubahan</b> memberi tahu bila demikian.</p>
+<p><strong>Remote atau pengaturan repositori tampak hilang.</strong> Jika folder repositori dimiliki akun Windows lain, konfigurasi repositori tidak dibaca dan <b class="ui">Konfigurasi repositori diabaikan (milik pengguna lain)</b> ditampilkan. Periksa siapa pemilik foldernya.</p>
+<p><strong>Jendela <b class="ui">Perbaikan index</b> muncul.</strong> Informasi index Git rusak. <b class="ui">Perbaiki sekarang</b> memeriksa isi file dan hanya menulis ulang index. File HEAD yang rusak juga memunculkan jendela perbaikan.</p>
+<p><strong>Anda me-reset terlalu jauh atau menghapus cabang.</strong> Temukan titik itu di <a href="#timeline">linimasa</a> lalu buat cabang darinya.</p>
+<p><strong>Aplikasi tertutup tiba-tiba.</strong> Saat dijalankan berikutnya, Anda ditanya apakah akan mengirim data diagnostik (build Stable dan Preview).</p>
+<p><strong>Untuk melaporkan bug</strong>, gunakan <b class="ui">Bantuan</b> → <b class="ui">Laporkan Bug</b>. Akun GitHub tidak diperlukan. Tulis judul dan deskripsi; Anda bisa melihat pratinjau <b class="ui">Sertakan log terbaru</b> dan <b class="ui">Sertakan tangkapan layar jendela saat ini</b>, atau mematikannya. Untuk diskusi terbuka, buka <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> atau <a href="https://github.com/onmcore/glance-releases/discussions">diskusi</a>.</p>
+<h2 id="privacy">Privasi</h2>
+<p>Memakai Glance tidak memerlukan akun, dan tidak ada statistik penggunaan yang dikumpulkan. Pengaturan dan daftar repositori tetap di PC Anda. Glance menggunakan jaringan dalam kasus berikut.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kapan</th>
+<th>Ke mana, dan apa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memeriksa pembaruan</td>
+<td>Server Glance: versi saat ini, sistem operasi, jenis CPU</td>
+</tr>
+<tr>
+<td>Halaman pembaruan di pengaturan</td>
+<td>Mencari versi Git terbaru di GitHub</td>
+</tr>
+<tr>
+<td>Menampilkan gambar penulis</td>
+<td>Hash email ke Gravatar. Dengan akun terhubung, GitHub atau GitLab juga ditanya</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>Remote yang Anda atur</td>
+</tr>
+<tr>
+<td>Dengan akun terhubung</td>
+<td>GitHub atau GitLab, untuk membaca dan menulis pull request serta memeriksa notifikasi</td>
+</tr>
+<tr>
+<td>Gambar di deskripsi PR dan Markdown</td>
+<td>Alamat yang ditunjuk gambar</td>
+</tr>
+<tr>
+<td>Fitur AI</td>
+<td>Anthropic atau OpenAI lewat CLI pilihan Anda. Jika Jira terhubung, issue diambil</td>
+</tr>
+<tr>
+<td>Laporan crash</td>
+<td>Sentry (Amerika Serikat), hanya saat Anda mengklik kirim di jendela</td>
+</tr>
+<tr>
+<td>Laporan bug</td>
+<td>Repositori GitHub privat, hanya saat Anda mengirim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Laporan crash dapat memuat galat, sistem operasi dan versi aplikasi, pengenal perangkat pseudonim, serta jalur file atau nama cabang. Nama pengguna Windows Anda dihapus. Anda melihat teksnya sebelum dikirim. Untuk detailnya, baca <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">kebijakan privasi</a>.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

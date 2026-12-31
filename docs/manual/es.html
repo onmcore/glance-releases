@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manual de Glance</title>
+<meta name="description" content="Glance es una aplicación de Git para Windows. El historial, el stage, las ramas, la resolución de conflictos, el rebase y la revisión de pull/merge requests se hacen en una sola ventana. Está pensada para repositorios grandes, con muchos commits y archivos." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es" selected>Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">Descargar</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Contenido</summary><nav aria-label="Contenido"><ol><li><a href="#install">Instalación y primer arranque</a></li><li><a href="#window">La ventana</a></li><li><a href="#repos">Abrir y clonar repositorios</a></li><li><a href="#history">Historial de commits</a></li><li><a href="#changes">Cambios y commit</a></li><li><a href="#branches">Ramas y etiquetas</a></li><li><a href="#remotes">Remotos</a></li><li><a href="#merge">Merge y resolución de conflictos</a></li><li><a href="#rebase">Rebase</a></li><li><a href="#pick">Cherry-pick, revertir y stash</a></li><li><a href="#review">Revisión y comparación</a></li><li><a href="#files">Archivos, historial y blame</a></li><li><a href="#timeline">Volver atrás con la cronología</a></li><li><a href="#forge">PR/MR de GitHub y GitLab</a></li><li><a href="#ai">Revisión con IA y tareas de IA</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH y firma</a></li><li><a href="#large">Repositorios grandes</a></li><li><a href="#settings">Configuración y actualizaciones</a></li><li><a href="#shortcuts">Atajos de teclado</a></li><li><a href="#trouble">Solución de problemas</a></li><li><a href="#privacy">Privacidad</a></li></ol></nav></details>
+<main>
+<h1>Manual de Glance</h1>
+<p>Glance es una aplicación de Git para Windows. El historial, el stage, las ramas, la resolución de conflictos, el rebase y la revisión de pull/merge requests se hacen en una sola ventana. Está pensada para repositorios grandes, con muchos commits y archivos.</p>
+<h2 id="install">Instalación y primer arranque</h2>
+<p>Descarga el instalador (<code>…-setup.exe</code>) de la <a href="https://github.com/onmcore/glance-releases/releases/latest">página Releases</a> y ejecútalo. Es para Windows de 64 bits, y puedes instalarlo para todos los usuarios del equipo o solo para ti.</p>
+<p>El archivo no tiene certificado de firma de código de Windows, así que puede que veas «Windows protegió su PC». Si lo has descargado de la página Releases de arriba, haz clic en <strong>Más información</strong> y después en <strong>Ejecutar de todas formas</strong>. A partir de entonces la aplicación te avisa de las versiones nuevas y las instala ella misma.</p>
+<p>Instala también <a href="https://git-scm.com/download/win">Git for Windows</a>. Algunas funciones usan Git: el rebase interactivo, abortar un merge, la terminal integrada y la firma GPG.</p>
+<h3 id="first">Tu primer repositorio</h3>
+<ol>
+<li>Abre Glance, haz clic en <b class="ui">Abrir repositorio</b> y elige la carpeta del repositorio. Si todavía no lo tienes, elige <b class="ui">Archivo</b> → <b class="ui">Clonar repositorio</b> en el menú superior.</li>
+<li>La pestaña <b class="ui">Ramas</b> de la izquierda muestra el historial de commits. Haz clic en un commit para ver sus detalles.</li>
+<li>Cuando editas un archivo, aparece un contador en la pestaña <b class="ui">Cambios</b>. Escribe un mensaje y pulsa <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para hacer el commit.</li>
+</ol>
+<h2 id="window">La ventana</h2>
+<p><a class="shot" href="img/es/home.png"><img src="img/es/home.png" alt="Ventana de Glance con las ramas a la izquierda, el grafo de commits en el centro y los detalles del commit debajo" loading="lazy" /></a></p>
+<p>Los iconos de la barra lateral izquierda cambian de pantalla.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pestaña</th>
+<th>Qué muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Ramas</b></td>
+<td>Grafo de commits, ramas, remotos, etiquetas, stashes y submódulos</td>
+</tr>
+<tr>
+<td><b class="ui">Cambios</b></td>
+<td>Cambios sin commit, stage y commit</td>
+</tr>
+<tr>
+<td><b class="ui">Revisión</b></td>
+<td>Cualquier rango como un diff continuo</td>
+</tr>
+<tr>
+<td><b class="ui">Explorador de archivos</b></td>
+<td>Todos los archivos del repositorio</td>
+</tr>
+<tr>
+<td><b class="ui">Cronología</b></td>
+<td>Por dónde ha pasado HEAD y cómo volver</td>
+</tr>
+</tbody>
+</table></div>
+<p>Conecta una cuenta a un repositorio de GitHub o GitLab y aparece una pestaña PR/MR. La pestaña <b class="ui">Tareas de IA</b> es donde encargas trabajo a la IA, y el engranaje de abajo abre la configuración. <kbd>Shift</kbd>+<kbd>F</kbd> pliega la barra lateral.</p>
+<ul>
+<li><strong>Pestañas de worktree</strong>: la franja bajo la barra de título tiene una pestaña por worktree. Haz clic para cambiar y usa <code>+</code> para añadir uno. Haz clic derecho para quitarlo. No puedes quitar el worktree en el que estás.</li>
+<li><strong>Barra de estado</strong>: muestra el número de cambios y el progreso del escaneo de archivos. La campana del extremo derecho es <b class="ui">Notificaciones</b>.</li>
+<li><strong>Panel inferior</strong>: <b class="ui">Ver</b> → <b class="ui">Panel</b> abre la <b class="ui">Terminal</b> (Git Bash) y <b class="ui">Operaciones</b>. <b class="ui">Operaciones</b> conserva los pasos y la duración de las operaciones anteriores.</li>
+<li><strong>Diseño</strong>: <b class="ui">Ver</b> → <b class="ui">Diseño de la lista de commits</b> pone los detalles del commit debajo o a la derecha.</li>
+</ul>
+<p>Pulsa <kbd>Ctrl</kbd>+<kbd>P</kbd> para buscar un comando del menú por su nombre y ejecutarlo.</p>
+<h2 id="repos">Abrir y clonar repositorios</h2>
+<p>Usa <b class="ui">Archivo</b> → <b class="ui">Abrir repositorio</b> o <b class="ui">Clonar repositorio</b>. Haz clic en el nombre del repositorio, arriba a la izquierda, para ver tus repositorios recientes y cambiar desde ahí. Elegir <b class="ui">Quitar</b> solo lo saca de la lista; los archivos se quedan. El último repositorio que tenías abierto vuelve la próxima vez que arranques.</p>
+<p>Para clonar, pon una dirección HTTPS o SSH en <b class="ui">URL del repositorio</b> y una carpeta superior en <b class="ui">Ruta local</b>, y haz clic en <b class="ui">Clonar</b>. El clonado se ejecuta en segundo plano, así que puedes seguir trabajando en otros repositorios, y puede haber varios clonados a la vez. <b class="ui">Cancelar clonado</b> borra la carpeta a medias.</p>
+<h2 id="history">Historial de commits</h2>
+<p>La lista de la pestaña <b class="ui">Ramas</b> muestra el grafo, el mensaje, el autor, el hash y la fecha. Haz clic en una rama de la izquierda para ver su historial, y usa el icono del ojo junto a otras ramas para mostrarlas también.</p>
+<ul>
+<li><strong>Búsqueda</strong>: pulsa <kbd>Ctrl</kbd>+<kbd>F</kbd>. Acótala a <b class="ui">Mensaje</b>, <b class="ui">Autor</b> o <b class="ui">Hash</b> y muévete por los resultados con <kbd>Enter</kbd> y <kbd>Shift</kbd>+<kbd>Enter</kbd>.</li>
+<li><strong>Solo primer padre</strong>: el botón de la cabecera de la lista pliega los commits que entraron por merges y deja la línea principal. Útil cuando los merges ensanchan el grafo.</li>
+<li><strong>Detalles</strong>: haz clic en un commit para ver <b class="ui">Información</b> y <b class="ui">Cambios</b>. <b class="ui">Cambios</b> muestra todos los archivos cambiados en un solo desplazamiento. <b class="ui">Abrir en una ventana nueva</b> deja un commit en su propia ventana mientras miras otros.</li>
+<li><strong>Clic derecho</strong>: aquí están la rama y la etiqueta nuevas, cherry-pick, revertir, reset, rebase, comparar y exportar parche.</li>
+<li><strong>Restaurar un archivo</strong>: elige <b class="ui">Restaurar esta versión</b> en un archivo de un commit para devolver solo ese archivo a como estaba.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Haz clic derecho en un commit y elige <b class="ui">Reset a este commit</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft: conservar todos los cambios (en stage)</b></td>
+<td>Solo mueve la rama. Los archivos y el stage quedan como están.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed: conservar los cambios (fuera del stage)</b></td>
+<td>Mueve la rama y saca todo del stage. Los archivos se quedan.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard: descartar todos los cambios</b></td>
+<td>Hace que los archivos también coincidan con el commit. Se pierden los cambios sin commit; los archivos nuevos sin seguimiento no se tocan.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Cambios y commit</h2>
+<p><a class="shot" href="img/es/changes.png"><img src="img/es/changes.png" alt="Pantalla de cambios con archivos en stage y modificados, un diff línea a línea y el cuadro de commit" loading="lazy" /></a></p>
+<p>La pestaña <b class="ui">Cambios</b> separa los archivos en stage, los modificados y los que tienen conflictos. Los cambios de archivos aparecen solos; si parece que falta algo, pulsa <kbd>F5</kbd> para volver a escanear.</p>
+<h3 id="staging">Stage</h3>
+<ul>
+<li><strong>Archivos y carpetas</strong>: <b class="ui">Stage</b> y <b class="ui">Unstage</b> con los botones de la lista o con clic derecho. Selecciona varios con <kbd>Ctrl</kbd> o <kbd>Shift</kbd> y clic.</li>
+<li><strong>Casillas</strong>: un archivo marcado entra en este commit aunque no esté en stage. Los archivos en stage siempre están marcados.</li>
+<li><strong>Líneas sueltas</strong>: haz clic o arrastra sobre líneas del diff y añade al stage o descarta solo esas. <kbd>[</kbd> y <kbd>]</kbd> saltan entre hunks.</li>
+<li><strong>Descartar</strong>: <b class="ui">Descartar cambios</b> elimina los cambios de un archivo o de las líneas seleccionadas. Descartar un archivo nuevo lo borra.</li>
+<li><strong>Descartarlo todo</strong>: el botón de la papelera en la cabecera de la lista de modificados descarta todos los cambios fuera del stage y borra los archivos nuevos. <b class="ui">Rama</b> → <b class="ui">Descartar todos los cambios</b> devuelve todo, incluido el stage, a HEAD, pero conserva los archivos nuevos sin seguimiento.</li>
+</ul>
+<p>Los diffs se pueden ver en <b class="ui">Vista unificada</b> o <b class="ui">Vista dividida</b>, con los caracteres cambiados resaltados dentro de cada línea. Las imágenes se comparan con <b class="ui">Deslizar</b> y <b class="ui">Superponer</b>. La cabecera del diff muestra la codificación y los finales de línea del archivo; en un archivo que no has añadido al stage, haz clic en esa etiqueta para convertirlo.</p>
+<h3 id="commit">Commit</h3>
+<p>Escribe un mensaje en el cuadro de abajo y pulsa el botón de commit o <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Las etiquetas junto al botón muestran qué se va a incluir. Si no hay nada en stage ni marcado, se incluye todo. La flecha del botón ofrece <b class="ui">Commit y Push</b> y <b class="ui">Commit y Sincronizar</b>.</p>
+<p>En <b class="ui">Opciones de commit</b>:</p>
+<ul>
+<li><b class="ui">Coautores</b>: escribe un nombre y un correo para añadir una línea <code>Co-authored-by</code>, o elige entre <b class="ui">Colaboradores recientes</b>.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Autor</b>, <b class="ui">Fecha</b></li>
+</ul>
+<p>La firma de commits sigue tu configuración de Git (<code>commit.gpgsign</code>). Glance firma por sí mismo con una clave SSH sin cifrar; las claves GPG y las protegidas con frase de contraseña se entregan a Git.</p>
+<h3 id="amend">Enmendar y fixup</h3>
+<p>Haz clic en la etiqueta del hash en el cuadro de commit.</p>
+<ul>
+<li>Elige el último commit (HEAD) para enmendarlo. El mensaje y el autor vienen rellenados, y la zona de stage muestra el resultado de la enmienda.</li>
+<li>Elige un commit anterior para crear un commit fixup para él: <b class="ui">descartar mensaje</b>, <b class="ui">reemplazar mensaje</b> o <b class="ui">combinar mensaje</b>. También puedes empezar desde el menú contextual de la lista de commits.</li>
+</ul>
+<p>Cuando se acumulan commits fixup, aparece una barra sobre la lista de commits. <b class="ui">Combinar</b> abre el rebase interactivo con el orden ya preparado.</p>
+<h3 id="onto">Commit en otra rama</h3>
+<p>Elige otra rama, o <b class="ui">Commit en una rama nueva</b>, en la etiqueta de rama del cuadro de commit. Allí solo se incluyen los cambios en stage, sin hacer checkout. Tu rama actual, los archivos y el stage no cambian. Si los cambios provocaran un conflicto, no se escribe nada.</p>
+<h2 id="branches">Ramas y etiquetas</h2>
+<p>Haz doble clic en una rama, o clic derecho, para hacer <b class="ui">Checkout</b>. Con cambios sin commit eliges entre <b class="ui">Conservar cambios</b>, <b class="ui">Stash</b>, <b class="ui">Stash y reaplicar</b> o <b class="ui">Descartar</b>. Hacer checkout de una rama remota crea una rama local que la sigue.</p>
+<ul>
+<li><strong>Crear</strong>: <b class="ui">Rama</b> → <b class="ui">Nueva rama</b>, o clic derecho en un commit o una rama.</li>
+<li><strong>Clic derecho</strong>: merge, rebase, comparar, cambiar el nombre, definir upstream y eliminar.</li>
+<li><strong>Eliminar</strong>: también puedes seleccionar una rama y pulsar <kbd>Delete</kbd>. Si hay commits que solo existen en esa rama, se te dice cuántos y se te vuelve a preguntar. La rama activa no se puede eliminar.</li>
+<li><strong>Etiquetas</strong>: añade un mensaje para crear una etiqueta anotada. Haz clic derecho en una etiqueta para hacer push, checkout o eliminarla.</li>
+<li><strong>Detached HEAD</strong>: al hacer checkout de una etiqueta o un commit aparece un indicador, y pull y push no están disponibles. Haz clic en <b class="ui">Crear rama aquí</b> para crear una rama y no perder tus commits.</li>
+</ul>
+<h2 id="remotes">Remotos</h2>
+<p>Los botones <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b> y <b class="ui">Sincronizar</b> de la barra de herramientas abren una ventana con sus opciones. Añade un remoto con <b class="ui">Repositorio</b> → <b class="ui">Añadir remoto</b>, y haz clic derecho en un remoto de la barra lateral para editarlo o quitarlo.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: trae varios remotos a la vez e informa de ramas nuevas, etiquetas y número de commits. También se ejecuta cada 3 minutos; cambia el intervalo o desactívalo en <b class="ui">Configuración</b> → <b class="ui">Funciones de Git</b>. El fetch automático nunca elimina etiquetas sin enviar ni ramas locales.</li>
+<li><strong><b class="ui">Pull</b></strong>: elige <b class="ui">Merge (FF only)</b>, <b class="ui">Merge</b> o <b class="ui">Rebase</b>. Si los cambios sin commit lo impiden, se te pregunta si quieres guardarlos en un stash y volver a intentarlo.</li>
+<li><strong><b class="ui">Push</b></strong>: opciones para definir el upstream y enviar etiquetas. <b class="ui">Force</b> sobrescribe el historial remoto. <b class="ui">Force with lease</b> aparece cuando cambias el motor de push a Git CLI en <b class="ui">Funciones de Git</b>.</li>
+<li><strong><b class="ui">Sincronizar</b></strong>: pull y después push en un solo paso. Nunca fuerza el push.</li>
+</ul>
+<p>Una operación en curso se ve en su botón o en la fila de la rama, y en el icono de la barra de tareas, con una barra de progreso, cuando la ventana está minimizada.</p>
+<h2 id="merge">Merge y resolución de conflictos</h2>
+<p>Haz clic derecho en una rama para hacer merge en la actual. Si hay conflictos, los archivos aparecen en la pestaña <b class="ui">Cambios</b>. Haz clic en uno para abrir el editor de merge.</p>
+<p><a class="shot" href="img/es/merge.png"><img src="img/es/merge.png" alt="Editor de merge con Ours, Theirs y el resultado" loading="lazy" /></a></p>
+<ol>
+<li>Muévete entre conflictos con <kbd>[</kbd> y <kbd>]</kbd>.</li>
+<li>Haz clic en <b class="ui">Usar Ours</b> o <b class="ui">Usar Theirs</b>, o edita tú mismo el resultado.</li>
+<li>Haz clic en <b class="ui">Resolver</b> para terminar el archivo. En los archivos binarios, elige qué lado conservar.</li>
+<li>Cuando todo esté resuelto, haz el commit. Durante un rebase, haz clic en <b class="ui">Continuar</b>.</li>
+</ol>
+<p><b class="ui">Abortar</b> te devuelve al punto de partida. Elige una <b class="ui">Herramienta de merge externa</b> en <b class="ui">Configuración</b> → <b class="ui">Editor</b> para abrir los archivos en ella. La elección se guarda en Git como <code>merge.tool</code>.</p>
+<h3 id="forecast">Previsión de conflictos y radar</h3>
+<ul>
+<li><strong>Previsión</strong>: <code>✓</code> junto a una rama significa que no hay conflictos, <code>⚠</code> que se esperan conflictos. Comprueba el merge en la rama predeterminada del remoto o, en una rama con commits pendientes de recibir, el pull desde su upstream. Cuando Glance no puede saberlo, no muestra nada. Haz clic en un indicador para ver los archivos en la pestaña <b class="ui">Revisión</b>.</li>
+<li><strong>Radar</strong>: si un archivo que estás editando también ha cambiado en otra rama remota, lo indican la lista <b class="ui">Cambios</b> y el cuadro de commit. Conoce lo que trajo tu último fetch.</li>
+</ul>
+<p>Los dos solo informan; ninguno bloquea nada.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Haz clic derecho en una rama o un commit para hacer rebase sobre él. Resuelve los conflictos como se explica arriba y haz clic en <b class="ui">Continuar</b>.</p>
+<h3 id="interactive">Rebase interactivo</h3>
+<p>Haz clic derecho en un commit y elige <b class="ui">Rebase interactivo desde aquí</b>, o clic derecho en una rama y elige <b class="ui">Rebase interactivo</b>. Arrastrar un commit en la lista también lo abre.</p>
+<p><a class="shot" href="img/es/rebase.png"><img src="img/es/rebase.png" alt="Ventana de rebase interactivo con una lista de commits y una acción para cada uno" loading="lazy" /></a></p>
+<p>Asigna a cada commit <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b> o <b class="ui">drop</b>. Reordena arrastrando filas o con <kbd>Alt</kbd>+<kbd>↑</kbd> y <kbd>Alt</kbd>+<kbd>↓</kbd>, y deshaz o rehaz con <kbd>Ctrl</kbd>+<kbd>Z</kbd> y <kbd>Ctrl</kbd>+<kbd>Y</kbd>. <b class="ui">Iniciar rebase</b> aplica el plan.</p>
+<p>No está disponible para el primer commit del repositorio ni en un worktree vinculado. Los commits de merge quedan fuera de la lista y el historial pasa a ser lineal. El límite son 1000 commits. Si editas commits que ya has enviado, se te avisa de que hará falta un force push.</p>
+<h2 id="pick">Cherry-pick, revertir y stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Haz clic derecho en un commit para hacer cherry-pick, o trae toda la serie desde un commit seleccionado hasta este. La ventana de opciones tiene <b class="ui">Aplicar sin hacer commit</b>, <b class="ui">Registrar el commit de origen</b> y <b class="ui">Aplicar sobre</b>. En un commit de merge también eliges el <b class="ui">Padre principal</b>.</p>
+<p>Si un commit fuera a provocar un conflicto por sí solo, se te avisa antes y se te muestran commits anteriores que conviene traer con él.</p>
+<h3 id="revert">Revertir</h3>
+<p>Haz clic derecho en un commit para revertirlo. Un commit nuevo deshace sus cambios y el historial se mantiene.</p>
+<h3 id="stash">Stash</h3>
+<p>El botón <b class="ui">Stash</b> de la barra de herramientas aparta los cambios, con las opciones <b class="ui">Excluir los cambios fuera del stage</b> y <b class="ui">Conservar en el árbol de trabajo los cambios en stage</b>. Haz clic en un stash de la barra lateral para verlo y para usar <b class="ui">Pop</b>, <b class="ui">Aplicar</b> o <b class="ui">Eliminar</b>. Si al aplicarlo hay conflictos, el stash se conserva.</p>
+<h3 id="patch">Parches</h3>
+<p>Haz clic derecho en un commit y usa <b class="ui">Exportar como parche</b> para escribir un archivo <code>.patch</code>. Aplica uno que hayas recibido con <b class="ui">Repositorio</b> → <b class="ui">Aplicar parche</b>. Solo cambian los archivos, así que el stage y el commit los haces tú.</p>
+<h2 id="review">Revisión y comparación</h2>
+<p>La pestaña <b class="ui">Revisión</b> muestra todo lo que cambió entre dos puntos, archivo tras archivo.</p>
+<p><a class="shot" href="img/es/review.png"><img src="img/es/review.png" alt="Pantalla de revisión con las etiquetas de rango arriba y los diffs de varios archivos" loading="lazy" /></a></p>
+<ul>
+<li>Elige <b class="ui">Base</b> y <b class="ui">Comparar con</b> con las etiquetas de rango: ramas, etiquetas, commits recientes o <b class="ui">Árbol de trabajo</b>.</li>
+<li>En la lista de commits, haz <kbd>Shift</kbd> y clic en un segundo commit para ver lo que hay entre los dos.</li>
+<li>Elegir comparar en el menú contextual de una rama, etiqueta o commit también abre esta pantalla.</li>
+</ul>
+<p>Si hay más de 10 000 archivos, solo se listan los primeros 10 000.</p>
+<h2 id="files">Archivos, historial y blame</h2>
+<p>Haz clic en un archivo de la pestaña <b class="ui">Explorador de archivos</b> para abrirlo con resaltado de sintaxis. Markdown cambia entre <b class="ui">Vista previa</b> y <b class="ui">Código fuente</b>, CSV y TSV entre <b class="ui">Tabla</b> y <b class="ui">Código fuente</b>. <kbd>Ctrl</kbd>+<kbd>F</kbd> busca dentro del archivo.</p>
+<p>Haz clic derecho en un archivo para ver:</p>
+<ul>
+<li><b class="ui">Historial del archivo</b>: los commits que lo cambiaron</li>
+<li><b class="ui">Blame</b>: el último commit que cambió cada línea. Haz clic derecho en una línea y elige <b class="ui">Reblame en este commit</b> para ir más atrás.</li>
+</ul>
+<p>Si abres Blame desde la lista <b class="ui">Cambios</b>, también se marcan las líneas sin commit.</p>
+<h2 id="timeline">Volver atrás con la cronología</h2>
+<p>La pestaña <b class="ui">Cronología</b> muestra el reflog del repositorio en orden temporal: cada commit, checkout, reset, rebase y demás movimientos de HEAD, incluidos los hechos con otras herramientas.</p>
+<p><a class="shot" href="img/es/timeline.png"><img src="img/es/timeline.png" alt="Pantalla de cronología con entradas en orden temporal y botones de recuperación" loading="lazy" /></a></p>
+<p>Selecciona una entrada y:</p>
+<ul>
+<li><b class="ui">Nueva rama desde este punto</b>: conserva ese punto como una rama sin cambiar nada más. Prueba esto primero cuando busques commits perdidos.</li>
+<li><b class="ui">Hacer cherry-pick de este commit en la rama actual</b></li>
+<li><b class="ui">Hacer reset de la rama actual a este punto</b>: un reset hard. No se ejecuta mientras haya archivos con seguimiento con cambios sin commit. El botón <b class="ui">Deshacer</b> deshace el que acabas de hacer.</li>
+</ul>
+<p>Los cambios que nunca llegaron a un commit no están en el reflog y no se pueden recuperar así.</p>
+<h2 id="forge">PR/MR de GitHub y GitLab</h2>
+<h3 id="login">Inicio de sesión</h3>
+<p>Ve a <b class="ui">Configuración</b> → <b class="ui">Integraciones</b> y haz clic en <b class="ui">Añadir cuenta</b>.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Inicio de sesión con código en el navegador</b> o <b class="ui">Token de acceso personal</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Inicio de sesión en el navegador</b> o <b class="ui">Token de acceso personal</b></li>
+</ul>
+<p>En GitHub Enterprise o un GitLab autogestionado, escribe la dirección y Glance detecta cuál es. Puedes añadir varias cuentas, y cada repositorio recuerda la que elegiste. Los tokens se guardan en el almacén de credenciales de Windows.</p>
+<h3 id="pr">Revisar y hacer merge</h3>
+<p>Haz clic en un elemento de la lista de la pestaña PR/MR. Sus pestañas son <b class="ui">Revisiones</b>, <b class="ui">Actividad</b>, <b class="ui">Commits</b>, <b class="ui">Checks</b> y <b class="ui">Archivos modificados</b>.</p>
+<ul>
+<li><strong>Comentarios de línea</strong>: comenta una línea en <b class="ui">Archivos modificados</b>, responde en los hilos y cambia si están resueltos.</li>
+<li><strong>Enviar una revisión</strong>: <b class="ui">Aprobar</b>, <b class="ui">Pedir cambios</b> o <b class="ui">Comentar</b>. Cuáles tienes depende del servicio.</li>
+<li><strong>Crear</strong>: haz clic en <code>+</code> encima de la lista. Las ramas de origen y destino vienen rellenadas.</li>
+<li><strong>Merge</strong>: haz clic en <b class="ui">Hacer merge</b> y elige un método. También puedes marcar <b class="ui">Eliminar rama de origen</b>.</li>
+<li><strong>Desactualizada</strong>: aparece un botón <b class="ui">Actualizar rama</b> o <b class="ui">Rebase</b>.</li>
+</ul>
+<p>La lista se actualiza sola. Cambia el intervalo o desactívalo con <b class="ui">Intervalo de actualización</b> en <b class="ui">Integraciones</b>.</p>
+<h3 id="notifications">Notificaciones</h3>
+<p>Las menciones y las solicitudes de revisión aparecen en <b class="ui">Notificaciones</b> y como notificaciones de Windows. Glance comprueba cada 5 minutos.</p>
+<h2 id="ai">Revisión con IA y tareas de IA</h2>
+<p>Para estas funciones, Glance ejecuta la CLI de <strong>Claude Code</strong> o <strong>Codex</strong> que tengas instalada en tu equipo y con la sesión iniciada. El consumo y los cargos van a la cuenta de esa CLI. Elige la CLI y el modelo en <b class="ui">Configuración</b> → <b class="ui">Integraciones</b>. El paso de implementación de las tareas de IA necesita Claude Code.</p>
+<p><strong>Qué sale de tu equipo</strong>: el diff a revisar, los archivos del repositorio que lee la IA, tus instrucciones y las pautas de revisión pasan por la CLI que elegiste hacia Anthropic u OpenAI. Al revisar una PR/MR, el token de GitHub o GitLab que conectaste a Glance se pasa a esa ejecución para que pueda leer la solicitud. Si es código de empresa, comprueba que tienes permiso para enviarlo.</p>
+<h3 id="ai-review">Revisión con IA</h3>
+<p>Haz clic en <b class="ui">Revisión con IA</b> en la pestaña <b class="ui">Revisión</b> o en una PR/MR. Obtienes una lista de observaciones, cada una con su gravedad. Edítalas, deja fuera las que no quieras y publica solo las seleccionadas. Si activas <b class="ui">Publicar directamente</b> en la configuración, los resultados se publican sin preguntar. La revisión automática vigila, en los repositorios que actives, las PR/MR nuevas y las solicitudes de revisión.</p>
+<p>No se puede impedir que Codex lea archivos fuera del repositorio. Usa Claude para las PR/MR en las que no confíes.</p>
+<h3 id="ai-tasks">Tareas de IA</h3>
+<p>Haz clic en <b class="ui">Nueva tarea</b> en la pestaña <b class="ui">Tareas de IA</b>. Escríbela tú o adjunta un enlace a una incidencia de Jira.</p>
+<ol>
+<li>La IA propone un plan. Léelo y haz clic en <b class="ui">Aprobar</b>.</li>
+<li>La IA edita archivos, en un worktree nuevo o en uno que ya tengas. Puedes añadir instrucciones en el chat.</li>
+<li>Comprueba los archivos cambiados y haz commit o deshazlos. Nada se incluye en un commit por sí solo.</li>
+<li>Ejecuta tus comandos de compilación y pruebas y deja que la IA revise su propio trabajo.</li>
+<li>Cuando lo confirmes, Glance hace el push y abre la PR/MR.</li>
+</ol>
+<p>Las comprobaciones ejecutan en tu equipo código escrito por la IA. Mira primero qué ha cambiado.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>La compatibilidad con LFS está integrada, así que no necesitas instalar <code>git-lfs</code>. Funciona allí donde <code>.gitattributes</code> dice <code>filter=lfs</code>. Para que las descargas las haga <code>git-lfs</code>, cámbialo en <b class="ui">Funciones de Git</b>.</p>
+<ul>
+<li><strong>Bloqueos</strong>: haz clic derecho en un archivo para <b class="ui">Bloquear</b> y <b class="ui">Desbloquear</b>. <b class="ui">Solo bloqueados</b> lista solo los archivos bloqueados.</li>
+<li><strong>Archivos grandes sin seguimiento de LFS</strong>: un binario nuevo y grande lleva el indicador <code>LFS?</code>. Haz clic derecho y elige <b class="ui">Convertir a LFS</b>.</li>
+<li><strong>Restaurar</strong>: busca y restaura los archivos que se quedaron como punteros con <b class="ui">LFS</b> → <b class="ui">Comprobar y restaurar</b> en el menú superior.</li>
+<li><strong>Espacio en disco</strong>: <b class="ui">LFS</b> → <b class="ui">Almacenamiento</b> divide el espacio que ocupan los archivos LFS locales en <b class="ui">En uso</b> (el commit actual), <b class="ui">Retenido</b> (ramas y etiquetas), <b class="ui">Versiones antiguas</b> (historial anterior) y <b class="ui">Huérfano</b> (no se usa en ningún sitio). El botón <b class="ui">Limpiar</b> borra los archivos de la categoría <b class="ui">Huérfano</b>. Los de la categoría <b class="ui">Versiones antiguas</b> solo se borran si activas esa opción, y solo cuando el remoto los tiene. Los archivos borrados no van a la Papelera de reciclaje, así que revisa la lista antes de continuar.</li>
+</ul>
+<p>Inicializa y actualiza los submódulos desde la barra lateral, y añade uno con <b class="ui">Repositorio</b> → <b class="ui">Añadir submódulo</b>.</p>
+<h2 id="ssh">SSH y firma</h2>
+<p>Gestiónalos en <b class="ui">Configuración</b> → <b class="ui">Claves SSH</b>.</p>
+<ol>
+<li>Haz clic en <b class="ui">+ Generar clave</b> para crear una clave. Se recomienda Ed25519.</li>
+<li>Añade la clave pública a GitHub o GitLab.</li>
+<li>Para usar una clave distinta por host, haz clic en <b class="ui">+ Añadir host</b>. Edita directamente <code>~/.ssh/config</code> y deja las demás entradas como están.</li>
+</ol>
+<p>La primera vez que te conectas a un servidor, se te muestra su clave de host y se te pregunta si confías en ella. Si difiere de la guardada, ves la huella antigua y la nueva. No confíes en ella hasta haberlo comprobado con el administrador.</p>
+<h2 id="large">Repositorios grandes</h2>
+<ul>
+<li>La lista de commits solo dibuja lo que se ve, y los cambios de archivos solo vuelven a escanear lo que cambió.</li>
+<li>En repositorios muy grandes, como los que tienen un índice de más de 100 MB, pull, merge y operaciones similares se delegan en Git CLI para ahorrar memoria. El registro de la operación lo anota en una línea.</li>
+<li>Si aparece <b class="ui">Recomendado para repositorios enormes</b> en <b class="ui">Config. de Git</b>, léelo y haz clic en <b class="ui">Aplicar</b>.</li>
+<li>Si una operación tarda minutos y la causa es Windows Defender, se te avisa. Para una carpeta de repositorio en la que confíes, puedes añadir una exclusión en Seguridad de Windows.</li>
+</ul>
+<h2 id="settings">Configuración y actualizaciones</h2>
+<p><a class="shot" href="img/es/settings.png"><img src="img/es/settings.png" alt="Pantalla de configuración con las categorías a la izquierda y las opciones a la derecha" loading="lazy" /></a></p>
+<p>Pulsa <kbd>Ctrl</kbd>+<kbd>,</kbd> para abrir la configuración.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Config. de Git</b></td>
+<td>Configuración de Git como <code>user.name</code> y <code>user.email</code>, global o por repositorio</td>
+</tr>
+<tr>
+<td><b class="ui">Funciones de Git</b></td>
+<td>Ejecutable de Git, motor por función, fetch automático, pull predeterminado</td>
+</tr>
+<tr>
+<td><b class="ui">Idioma y términos</b></td>
+<td>Idioma y cómo se muestran los términos de Git</td>
+</tr>
+<tr>
+<td><b class="ui">Apariencia</b></td>
+<td>Tema, escala, fuente y tamaño del código, formato de fecha, animaciones</td>
+</tr>
+<tr>
+<td><b class="ui">Editor</b></td>
+<td>Algoritmo de diff, herramientas externas de diff y merge</td>
+</tr>
+<tr>
+<td><b class="ui">Actualizaciones</b></td>
+<td>Comprobación de actualizaciones y canal</td>
+</tr>
+<tr>
+<td><b class="ui">Claves SSH</b></td>
+<td>Claves SSH y hosts</td>
+</tr>
+<tr>
+<td><b class="ui">Integraciones</b></td>
+<td>Cuentas de GitHub y GitLab, conexión con Jira, IA</td>
+</tr>
+</tbody>
+</table></div>
+<p>En coreano y japonés, algunos términos de Git (Fetch, Blame) empiezan en inglés. Puedes cambiar cada uno en <b class="ui">Idioma y términos</b>.</p>
+<p>Cuando la aplicación ofrezca una actualización, descárgala y haz clic en <b class="ui">Instalar y reiniciar</b>. Para comprobarlo tú, usa <b class="ui">Ayuda</b> → <b class="ui">Buscar actualizaciones</b>. Stable es el canal predeterminado; activa <b class="ui">Buscar también actualizaciones del canal Preview</b> para recibir también las versiones Preview.</p>
+<h2 id="shortcuts">Atajos de teclado</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Teclas</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Buscar y ejecutar un comando</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Buscar commits, o dentro del archivo que estás viendo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Configuración</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Plegar o desplegar la barra lateral</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Abrir o cerrar la terminal</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Volver a escanear los cambios</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Eliminar la rama seleccionada</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Hunk anterior o siguiente; conflicto anterior o siguiente en el editor de merge</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Commit; enviar, en el cuadro de tareas de IA</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Cerrar ventanas y menús</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Mover un commit en el rebase interactivo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Deshacer y rehacer en el rebase interactivo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Copiar y pegar en la terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Solución de problemas</h2>
+<p><strong>Un archivo cambiado no aparece.</strong> Pulsa <kbd>F5</kbd>. Si solo faltan archivos nuevos, comprueba si el ajuste de Git <code>status.showUntrackedFiles</code> está en <code>no</code>. La pantalla <b class="ui">Cambios</b> lo indica en ese caso.</p>
+<p><strong>Parece que han desaparecido los remotos o la configuración del repositorio.</strong> Si la carpeta del repositorio pertenece a otra cuenta de Windows, no se lee la configuración del repositorio y se muestra <b class="ui">Se ignora la configuración del repositorio (pertenece a otro usuario)</b>. Comprueba quién es el propietario de la carpeta.</p>
+<p><strong>Aparece la ventana <b class="ui">Reparación del índice</b>.</strong> La información del índice de Git está dañada. <b class="ui">Reparar ahora</b> comprueba el contenido de los archivos y reescribe solo el índice. Un archivo HEAD dañado también abre una ventana de reparación.</p>
+<p><strong>Has hecho reset demasiado atrás o has eliminado una rama.</strong> Busca ese punto en la <a href="#timeline">cronología</a> y crea una rama desde él.</p>
+<p><strong>La aplicación se cerró de forma inesperada.</strong> La próxima vez que la abras, se te pregunta si quieres enviar diagnósticos (versiones Stable y Preview).</p>
+<p><strong>Para informar de un error</strong>, usa <b class="ui">Ayuda</b> → <b class="ui">Informar de un error</b>. No hace falta cuenta de GitHub. Escribe un título y una descripción; puedes previsualizar <b class="ui">Incluir el log reciente</b> y <b class="ui">Incluir una captura de la ventana actual</b>, o desactivarlos. Para una conversación pública, abre una <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> o una <a href="https://github.com/onmcore/glance-releases/discussions">discusión</a>.</p>
+<h2 id="privacy">Privacidad</h2>
+<p>Para usar Glance no hace falta cuenta, y no se recopilan estadísticas de uso. La configuración y la lista de repositorios se quedan en tu equipo. Glance usa la red en estos casos.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>A dónde, y qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al buscar actualizaciones</td>
+<td>El servidor de Glance: versión actual, sistema operativo, tipo de CPU</td>
+</tr>
+<tr>
+<td>La página de actualizaciones de la configuración</td>
+<td>Consulta en GitHub la última versión de Git</td>
+</tr>
+<tr>
+<td>Al mostrar las fotos de los autores</td>
+<td>Un hash del correo a Gravatar. Con una cuenta conectada, también se consulta a GitHub o GitLab</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>Los remotos que hayas configurado</td>
+</tr>
+<tr>
+<td>Con una cuenta conectada</td>
+<td>GitHub o GitLab, para leer y escribir PR/MR y comprobar notificaciones</td>
+</tr>
+<tr>
+<td>Imágenes en descripciones de PR y Markdown</td>
+<td>La dirección a la que apunta la imagen</td>
+</tr>
+<tr>
+<td>Funciones de IA</td>
+<td>Anthropic u OpenAI a través de la CLI que elegiste. Con Jira conectado, se obtiene la incidencia</td>
+</tr>
+<tr>
+<td>Informes de fallos</td>
+<td>Sentry (Estados Unidos), solo cuando haces clic en enviar en la ventana</td>
+</tr>
+<tr>
+<td>Informes de errores</td>
+<td>Un repositorio privado de GitHub, solo cuando lo envías</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un informe de fallos puede contener el error, la versión del sistema operativo y de la aplicación, un identificador seudónimo del dispositivo, y rutas de archivos o nombres de ramas. Se elimina tu nombre de usuario de Windows. Ves el texto antes de enviarlo. Para más detalles, lee la <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">política de privacidad</a>.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

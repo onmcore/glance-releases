@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-07-12_
+_Last updated: 2027-01-01_
 
 [English](PRIVACY.md) | [한글](PRIVACY.ko.md) | [日本語](PRIVACY.ja.md) | [Deutsch](PRIVACY.de.md)
 
@@ -14,8 +14,18 @@ Glance is a Windows desktop application, designed to collect as little as possib
   identify you.
 - **Git version check.** Opening Settings asks GitHub's public API for the latest Git
   version, so Glance can tell you if yours is outdated. No personal data is sent.
+- **Profile pictures.** To show pictures next to commit authors, Glance asks
+  [Gravatar](https://gravatar.com) using a **hash of the author's email address**. If you
+  have connected a GitHub or GitLab account and Gravatar has no picture, Glance asks
+  that service instead (GitLab by the author's email address).
+- **Automatic fetch.** Glance fetches from the Git remotes you configured, every three
+  minutes by default. You can change the interval or turn it off in Settings.
+- **Connected accounts.** After you connect GitHub or GitLab, Glance regularly asks that
+  service for your pull requests and notifications.
+- **Pictures in documents.** When you open a pull request or a Markdown file that contains
+  pictures from the web, Glance downloads them from the address given there.
 
-That is the extent of what Glance sends **without you taking an action**.
+As with any network request, these services can see your IP address.
 
 ## What you can choose to send
 
@@ -35,6 +45,14 @@ That is the extent of what Glance sends **without you taking an action**.
   window. You always see a preview of exactly what will be sent **before** you submit.
   This goes through our Cloudflare Worker to a **private** GitHub repository that only
   the developer can read; it is not published automatically.
+- **AI features.** AI review and AI tasks run the Claude Code or Codex command-line tool
+  that you installed and signed in to. The diff, the repository files the AI reads, and
+  your instructions are sent through that tool to **Anthropic or OpenAI** under your own
+  account with them. When reviewing a pull request, the tool also receives the token of
+  your connected GitHub or GitLab account so that it can read the pull request. AI tasks
+  run only when you start them. AI review runs when you start it, or automatically for the
+  repositories where you turned automatic review on.
+- **Issue trackers.** If you connect Jira, Glance reads the issues you link to a task.
 
 ## What stays on your device
 
@@ -44,9 +62,11 @@ That is the extent of what Glance sends **without you taking an action**.
 
 ## Your repositories
 
-Glance reads and writes your local Git repositories on your machine. Their contents
-are never sent anywhere by Glance (crash reports may include file *paths* and branch
-*names*, as noted above, but not file contents). Network access to Git remotes
+Glance reads and writes your local Git repositories on your machine. Glance
+never sends their contents to us. Contents leave your machine only when you push or use
+Git LFS, post to a pull request, or use the AI features described above, or if you include
+them in a bug report. Crash reports may include file *paths* and branch *names*, but not
+file contents. Network access to Git remotes
 (fetch / push / clone) goes **directly to the remotes you configure**, exactly as Git
 itself would — Glance adds no intermediary.
 
@@ -56,6 +76,9 @@ itself would — Glance adds no intermediary.
 - **Cloudflare** — proxies bug-report submissions and update checks.
 - **GitHub** — hosts the private repository bug reports are filed to, and its public
   API is queried for the latest Git version.
+- **Gravatar** — provides profile pictures.
+- **Anthropic, OpenAI, GitHub, GitLab, Atlassian** — only if you use the AI features or
+  connect an account, under your own agreement with them.
 
 ## Changes
 

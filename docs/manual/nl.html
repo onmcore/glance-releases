@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance-handleiding</title>
+<meta name="description" content="Glance is een Git-app voor Windows. Geschiedenis, stagen, branches, conflicten oplossen, rebasen en het reviewen van pull- en merge-requests gebeuren allemaal in één venster. De app is gemaakt met grote repository&#x27;s met veel commits en bestanden in gedachten." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl" selected>Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">Downloaden</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Inhoud</summary><nav aria-label="Inhoud"><ol><li><a href="#install">Installatie en eerste keer starten</a></li><li><a href="#window">Het venster</a></li><li><a href="#repos">Repository's openen en klonen</a></li><li><a href="#history">Commitgeschiedenis</a></li><li><a href="#changes">Wijzigingen en committen</a></li><li><a href="#branches">Branches en tags</a></li><li><a href="#remotes">Remotes</a></li><li><a href="#merge">Mergen en conflicten oplossen</a></li><li><a href="#rebase">Rebasen</a></li><li><a href="#pick">Cherry-pick, terugdraaien en stash</a></li><li><a href="#review">Reviewen en vergelijken</a></li><li><a href="#files">Bestanden, geschiedenis en blame</a></li><li><a href="#timeline">Teruggaan met de tijdlijn</a></li><li><a href="#forge">Pull-requests van GitHub en GitLab</a></li><li><a href="#ai">AI-review en AI-taken</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH en ondertekenen</a></li><li><a href="#large">Grote repository's</a></li><li><a href="#settings">Instellingen en updates</a></li><li><a href="#shortcuts">Sneltoetsen</a></li><li><a href="#trouble">Problemen oplossen</a></li><li><a href="#privacy">Privacy</a></li></ol></nav></details>
+<main>
+<h1>Glance-handleiding</h1>
+<p>Glance is een Git-app voor Windows. Geschiedenis, stagen, branches, conflicten oplossen, rebasen en het reviewen van pull- en merge-requests gebeuren allemaal in één venster. De app is gemaakt met grote repository's met veel commits en bestanden in gedachten.</p>
+<h2 id="install">Installatie en eerste keer starten</h2>
+<p>Download het installatieprogramma (<code>…-setup.exe</code>) van de <a href="https://github.com/onmcore/glance-releases/releases/latest">Releases-pagina</a> en voer het uit. Het is bedoeld voor 64-bits Windows, en je kunt het voor alle gebruikers van de pc of alleen voor jezelf installeren.</p>
+<p>Het bestand heeft geen Windows-certificaat voor codeondertekening, dus je kunt "Uw pc is beschermd door Windows" te zien krijgen. Heb je het van de bovenstaande Releases-pagina gedownload, klik dan op <strong>Meer informatie</strong> en daarna op <strong>Toch uitvoeren</strong>. Vanaf dan meldt de app zelf nieuwe versies en installeert die.</p>
+<p>Installeer ook <a href="https://git-scm.com/download/win">Git for Windows</a>. Sommige functies gebruiken Git: interactieve rebase, het afbreken van een merge, de ingebouwde terminal en GPG-ondertekening.</p>
+<h3 id="first">Je eerste repository</h3>
+<ol>
+<li>Start Glance, klik op <b class="ui">Repository openen</b> en kies de repositorymap. Heb je die nog niet, kies dan <b class="ui">Bestand</b> → <b class="ui">Repository klonen</b> in het bovenste menu.</li>
+<li>Het tabblad <b class="ui">Branches</b> links toont de commitgeschiedenis. Klik op een commit om de details te zien.</li>
+<li>Als je een bestand bewerkt, verschijnt er een aantal bij het tabblad <b class="ui">Wijzigingen</b>. Typ een bericht en druk op <kbd>Ctrl</kbd>+<kbd>Enter</kbd> om te committen.</li>
+</ol>
+<h2 id="window">Het venster</h2>
+<p><a class="shot" href="img/nl/home.png"><img src="img/nl/home.png" alt="Glance-venster met branches links, de commitgrafiek in het midden en de commitdetails onderaan" loading="lazy" /></a></p>
+<p>Met de pictogrammen in de linkerzijbalk wissel je tussen de schermen.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tabblad</th>
+<th>Wat het toont</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Branches</b></td>
+<td>Commitgrafiek, branches, remotes, tags, stashes en submodules</td>
+</tr>
+<tr>
+<td><b class="ui">Wijzigingen</b></td>
+<td>Niet-gecommitte wijzigingen, stagen en committen</td>
+</tr>
+<tr>
+<td><b class="ui">Review</b></td>
+<td>Elk bereik als één doorlopende diff</td>
+</tr>
+<tr>
+<td><b class="ui">Verkenner</b></td>
+<td>Alle bestanden in de repository</td>
+</tr>
+<tr>
+<td><b class="ui">Tijdlijn</b></td>
+<td>Waar HEAD is geweest en hoe je terugkomt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Koppel je een account aan een GitHub- of GitLab-repository, dan verschijnt er een PR/MR-tabblad. In het tabblad <b class="ui">AI-taken</b> geef je werk aan AI, en het tandwiel onderaan opent de instellingen. <kbd>Shift</kbd>+<kbd>F</kbd> klapt de zijbalk in.</p>
+<ul>
+<li><strong>Worktree-tabbladen</strong>: de strook onder de titelbalk heeft één tabblad per worktree. Klik om te wisselen en gebruik <code>+</code> om er een toe te voegen. Rechtsklik om hem te verwijderen. De worktree waarin je zit, kun je niet verwijderen.</li>
+<li><strong>Statusbalk</strong>: toont het aantal wijzigingen en de voortgang van de bestandsscan. De bel aan het rechteruiteinde is <b class="ui">Meldingen</b>.</li>
+<li><strong>Onderste paneel</strong>: <b class="ui">Beeld</b> → <b class="ui">Paneel</b> opent <b class="ui">Terminal</b> (Git Bash) en <b class="ui">Geschiedenis</b>. <b class="ui">Geschiedenis</b> bewaart de stappen en duur van eerdere bewerkingen.</li>
+<li><strong>Indeling</strong>: <b class="ui">Beeld</b> → <b class="ui">Indeling commitlijst</b> zet de commitdetails onderaan of rechts.</li>
+</ul>
+<p>Druk op <kbd>Ctrl</kbd>+<kbd>P</kbd> om een menuopdracht op naam te zoeken en uit te voeren.</p>
+<h2 id="repos">Repository's openen en klonen</h2>
+<p>Gebruik <b class="ui">Bestand</b> → <b class="ui">Repository openen</b> of <b class="ui">Repository klonen</b>. Klik linksboven op de repositorynaam voor je recente repository's en wissel van daaruit. Met <b class="ui">Verwijderen</b> haal je hem alleen van de lijst; de bestanden blijven. De repository die je het laatst open had, komt bij de volgende start terug.</p>
+<p>Om te klonen vul je een HTTPS- of SSH-adres in bij <b class="ui">Repository-URL</b> en een bovenliggende map bij <b class="ui">Lokaal pad</b>, en klik je op <b class="ui">Klonen</b>. Klonen gebeurt op de achtergrond, dus je kunt ergens anders doorwerken, en er kunnen meerdere klonen tegelijk lopen. De actie <b class="ui">Klonen annuleren</b> verwijdert de onvolledige map.</p>
+<h2 id="history">Commitgeschiedenis</h2>
+<p>De lijst op het tabblad <b class="ui">Branches</b> toont de grafiek, het bericht, de auteur, de hash en de datum. Klik links op een branch om de geschiedenis ervan te zien, en gebruik het oogpictogram naast andere branches om ze ook te tonen.</p>
+<ul>
+<li><strong>Zoeken</strong>: druk op <kbd>Ctrl</kbd>+<kbd>F</kbd>. Beperk tot <b class="ui">Bericht</b>, <b class="ui">Auteur</b> of <b class="ui">Hash</b>, en ga met <kbd>Enter</kbd> en <kbd>Shift</kbd>+<kbd>Enter</kbd> door de resultaten.</li>
+<li><strong>Alleen eerste parent</strong>: de knop in de kop van de lijst vouwt commits weg die via merges zijn binnengekomen en laat de hoofdlijn over. Handig als merges de grafiek breed maken.</li>
+<li><strong>Details</strong>: klik op een commit voor <b class="ui">Info</b> en <b class="ui">Wijzigingen</b>. <b class="ui">Wijzigingen</b> toont alle gewijzigde bestanden in één doorlopende weergave. Met <b class="ui">Openen in nieuw venster</b> houd je een commit in een eigen venster terwijl je andere bekijkt.</li>
+<li><strong>Rechtsklikken</strong>: nieuwe branch en tag, cherry-pick, terugdraaien, reset, rebase, vergelijken en patch exporteren vind je hier.</li>
+<li><strong>Een bestand herstellen</strong>: kies <b class="ui">Deze versie herstellen</b> bij een bestand in een commit om alleen dat bestand terug te zetten zoals het toen was.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Rechtsklik op een commit en kies <b class="ui">Resetten naar deze commit</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>Resultaat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — alle wijzigingen behouden (gestaged)</b></td>
+<td>Verplaatst alleen de branch. Bestanden en staging blijven zoals ze zijn.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — wijzigingen behouden (niet gestaged)</b></td>
+<td>Verplaatst de branch en unstaget alles. De bestanden blijven.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — alle wijzigingen verwerpen</b></td>
+<td>Laat ook de bestanden overeenkomen met de commit. Niet-gecommitte wijzigingen gaan verloren; nieuwe niet-gevolgde bestanden blijven met rust.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Wijzigingen en committen</h2>
+<p><a class="shot" href="img/nl/changes.png"><img src="img/nl/changes.png" alt="Wijzigingenscherm met gestagede en gewijzigde bestanden, een diff per regel en het commitveld" loading="lazy" /></a></p>
+<p>Het tabblad <b class="ui">Wijzigingen</b> scheidt gestagede, gewijzigde en conflicterende bestanden. Bestandswijzigingen verschijnen vanzelf; lijkt er iets te ontbreken, druk dan op <kbd>F5</kbd> om opnieuw te scannen.</p>
+<h3 id="staging">Stagen</h3>
+<ul>
+<li><strong>Bestanden en mappen</strong>: <b class="ui">Stagen</b> en <b class="ui">Unstagen</b> doe je met de knoppen in de lijst of via rechtsklikken. Selecteer er meerdere met <kbd>Ctrl</kbd>- of <kbd>Shift</kbd>-klik.</li>
+<li><strong>Selectievakjes</strong>: een aangevinkt bestand gaat mee in deze commit, ook als je het niet hebt gestaged. Gestagede bestanden zijn altijd aangevinkt.</li>
+<li><strong>Losse regels</strong>: klik of sleep over regels in de diff en stage of verwerp dan alleen die. <kbd>[</kbd> en <kbd>]</kbd> springen tussen hunks.</li>
+<li><strong>Verwerpen</strong>: <b class="ui">Wijzigingen verwerpen</b> verwijdert de wijzigingen in een bestand of in de geselecteerde regels. Een nieuw bestand verwerpen verwijdert het.</li>
+<li><strong>Alles verwerpen</strong>: de prullenbakknop bovenaan de lijst met gewijzigde bestanden verwerpt alle niet-gestagede wijzigingen en verwijdert nieuwe bestanden. <b class="ui">Branch</b> → <b class="ui">Alle wijzigingen verwerpen</b> zet alles, inclusief het gestagede, terug naar HEAD maar behoudt nieuwe niet-gevolgde bestanden.</li>
+</ul>
+<p>Diffs kunnen als <b class="ui">Unified weergave</b> of <b class="ui">Gesplitste weergave</b> worden getoond, met de gewijzigde tekens binnen elke regel gemarkeerd. Afbeeldingen vergelijk je met <b class="ui">Schuiven</b> en <b class="ui">Overlay</b>. De diffkop toont de codering en regeleinden van het bestand; bij een niet-gestaged bestand klik je op dat label om het te converteren.</p>
+<h3 id="commit">Committen</h3>
+<p>Typ een bericht in het veld onderaan en druk op de commitknop of <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. De chips naast de knop laten zien wat er gecommit wordt. Is er niets gestaged of aangevinkt, dan wordt alles gecommit. De pijl op de knop biedt <b class="ui">Commit en Push</b> en <b class="ui">Commit en Synchroniseren</b>.</p>
+<p>Onder <b class="ui">Commitopties</b>:</p>
+<ul>
+<li><b class="ui">Co-auteurs</b>: vul een naam en e-mailadres in om een regel <code>Co-authored-by</code> toe te voegen, of kies uit <b class="ui">Recente bijdragers</b>.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Auteur</b>, <b class="ui">Datum</b></li>
+</ul>
+<p>Het ondertekenen van commits volgt je Git-configuratie (<code>commit.gpgsign</code>). Glance ondertekent zelf met een onversleutelde SSH-sleutel; GPG en met een wachtwoordzin beveiligde sleutels worden aan Git overgelaten.</p>
+<h3 id="amend">Amend en fixup</h3>
+<p>Klik op de chip met de commithash in het commitveld.</p>
+<ul>
+<li>Kies de laatste commit (HEAD) om die te amenden. Het bericht en de auteur worden ingevuld, en het staged-gedeelte toont het resultaat van de amend.</li>
+<li>Kies een eerdere commit om er een fixup-commit voor te maken: <b class="ui">bericht laten vallen</b>, <b class="ui">bericht vervangen</b> of <b class="ui">bericht combineren</b>. Je kunt ook beginnen via het rechtsklikmenu in de commitlijst.</li>
+</ul>
+<p>Zodra fixup-commits zich opstapelen, verschijnt er een balk boven de commitlijst. <b class="ui">Samenvoegen</b> opent een interactieve rebase met de volgorde al ingevuld.</p>
+<h3 id="onto">Op een andere branch committen</h3>
+<p>Kies in de branchchip van het commitveld een andere branch of <b class="ui">Op nieuwe branch committen</b>. Alleen de gestagede wijzigingen worden daar gecommit, zonder checkout. Je huidige branch, bestanden en staging veranderen niet. Zouden de wijzigingen conflicteren, dan wordt er niets geschreven.</p>
+<h2 id="branches">Branches en tags</h2>
+<p>Dubbelklik op een branch of rechtsklik erop voor <b class="ui">Checkout</b>. Met niet-gecommitte wijzigingen kies je <b class="ui">Wijzigingen behouden</b>, <b class="ui">Stashen</b>, <b class="ui">Stashen en opnieuw toepassen</b> of <b class="ui">Verwerpen</b>. Een checkout van een remote branch maakt een lokale branch die hem volgt.</p>
+<ul>
+<li><strong>Maken</strong>: <b class="ui">Branch</b> → <b class="ui">Nieuwe branch</b>, of rechtsklik op een commit of branch.</li>
+<li><strong>Rechtsklikken</strong>: merge, rebase, vergelijken, hernoemen, upstream instellen en verwijderen.</li>
+<li><strong>Verwijderen</strong>: je kunt ook een branch selecteren en op <kbd>Delete</kbd> drukken. Bestaan sommige commits alleen op die branch, dan hoor je hoeveel en wordt het opnieuw gevraagd. De uitgecheckte branch kan niet worden verwijderd.</li>
+<li><strong>Tags</strong>: voeg een bericht toe om een geannoteerde tag te maken. Rechtsklik op een tag om die te pushen, uit te checken of te verwijderen.</li>
+<li><strong>Detached HEAD</strong>: een checkout van een tag of commit toont een markering, en pull en push zijn niet beschikbaar. Klik op <b class="ui">Hier een branch maken</b> om een branch te maken, zodat je commits niet verloren gaan.</li>
+</ul>
+<h2 id="remotes">Remotes</h2>
+<p>De knoppen <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b> en <b class="ui">Synchroniseren</b> op de werkbalk openen een venster met hun opties. Voeg een remote toe met <b class="ui">Repository</b> → <b class="ui">Remote toevoegen</b>, en rechtsklik op een remote in de zijbalk om die te bewerken of te verwijderen.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: kan meerdere remotes tegelijk ophalen en meldt nieuwe branches, tags en aantallen commits. Dit gebeurt ook elke 3 minuten; wijzig het interval of zet het uit onder <b class="ui">Instellingen</b> → <b class="ui">Git-functies</b>. Automatisch fetchen verwijdert nooit niet-gepushte tags of lokale branches.</li>
+<li><strong><b class="ui">Pull</b></strong>: kies <b class="ui">Merge (alleen FF)</b>, <b class="ui">Merge</b> of <b class="ui">Rebase</b>. Houden niet-gecommitte wijzigingen het tegen, dan wordt gevraagd of ze gestasht moeten worden en het opnieuw geprobeerd.</li>
+<li><strong><b class="ui">Push</b></strong>: opties om de upstream in te stellen en tags te pushen. <b class="ui">Force</b> overschrijft de geschiedenis op de remote. <b class="ui">Force with lease</b> verschijnt als je de push-engine in <b class="ui">Git-functies</b> op Git CLI zet.</li>
+<li><strong><b class="ui">Synchroniseren</b></strong>: eerst pull, dan push, in één stap. Er wordt nooit geforceerd gepusht.</li>
+</ul>
+<p>Een lopende bewerking zie je op de knop of de branchregel, en op het taakbalkpictogram als het venster geminimaliseerd is.</p>
+<h2 id="merge">Mergen en conflicten oplossen</h2>
+<p>Rechtsklik op een branch om die in de huidige te mergen. Bij conflicten staan de bestanden op het tabblad <b class="ui">Wijzigingen</b>. Klik op een bestand om de merge-editor te openen.</p>
+<p><a class="shot" href="img/nl/merge.png"><img src="img/nl/merge.png" alt="Merge-editor met Ours, Theirs en het resultaat" loading="lazy" /></a></p>
+<ol>
+<li>Ga met <kbd>[</kbd> en <kbd>]</kbd> van conflict naar conflict.</li>
+<li>Klik op <b class="ui">Ours gebruiken</b> of <b class="ui">Theirs gebruiken</b>, of bewerk het resultaat zelf.</li>
+<li>Klik op <b class="ui">Oplossen</b> om het bestand af te ronden. Bij binaire bestanden kies je welke kant je houdt.</li>
+<li>Is alles opgelost, commit dan. Tijdens een rebase klik je op <b class="ui">Doorgaan</b>.</li>
+</ol>
+<p><b class="ui">Afbreken</b> brengt je terug naar waar je begon. Kies onder <b class="ui">Instellingen</b> → <b class="ui">Editor</b> een <b class="ui">Externe mergetool</b> om bestanden daarin te openen. De keuze wordt in Git opgeslagen als <code>merge.tool</code>.</p>
+<h3 id="forecast">Conflictvoorspelling en radar</h3>
+<ul>
+<li><strong>Voorspelling</strong>: <code>✓</code> naast een branch betekent geen conflicten, <code>⚠</code> betekent dat conflicten verwacht worden. Er wordt gekeken naar mergen in de standaardbranch van de remote of, bij een branch met binnenkomende commits, naar pullen van de upstream. Kan Glance het niet bepalen, dan toont het niets. Klik op een badge om de bestanden op het tabblad <b class="ui">Review</b> te zien.</li>
+<li><strong>Radar</strong>: is een bestand dat je bewerkt ook op een andere remote branch gewijzigd, dan melden de lijst <b class="ui">Wijzigingen</b> en het commitveld dat. De radar kent wat je laatste fetch heeft binnengehaald.</li>
+</ul>
+<p>Beide informeren alleen; geen van beide blokkeert iets.</p>
+<h2 id="rebase">Rebasen</h2>
+<p>Rechtsklik op een branch of commit om daarop te rebasen. Los conflicten op zoals hierboven en klik dan op <b class="ui">Doorgaan</b>.</p>
+<h3 id="interactive">Interactieve rebase</h3>
+<p>Rechtsklik op een commit en kies <b class="ui">Interactieve rebase vanaf hier</b>, of rechtsklik op een branch en kies <b class="ui">Interactieve rebase</b>. Een commit in de lijst slepen opent hem ook.</p>
+<p><a class="shot" href="img/nl/rebase.png"><img src="img/nl/rebase.png" alt="Venster voor interactieve rebase met een lijst commits en per commit een actie" loading="lazy" /></a></p>
+<p>Geef elke commit <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b> of <b class="ui">drop</b>. Herorden door rijen te slepen of met <kbd>Alt</kbd>+<kbd>↑</kbd> en <kbd>Alt</kbd>+<kbd>↓</kbd>, en maak ongedaan of opnieuw met <kbd>Ctrl</kbd>+<kbd>Z</kbd> en <kbd>Ctrl</kbd>+<kbd>Y</kbd>. <b class="ui">Rebase starten</b> voert het plan uit.</p>
+<p>Het is niet beschikbaar voor de eerste commit van de repository of in een gekoppelde worktree. Mergecommits worden uit de lijst weggelaten en de geschiedenis wordt lineair. De limiet is 1.000 commits. Bewerk je commits die je al hebt gepusht, dan word je gewaarschuwd dat een force-push nodig is.</p>
+<h2 id="pick">Cherry-pick, terugdraaien en stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Rechtsklik op een commit om die te cherry-picken, of neem de hele reeks van een geselecteerde commit tot en met deze. Het optievenster heeft <b class="ui">Toepassen zonder committen</b>, <b class="ui">Broncommit vastleggen</b> en <b class="ui">Toepassen op</b>. Bij een mergecommit moet je ook de <b class="ui">Mainline-parent</b> kiezen.</p>
+<p>Zou een commit op zichzelf conflicteren, dan hoor je dat vooraf en zie je eerdere commits die het meenemen waard zijn.</p>
+<h3 id="revert">Terugdraaien</h3>
+<p>Rechtsklik op een commit om die terug te draaien. Een nieuwe commit maakt de wijzigingen ongedaan en de geschiedenis blijft.</p>
+<h3 id="stash">Stash</h3>
+<p>De knop <b class="ui">Stash</b> op de werkbalk zet wijzigingen opzij, met de opties <b class="ui">Niet-gestagede wijzigingen uitsluiten</b> en <b class="ui">Gestagede wijzigingen in working tree laten</b>. Klik op een stash in de zijbalk om die te bekijken en er <b class="ui">Pop</b>, <b class="ui">Toepassen</b> of <b class="ui">Verwijderen</b> op te gebruiken. Geeft toepassen een conflict, dan blijft de stash behouden.</p>
+<h3 id="patch">Patches</h3>
+<p>Rechtsklik op een commit en gebruik <b class="ui">Exporteren als patch</b> om een <code>.patch</code>-bestand te schrijven. Een ontvangen patch pas je toe met <b class="ui">Repository</b> → <b class="ui">Patch toepassen</b>. Alleen de bestanden veranderen, dus stage en commit zelf.</p>
+<h2 id="review">Reviewen en vergelijken</h2>
+<p>Het tabblad <b class="ui">Review</b> toont alles wat tussen twee punten is veranderd, bestand na bestand.</p>
+<p><a class="shot" href="img/nl/review.png"><img src="img/nl/review.png" alt="Reviewscherm met bereikchips bovenaan en diffs van meerdere bestanden" loading="lazy" /></a></p>
+<ul>
+<li>Kies <b class="ui">Basis</b> en <b class="ui">Vergelijken met</b> met de bereikchips: branches, tags, recente commits of <b class="ui">Working tree</b>.</li>
+<li>Klik in de commitlijst met <kbd>Shift</kbd> op een tweede commit om te zien wat ertussen ligt.</li>
+<li>Vergelijken kiezen in het rechtsklikmenu van een branch, tag of commit opent dit scherm ook.</li>
+</ul>
+<p>Bij meer dan 10.000 bestanden worden alleen de eerste 10.000 weergegeven.</p>
+<h2 id="files">Bestanden, geschiedenis en blame</h2>
+<p>Klik op het tabblad <b class="ui">Verkenner</b> op een bestand om het met syntaxiskleuring te openen. Markdown wisselt tussen <b class="ui">Voorbeeld</b> en <b class="ui">Bron</b>, CSV en TSV tussen <b class="ui">Tabel</b> en <b class="ui">Bron</b>. <kbd>Ctrl</kbd>+<kbd>F</kbd> zoekt binnen het bestand.</p>
+<p>Rechtsklik op een bestand voor:</p>
+<ul>
+<li><b class="ui">Bestandsgeschiedenis</b>: de commits die het hebben gewijzigd</li>
+<li><b class="ui">Blame</b>: de laatste commit die elke regel wijzigde. Rechtsklik op een regel en kies <b class="ui">Opnieuw blamen op deze commit</b> om verder terug te gaan.</li>
+</ul>
+<p>Open je Blame vanuit de lijst <b class="ui">Wijzigingen</b>, dan worden ook niet-gecommitte regels gemarkeerd.</p>
+<h2 id="timeline">Teruggaan met de tijdlijn</h2>
+<p>Het tabblad <b class="ui">Tijdlijn</b> toont de reflog van de repository in tijdsvolgorde: elke commit, checkout, reset, rebase en andere verplaatsing van HEAD, ook die met andere tools.</p>
+<p><a class="shot" href="img/nl/timeline.png"><img src="img/nl/timeline.png" alt="Tijdlijnscherm met items in tijdsvolgorde en herstelknoppen" loading="lazy" /></a></p>
+<p>Selecteer een item en dan:</p>
+<ul>
+<li><b class="ui">Nieuwe branch vanaf dit punt</b>: bewaart dat punt als branch zonder verder iets te veranderen. Probeer dit eerst als je verloren commits zoekt.</li>
+<li><b class="ui">Deze commit cherry-picken op de huidige branch</b></li>
+<li><b class="ui">Huidige branch resetten naar dit punt</b>: een hard reset. Die wordt niet uitgevoerd zolang gevolgde bestanden niet-gecommitte wijzigingen hebben. Met <b class="ui">Ongedaan maken</b> kun je de zojuist uitgevoerde reset terugdraaien.</li>
+</ul>
+<p>Wijzigingen die je nooit hebt gecommit, staan niet in de reflog en zijn zo niet terug te halen.</p>
+<h2 id="forge">Pull-requests van GitHub en GitLab</h2>
+<h3 id="login">Inloggen</h3>
+<p>Ga naar <b class="ui">Instellingen</b> → <b class="ui">Integraties</b> en klik op <b class="ui">Account toevoegen</b>.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Inloggen met code in browser</b> of <b class="ui">Persoonlijk toegangstoken</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Inloggen via browser</b> of <b class="ui">Persoonlijk toegangstoken</b></li>
+</ul>
+<p>Voor GitHub Enterprise of een zelfbeheerde GitLab vul je het adres in en Glance herkent welke het is. Je kunt meerdere accounts toevoegen, en elke repository onthoudt welke je koos. Tokens worden in de Windows-referentieopslag bewaard.</p>
+<h3 id="pr">Reviewen en mergen</h3>
+<p>Klik op het PR/MR-tabblad op een item in de lijst. De tabbladen daarvan zijn <b class="ui">Reviews</b>, <b class="ui">Activiteit</b>, <b class="ui">Commits</b>, <b class="ui">Checks</b> en <b class="ui">Gewijzigde bestanden</b>.</p>
+<ul>
+<li><strong>Regelopmerkingen</strong>: plaats onder <b class="ui">Gewijzigde bestanden</b> een opmerking bij een regel, reageer op discussies en wijzig of ze zijn opgelost.</li>
+<li><strong>Een review indienen</strong>: <b class="ui">Goedkeuren</b>, <b class="ui">Wijzigingen vragen</b> of <b class="ui">Opmerking</b>. Welke je krijgt, hangt van de dienst af.</li>
+<li><strong>Maken</strong>: klik op <code>+</code> boven de lijst. De bron- en doelbranch zijn al ingevuld.</li>
+<li><strong>Mergen</strong>: klik op <b class="ui">Mergen</b> en kies een methode. Je kunt ook de optie <b class="ui">Bronbranch verwijderen</b> kiezen.</li>
+<li><strong>Verouderd</strong>: er verschijnt een knop <b class="ui">Branch bijwerken</b> of <b class="ui">Rebasen</b>.</li>
+</ul>
+<p>De lijst vernieuwt zichzelf. Wijzig het interval of zet het uit met <b class="ui">Vernieuwingsinterval</b> onder <b class="ui">Integraties</b>.</p>
+<h3 id="notifications">Meldingen</h3>
+<p>Vermeldingen en reviewverzoeken verschijnen in <b class="ui">Meldingen</b> en als Windows-meldingen. Glance controleert elke 5 minuten.</p>
+<h2 id="ai">AI-review en AI-taken</h2>
+<p>Voor deze functies voert Glance de <strong>Claude Code</strong>- of <strong>Codex</strong>-CLI uit die je op je pc hebt geïnstalleerd en waarop je bent ingelogd. Gebruik en kosten komen op dat CLI-account. Kies de CLI en het model onder <b class="ui">Instellingen</b> → <b class="ui">Integraties</b>. De implementatiestap van AI-taken vereist Claude Code.</p>
+<p><strong>Wat je pc verlaat</strong>: de te reviewen diff, de repositorybestanden die de AI leest, je instructies en de reviewrichtlijnen gaan via de gekozen CLI naar Anthropic of OpenAI. Bij het reviewen van een pull-request wordt het GitHub- of GitLab-token dat je met Glance hebt gekoppeld aan die run doorgegeven, zodat die het verzoek kan lezen. Controleer bij bedrijfscode of je die mag versturen.</p>
+<h3 id="ai-review">AI-review</h3>
+<p>Klik op <b class="ui">AI-review</b> op het tabblad <b class="ui">Review</b> of bij een pull-request. Je krijgt een lijst bevindingen, elk met een ernstniveau. Bewerk ze, laat weg wat je niet wilt en plaats alleen de geselecteerde. Stel je <b class="ui">Direct plaatsen</b> in bij de instellingen, dan worden de resultaten zonder te vragen geplaatst. Automatische review houdt de repository's die je aanzet in de gaten voor nieuwe pull-requests of reviewverzoeken.</p>
+<p>Codex kan niet worden tegengehouden bij het lezen van bestanden buiten de repository. Gebruik Claude voor pull-requests die je niet vertrouwt.</p>
+<h3 id="ai-tasks">AI-taken</h3>
+<p>Klik op <b class="ui">Nieuwe taak</b> op het tabblad <b class="ui">AI-taken</b>. Schrijf de taak zelf of voeg een link naar een Jira-issue toe.</p>
+<ol>
+<li>De AI stelt een plan voor. Lees het en klik op <b class="ui">Goedkeuren</b>.</li>
+<li>De AI bewerkt bestanden, in een nieuwe worktree of in een die je al hebt. In de chat kun je instructies toevoegen.</li>
+<li>Controleer de gewijzigde bestanden en commit ze of maak ze ongedaan. Niets wordt vanzelf gecommit.</li>
+<li>Draai je build- en testopdrachten en laat de AI haar eigen werk reviewen.</li>
+<li>Na jouw bevestiging pusht Glance en opent het de pull-request.</li>
+</ol>
+<p>Controles voeren code die de AI heeft geschreven uit op je pc. Kijk eerst wat er is veranderd.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>LFS-ondersteuning is ingebouwd, dus je hoeft <code>git-lfs</code> niet te installeren. Het werkt overal waar <code>.gitattributes</code> <code>filter=lfs</code> zegt. Wil je dat <code>git-lfs</code> het downloaden doet, wijzig dat dan onder <b class="ui">Git-functies</b>.</p>
+<ul>
+<li><strong>Locks</strong>: rechtsklik op een bestand voor <b class="ui">Vergrendelen</b> en <b class="ui">Ontgrendelen</b>. <b class="ui">Alleen locks</b> toont alleen vergrendelde bestanden.</li>
+<li><strong>Grote bestanden niet door LFS gevolgd</strong>: een groot nieuw binair bestand krijgt een <code>LFS?</code>-badge. Rechtsklik erop en kies <b class="ui">Omzetten naar LFS</b>.</li>
+<li><strong>Herstellen</strong>: zoek en herstel bestanden die als pointer zijn achtergebleven met <b class="ui">LFS</b> → <b class="ui">Controleren en herstellen</b> in het bovenste menu.</li>
+<li><strong>Schijfruimte</strong>: <b class="ui">LFS</b> → <b class="ui">Opslag</b> verdeelt de ruimte van lokale LFS-bestanden in <b class="ui">In gebruik</b> (de huidige commit), <b class="ui">Bewaard</b> (branches en tags), <b class="ui">Oude versies</b> (eerdere geschiedenis) en <b class="ui">Verweesd</b> (nergens gebruikt). De knop <b class="ui">Opruimen</b> verwijdert de bestanden in de categorie <b class="ui">Verweesd</b>. Bestanden in de categorie <b class="ui">Oude versies</b> worden alleen verwijderd als je die optie aanzet, en alleen als de remote ze heeft. Verwijderde bestanden gaan niet naar de Prullenbak, dus controleer de lijst voordat je doorgaat.</li>
+</ul>
+<p>Submodules initialiseer en werk je bij vanuit de zijbalk, en je voegt er een toe met <b class="ui">Repository</b> → <b class="ui">Submodule toevoegen</b>.</p>
+<h2 id="ssh">SSH en ondertekenen</h2>
+<p>Beheer deze onder <b class="ui">Instellingen</b> → <b class="ui">SSH-sleutels</b>.</p>
+<ol>
+<li>Klik op <b class="ui">+ Sleutel genereren</b> om een sleutel te maken. Ed25519 wordt aanbevolen.</li>
+<li>Voeg de openbare sleutel toe aan GitHub of GitLab.</li>
+<li>Wil je per host een andere sleutel gebruiken, klik dan op <b class="ui">+ Host toevoegen</b>. Hiermee wordt <code>~/.ssh/config</code> rechtstreeks bewerkt; andere items blijven met rust.</li>
+</ol>
+<p>De eerste keer dat je verbinding maakt met een server, zie je de hostsleutel en wordt gevraagd of je die vertrouwt. Wijkt hij af van de opgeslagen sleutel, dan zie je de oude en de nieuwe vingerafdruk. Vertrouw hem pas nadat je het bij de beheerder hebt nagevraagd.</p>
+<h2 id="large">Grote repository's</h2>
+<ul>
+<li>De commitlijst tekent alleen wat zichtbaar is, en bij bestandswijzigingen wordt alleen het gewijzigde opnieuw gescand.</li>
+<li>In zeer grote repository's, zoals met een index van meer dan 100 MB, worden pull, merge en vergelijkbare bewerkingen aan Git CLI overgedragen om geheugen te besparen. Het bewerkingslog vermeldt dit in één regel.</li>
+<li>Verschijnt <b class="ui">Aanbevolen voor enorme repository&#x27;s</b> onder <b class="ui">Git-configuratie</b>, lees het dan en klik op <b class="ui">Toepassen</b>.</li>
+<li>Duurt een bewerking minutenlang en is Windows Defender de oorzaak, dan krijg je dat te horen. Voor een repositorymap die je vertrouwt, kun je in Windows-beveiliging een uitsluiting toevoegen.</li>
+</ul>
+<h2 id="settings">Instellingen en updates</h2>
+<p><a class="shot" href="img/nl/settings.png"><img src="img/nl/settings.png" alt="Instellingenscherm met categorieën links en opties rechts" loading="lazy" /></a></p>
+<p>Druk op <kbd>Ctrl</kbd>+<kbd>,</kbd> om de instellingen te openen.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Categorie</th>
+<th>Wat erin staat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git-configuratie</b></td>
+<td>Git-configuratie zoals <code>user.name</code> en <code>user.email</code>, globaal of per repository</td>
+</tr>
+<tr>
+<td><b class="ui">Git-functies</b></td>
+<td>Git-programma, engine per functie, automatisch fetchen, standaard voor pull</td>
+</tr>
+<tr>
+<td><b class="ui">Taal en termen</b></td>
+<td>Taal en hoe Git-termen worden getoond</td>
+</tr>
+<tr>
+<td><b class="ui">Uiterlijk</b></td>
+<td>Thema, schaal, codelettertype en -grootte, datumnotatie, animaties</td>
+</tr>
+<tr>
+<td><b class="ui">Editor</b></td>
+<td>Diff-algoritme, externe diff- en mergetools</td>
+</tr>
+<tr>
+<td><b class="ui">Updates</b></td>
+<td>Updatecontroles en kanaal</td>
+</tr>
+<tr>
+<td><b class="ui">SSH-sleutels</b></td>
+<td>SSH-sleutels en hosts</td>
+</tr>
+<tr>
+<td><b class="ui">Integraties</b></td>
+<td>GitHub- en GitLab-accounts, Jira-koppeling, AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>In het Koreaans en Japans staan enkele Git-termen (Fetch, Blame) eerst in het Engels. Elk ervan kun je wijzigen onder <b class="ui">Taal en termen</b>.</p>
+<p>Biedt de app een update aan, download die dan en klik op <b class="ui">Installeren en herstarten</b>. Om zelf te controleren gebruik je <b class="ui">Help</b> → <b class="ui">Controleren op updates</b>. Stable is het standaardkanaal; zet <b class="ui">Ook updates van het Preview-kanaal controleren</b> aan om ook Preview-builds te krijgen.</p>
+<h2 id="shortcuts">Sneltoetsen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Toetsen</th>
+<th>Actie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Een opdracht zoeken en uitvoeren</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Commits doorzoeken, of zoeken in het bestand dat je bekijkt</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Instellingen</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Zijbalk in- of uitklappen</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Terminal openen of sluiten</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Opnieuw op wijzigingen scannen</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>De geselecteerde branch verwijderen</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Vorige of volgende hunk; vorig of volgend conflict in de merge-editor</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Committen; in het AI-taakveld: verzenden</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Vensters en menu's sluiten</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Een commit verplaatsen in de interactieve rebase</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Ongedaan maken en opnieuw in de interactieve rebase</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Kopiëren en plakken in de terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Problemen oplossen</h2>
+<p><strong>Een gewijzigd bestand verschijnt niet.</strong> Druk op <kbd>F5</kbd>. Ontbreken alleen nieuwe bestanden, controleer dan of de Git-instelling <code>status.showUntrackedFiles</code> op <code>no</code> staat. Het scherm <b class="ui">Wijzigingen</b> meldt het als dat zo is.</p>
+<p><strong>Remotes of repository-instellingen lijken verdwenen.</strong> Is de repositorymap eigendom van een ander Windows-account, dan wordt de repositoryconfiguratie niet gelezen en verschijnt <b class="ui">Repositoryconfiguratie wordt genegeerd (eigendom van andere gebruiker)</b>. Controleer van wie de map is.</p>
+<p><strong>Het venster <b class="ui">Indexherstel</b> verschijnt.</strong> De informatie in de Git-index is beschadigd. <b class="ui">Nu herstellen</b> controleert de bestandsinhoud en herschrijft alleen de index. Ook bij een beschadigd HEAD-bestand verschijnt een herstelvenster.</p>
+<p><strong>Je hebt te ver gereset of een branch verwijderd.</strong> Zoek dat punt in de <a href="#timeline">tijdlijn</a> en maak er een branch van.</p>
+<p><strong>De app is onverwacht afgesloten.</strong> Bij de volgende start wordt gevraagd of je diagnostische gegevens wilt versturen (Stable- en Preview-builds).</p>
+<p><strong>Om een bug te melden</strong> gebruik je <b class="ui">Help</b> → <b class="ui">Bug melden</b>. Een GitHub-account is niet nodig. Schrijf een titel en beschrijving; de opties <b class="ui">Recent logbestand meesturen</b> en <b class="ui">Schermafbeelding van het huidige venster meesturen</b> kun je vooraf bekijken of uitzetten. Voor een openbare discussie open je een <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> of een <a href="https://github.com/onmcore/glance-releases/discussions">discussie</a>.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Voor het gebruik van Glance is geen account nodig en er worden geen gebruiksstatistieken verzameld. Instellingen en je repositorylijst blijven op je pc. Glance gebruikt het netwerk in deze gevallen.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Wanneer</th>
+<th>Waarheen, en wat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controleren op updates</td>
+<td>De Glance-server: huidige versie, besturingssysteem, CPU-type</td>
+</tr>
+<tr>
+<td>De updatepagina in de instellingen</td>
+<td>Zoekt de nieuwste Git-versie op GitHub op</td>
+</tr>
+<tr>
+<td>Afbeeldingen van auteurs tonen</td>
+<td>Een hash van het e-mailadres naar Gravatar. Met een gekoppeld account wordt ook GitHub of GitLab bevraagd</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>De remotes die je hebt ingesteld</td>
+</tr>
+<tr>
+<td>Met een gekoppeld account</td>
+<td>GitHub of GitLab, om pull-requests te lezen en te schrijven en meldingen te controleren</td>
+</tr>
+<tr>
+<td>Afbeeldingen in PR-beschrijvingen en Markdown</td>
+<td>Het adres waarnaar de afbeelding verwijst</td>
+</tr>
+<tr>
+<td>AI-functies</td>
+<td>Anthropic of OpenAI via de gekozen CLI. Met Jira gekoppeld wordt het issue opgehaald</td>
+</tr>
+<tr>
+<td>Crashrapporten</td>
+<td>Sentry (Verenigde Staten), alleen als je in het venster op verzenden klikt</td>
+</tr>
+<tr>
+<td>Bugrapporten</td>
+<td>Een privé-repository op GitHub, alleen als je verzendt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Een crashrapport kan de fout, het besturingssysteem en de appversie, een pseudonieme apparaat-ID en bestandspaden of branchnamen bevatten. Je Windows-gebruikersnaam wordt verwijderd. Je ziet de tekst voordat die wordt verzonden. Lees voor details het <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">privacybeleid</a>.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

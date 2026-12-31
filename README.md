@@ -16,21 +16,21 @@ Glance is a Git GUI built from scratch with one obsession: **speed**. It stays s
 
 Glance is **completely free to use right now — personal and commercial alike** — no trial timer, no feature lock, no account required. (A paid commercial license is planned for a future version; it won't affect what you've already got.)
 
-Built solo — my day job is C++ game development, but I picked up Rust, Tauri, and Solid.js for this one, with a lot of AI pairing along the way.
+Built solo — my day job is C++ game development, but I picked up Rust for this one, with a lot of AI pairing along the way.
 
 ### Highlights
 
-- **Fast where others stall** — instant response on enterprise-scale monorepos; see it [in action](docs/manual/performance.md)
+- **Fast where others stall** — instant response on enterprise-scale monorepos; see it [in action](https://onmcore.github.io/glance-releases/manual/en.html#large)
 - **Light on memory** — not the gigabyte-hungry kind
-- **Tauri runtime** — small installer, no Electron-sized footprint, with native touches like Windows taskbar progress on long-running operations
+- **Native app** — written in Rust and drawn directly on the GPU, with no embedded browser, plus native touches like Windows taskbar progress on long-running operations
 - **Full Git workflow** — branch, merge, rebase, stash, cherry-pick, blame, history visualization
-- **GitHub & GitLab, built in** — sign in (GitHub device flow, GitLab straight from your browser, or a token for self-hosted), then browse, review, and merge pull/merge requests without leaving Glance: inline line comments, approvals, CI status, and background refresh; see [Pull requests](docs/manual/workflows.md#pull-requests)
-- **Review every change at once** — every changed file in one continuous scroll instead of clicking through them one by one, with word-level highlighting and unified/split layouts; see [Staging & committing](docs/manual/workflows.md#staging--committing)
-- **Know before you merge** — a live badge shows whether merging a branch would conflict, and a radar warns before you commit if a file you're editing was also changed on a teammate's branch; see [Conflict forecast & radar](docs/manual/workflows.md#conflict-forecast--radar)
-- **Built-in conflict resolution** — a visual three-way [Merge Editor](docs/manual/workflows.md#resolving-conflicts) for merges, rebases, and cherry-picks
-- **Interactive rebase, no terminal needed** — drag to reorder or squash commits right in the log, or use pick/reword/fixup/drop from a dedicated editor; see [Interactive rebase](docs/manual/workflows.md#interactive-rebase)
-- **Native worktrees, as tabs** — check out another branch into its own folder without disturbing your current one, and switch between them from a tab strip instead of digging through a menu; see [Worktrees](docs/manual/workflows.md#worktrees)
-- **Native Git LFS, locking included** — pure-Rust client, no external `git-lfs` binary; batched downloads and inline previews, plus built-in file locking and a [visual storage breakdown with one-click cleanup](docs/manual/workflows.md#lfs-storage-cleanup) that shows exactly where your space went (most Git GUIs leave both to the CLI); see [Git LFS](docs/manual/workflows.md#exploring-files)
+- **GitHub & GitLab, built in** — sign in (GitHub device flow, GitLab straight from your browser, or a token for self-hosted), then browse, review, and merge pull/merge requests without leaving Glance: inline line comments, approvals, CI status, and background refresh; see [Pull requests](https://onmcore.github.io/glance-releases/manual/en.html#pr)
+- **Review every change at once** — every changed file in one continuous scroll instead of clicking through them one by one, with word-level highlighting and unified/split layouts; see [Staging & committing](https://onmcore.github.io/glance-releases/manual/en.html#changes)
+- **Know before you merge** — a live badge shows whether merging a branch would conflict, and a radar warns before you commit if a file you're editing was also changed on a teammate's branch; see [Conflict forecast & radar](https://onmcore.github.io/glance-releases/manual/en.html#forecast)
+- **Built-in conflict resolution** — a visual three-way [Merge Editor](https://onmcore.github.io/glance-releases/manual/en.html#merge) for merges, rebases, and cherry-picks
+- **Interactive rebase, no terminal needed** — drag to reorder or squash commits right in the log, or use pick/reword/fixup/drop from a dedicated editor; see [Interactive rebase](https://onmcore.github.io/glance-releases/manual/en.html#interactive)
+- **Native worktrees, as tabs** — check out another branch into its own folder without disturbing your current one, and switch between them from a tab strip instead of digging through a menu; see [Worktrees](https://onmcore.github.io/glance-releases/manual/en.html#window)
+- **Native Git LFS, locking included** — pure-Rust client, no external `git-lfs` binary; batched downloads and inline previews, plus built-in file locking and a [visual storage breakdown with one-click cleanup](https://onmcore.github.io/glance-releases/manual/en.html#lfs) that shows exactly where your space went (most Git GUIs leave both to the CLI); see [Git LFS](https://onmcore.github.io/glance-releases/manual/en.html#files)
 - **Image diffs you can actually compare** — swipe or onion-skin blend between old and new, instead of two flat previews
 
 ### Who it's for
@@ -54,7 +54,7 @@ Auto-update is built in — pick your channel under **Settings → Update**.
 
 ## Manual
 
-New to Glance? The [manual](docs/manual/README.md) covers getting started, core workflows, keyboard shortcuts, and troubleshooting.
+New to Glance? The [manual](https://onmcore.github.io/glance-releases/manual/en.html) covers getting started, core workflows, keyboard shortcuts, and troubleshooting.
 
 ## Support Glance
 

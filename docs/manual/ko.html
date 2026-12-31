@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance 사용 설명서</title>
+<meta name="description" content="Glance는 Windows용 Git 앱입니다. 커밋 기록, 스테이징, 브랜치, 충돌 해결, 리베이스, PR/MR 리뷰를 한 창에서 합니다. 커밋이나 파일이 많은 큰 저장소를 염두에 두고 만들었습니다." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko" selected>한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">내려받기</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>차례</summary><nav aria-label="차례"><ol><li><a href="#install">설치와 시작</a></li><li><a href="#window">화면 구성</a></li><li><a href="#repos">저장소 열기와 복제</a></li><li><a href="#history">커밋 기록</a></li><li><a href="#changes">변경 사항과 커밋</a></li><li><a href="#branches">브랜치와 태그</a></li><li><a href="#remotes">원격</a></li><li><a href="#merge">머지와 충돌 해결</a></li><li><a href="#rebase">리베이스</a></li><li><a href="#pick">체리픽, 되돌리기, 스태시</a></li><li><a href="#review">리뷰와 비교</a></li><li><a href="#files">파일 탐색, 히스토리, Blame</a></li><li><a href="#timeline">타임라인으로 되돌리기</a></li><li><a href="#forge">GitHub·GitLab PR/MR</a></li><li><a href="#ai">AI 리뷰와 AI 작업</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH와 서명</a></li><li><a href="#large">큰 저장소</a></li><li><a href="#settings">설정과 업데이트</a></li><li><a href="#shortcuts">단축키</a></li><li><a href="#trouble">문제 해결</a></li><li><a href="#privacy">개인정보</a></li></ol></nav></details>
+<main>
+<h1>Glance 사용 설명서</h1>
+<p>Glance는 Windows용 Git 앱입니다. 커밋 기록, 스테이징, 브랜치, 충돌 해결, 리베이스, PR/MR 리뷰를 한 창에서 합니다. 커밋이나 파일이 많은 큰 저장소를 염두에 두고 만들었습니다.</p>
+<h2 id="install">설치와 시작</h2>
+<p><a href="https://github.com/onmcore/glance-releases/releases/latest">Releases 페이지</a>에서 설치 프로그램(<code>…-setup.exe</code>)을 받아 실행합니다. 64비트 Windows용이며, PC의 모든 사용자용이나 나만 쓰는 용도로 설치할 수 있습니다.</p>
+<p>파일에 Windows 코드 서명 인증서가 없어 "Windows의 PC 보호" 창이 뜰 수 있습니다. 위 Releases 페이지에서 받은 파일이면 <strong>추가 정보</strong>를 누르고 <strong>실행</strong>을 누릅니다. 그 뒤로는 앱이 새 버전을 알려 주고 직접 설치합니다.</p>
+<p><a href="https://git-scm.com/download/win">Git for Windows</a>도 설치해 두세요. 인터랙티브 리베이스, 머지 중단, 내장 터미널, GPG 서명처럼 일부 기능이 Git을 씁니다.</p>
+<h3 id="first">첫 저장소</h3>
+<ol>
+<li>Glance를 실행하고 <b class="ui">저장소 열기</b>를 눌러 저장소 폴더를 고릅니다. 아직 받지 않은 저장소는 상단 메뉴의 <b class="ui">파일</b> → <b class="ui">저장소 복제</b>입니다.</li>
+<li>왼쪽의 <b class="ui">브랜치</b> 탭에서 커밋 기록을 봅니다. 커밋을 누르면 상세가 열립니다.</li>
+<li>파일을 고치면 <b class="ui">변경 사항</b> 탭에 개수가 붙습니다. 메시지를 적고 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>를 누르면 커밋됩니다.</li>
+</ol>
+<h2 id="window">화면 구성</h2>
+<p><a class="shot" href="img/ko/home.png"><img src="img/ko/home.png" alt="왼쪽에 브랜치 목록, 가운데에 커밋 그래프, 아래에 커밋 상세가 있는 Glance 창" loading="lazy" /></a></p>
+<p>왼쪽 사이드바의 아이콘으로 화면을 바꿉니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>탭</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">브랜치</b></td>
+<td>커밋 그래프, 브랜치·원격·태그·스태시·서브모듈</td>
+</tr>
+<tr>
+<td><b class="ui">변경 사항</b></td>
+<td>커밋하지 않은 변경, 스테이징, 커밋</td>
+</tr>
+<tr>
+<td><b class="ui">리뷰</b></td>
+<td>원하는 범위를 하나로 이어 보는 비교</td>
+</tr>
+<tr>
+<td><b class="ui">파일 탐색기</b></td>
+<td>저장소의 전체 파일</td>
+</tr>
+<tr>
+<td><b class="ui">타임라인</b></td>
+<td>HEAD가 지나온 기록과 되돌리기</td>
+</tr>
+</tbody>
+</table></div>
+<p>GitHub·GitLab 저장소에 계정을 연결하면 PR/MR 탭이 더 나옵니다. <b class="ui">AI 작업</b> 탭은 AI에게 일을 맡기는 화면이고, 맨 아래 톱니바퀴는 설정입니다. <kbd>Shift</kbd>+<kbd>F</kbd>로 사이드바를 접습니다.</p>
+<ul>
+<li><strong>워크트리 탭</strong>: 타이틀바 아래 줄에 저장소의 워크트리가 탭으로 있습니다. 누르면 전환하고, <code>+</code>로 새로 만듭니다. 오른쪽 클릭하면 지울 수 있습니다. 지금 보고 있는 워크트리는 지우지 못합니다.</li>
+<li><strong>상태 줄</strong>: 변경 개수와 파일 검사 진행이 보이고, 오른쪽 끝의 종 아이콘이 <b class="ui">알림</b>입니다.</li>
+<li><strong>아래 패널</strong>: <b class="ui">보기</b> → <b class="ui">패널</b>에서 <b class="ui">터미널</b>(Git Bash)과 <b class="ui">기록</b>을 엽니다. <b class="ui">기록</b>에는 지금까지 한 작업의 단계와 걸린 시간이 남습니다.</li>
+<li><strong>배치</strong>: <b class="ui">보기</b> → <b class="ui">커밋 목록 레이아웃</b>에서 커밋 상세를 아래나 오른쪽에 둡니다.</li>
+</ul>
+<p><kbd>Ctrl</kbd>+<kbd>P</kbd>를 누르면 메뉴의 명령을 이름으로 찾아 실행합니다.</p>
+<h2 id="repos">저장소 열기와 복제</h2>
+<p>상단 메뉴의 <b class="ui">파일</b> → <b class="ui">저장소 열기</b>나 <b class="ui">저장소 복제</b>를 씁니다. 왼쪽 위의 저장소 이름을 누르면 최근에 연 저장소 목록이 나오고, 거기서 바로 전환합니다. 목록에서 <b class="ui">제거</b>해도 저장소 파일은 지워지지 않습니다. 마지막에 연 저장소는 다음에 실행할 때 다시 열립니다.</p>
+<p>복제할 때는 <b class="ui">저장소 URL</b>에 HTTPS나 SSH 주소를, <b class="ui">로컬 경로</b>에 상위 폴더를 넣고 <b class="ui">복제</b>를 누릅니다. 복제는 뒤에서 진행되므로 그동안 다른 저장소에서 작업해도 됩니다. 여러 개를 함께 받을 수 있고, <b class="ui">복제 취소</b>하면 받던 폴더를 지웁니다.</p>
+<h2 id="history">커밋 기록</h2>
+<p><b class="ui">브랜치</b> 탭의 목록은 그래프, 메시지, 작성자, 해시, 날짜를 보입니다. 왼쪽에서 브랜치를 누르면 그 브랜치의 기록을 보고, 브랜치 옆의 눈 아이콘으로 다른 브랜치를 함께 봅니다.</p>
+<ul>
+<li><strong>검색</strong>: <kbd>Ctrl</kbd>+<kbd>F</kbd>를 누릅니다. <b class="ui">메시지</b>, <b class="ui">작성자</b>, <b class="ui">해시</b> 중 범위를 고를 수 있고, <kbd>Enter</kbd>와 <kbd>Shift</kbd>+<kbd>Enter</kbd>로 결과를 오갑니다.</li>
+<li><strong>첫 부모만 보기</strong>: 머리줄의 단추를 누르면 머지로 들어온 커밋을 접고 주 줄기만 봅니다. 머지가 많은 저장소에서 그래프가 넓어질 때 씁니다.</li>
+<li><strong>상세</strong>: 커밋을 누르면 <b class="ui">정보</b>와 <b class="ui">변경 파일</b>이 열립니다. <b class="ui">변경 파일</b>에는 바뀐 파일이 한 번에 이어서 나옵니다. <b class="ui">새 창으로 열기</b>를 누르면 별도 창에 띄워 놓고 다른 커밋을 볼 수 있습니다.</li>
+<li><strong>오른쪽 클릭</strong>: 새 브랜치와 태그, 체리픽, 되돌리기, 리셋, 리베이스, 비교, 패치 내보내기가 여기에 있습니다.</li>
+<li><strong>파일 복원</strong>: 커밋의 파일에서 <b class="ui">이 버전으로 복원</b>을 고르면 그 파일만 그 시점 내용으로 되돌립니다.</li>
+</ul>
+<h3 id="reset">리셋</h3>
+<p>커밋을 오른쪽 클릭해 <b class="ui">이 커밋으로 리셋</b>을 고릅니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">소프트 — 변경 유지 (스테이징)</b></td>
+<td>브랜치만 옮깁니다. 파일과 스테이징은 그대로입니다.</td>
+</tr>
+<tr>
+<td><b class="ui">혼합 — 변경 유지 (언스테이징)</b></td>
+<td>브랜치를 옮기고 스테이징을 풉니다. 파일은 그대로입니다.</td>
+</tr>
+<tr>
+<td><b class="ui">하드 — 모든 변경 폐기</b></td>
+<td>파일까지 그 커밋에 맞춥니다. 커밋하지 않은 변경은 사라지고, 추적하지 않는 새 파일은 남습니다.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">변경 사항과 커밋</h2>
+<p><a class="shot" href="img/ko/changes.png"><img src="img/ko/changes.png" alt="스테이징한 파일과 바뀐 파일 목록, 줄 단위 diff, 커밋 입력창이 있는 변경 사항 화면" loading="lazy" /></a></p>
+<p><b class="ui">변경 사항</b> 탭은 스테이징한 파일, 바뀐 파일, 충돌 파일을 나눠 보입니다. 파일 변경은 자동으로 반영되며, 놓친 것 같으면 <kbd>F5</kbd>로 다시 검사합니다.</p>
+<h3 id="staging">스테이징</h3>
+<ul>
+<li><strong>파일과 폴더</strong>: 목록의 단추나 오른쪽 클릭으로 <b class="ui">스테이징</b>·<b class="ui">언스테이징</b>합니다. <kbd>Ctrl</kbd>·<kbd>Shift</kbd> 클릭으로 여러 개를 고를 수 있습니다.</li>
+<li><strong>체크박스</strong>: 체크한 파일은 스테이징하지 않아도 이번 커밋에 들어갑니다. 스테이징한 파일은 항상 체크돼 있습니다.</li>
+<li><strong>줄 단위</strong>: diff에서 줄을 누르거나 끌어 고른 뒤 그 부분만 스테이징하거나 되돌립니다. <kbd>[</kbd>와 <kbd>]</kbd>로 변경 덩어리를 오갑니다.</li>
+<li><strong>버리기</strong>: <b class="ui">변경사항 폐기</b>는 파일이나 고른 줄의 변경을 없앱니다. 새로 만든 파일을 버리면 파일이 삭제됩니다.</li>
+<li><strong>전부 버리기</strong>: 바뀐 파일 목록 머리의 휴지통 단추는 스테이징하지 않은 변경을 모두 버리고 새 파일도 삭제합니다. <b class="ui">브랜치</b> → <b class="ui">모든 변경 버리기</b>는 스테이징한 것까지 HEAD로 되돌리되, 추적하지 않는 새 파일은 남깁니다.</li>
+</ul>
+<p>diff는 <b class="ui">통합 뷰</b>와 <b class="ui">분할 뷰</b>를 고를 수 있고, 줄 안에서 바뀐 글자를 강조합니다. 이미지는 <b class="ui">슬라이드 비교</b>와 <b class="ui">겹쳐 보기</b>로 전후를 비교합니다. 머리줄에는 파일의 인코딩과 줄바꿈이 보입니다. 아직 스테이징하지 않은 파일은 그 표시를 눌러 변환합니다.</p>
+<h3 id="commit">커밋</h3>
+<p>아래 입력창에 메시지를 적고 커밋 단추나 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>를 누릅니다. 단추 옆 칩이 무엇이 커밋되는지 보입니다. 스테이징하거나 체크한 것이 없으면 전체를 커밋합니다. 단추의 화살표로 <b class="ui">커밋 후 푸시</b>나 <b class="ui">커밋 후 동기화</b>를 고를 수 있습니다.</p>
+<p><b class="ui">커밋 옵션</b>에서 다음을 정합니다.</p>
+<ul>
+<li><b class="ui">공동 작성자</b>: 이름과 이메일을 넣으면 <code>Co-authored-by</code> 줄이 붙습니다. <b class="ui">최근 기여자</b>에서 고를 수도 있습니다.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">작성자</b>, <b class="ui">날짜</b></li>
+</ul>
+<p>커밋 서명은 Git 설정(<code>commit.gpgsign</code>)을 따릅니다. 암호가 없는 SSH 키는 앱이 직접 서명하고, GPG와 암호가 있는 키는 Git에 맡깁니다.</p>
+<h3 id="amend">Amend와 fixup</h3>
+<p>커밋 입력창의 커밋 해시 칩을 누릅니다.</p>
+<ul>
+<li>마지막 커밋(HEAD)을 고르면 amend입니다. 메시지와 작성자가 채워지고, 스테이징 영역에 고친 뒤의 전체 내용이 보입니다.</li>
+<li>이전 커밋을 고르면 그 커밋을 고치는 fixup 커밋을 만듭니다. <b class="ui">메시지 버림</b>, <b class="ui">메시지 교체</b>, <b class="ui">메시지 합침</b> 중 하나를 고릅니다. 커밋 목록에서 오른쪽 클릭해 시작해도 됩니다.</li>
+</ul>
+<p>fixup 커밋이 쌓이면 커밋 목록 위에 알림 줄이 나옵니다. <b class="ui">합치기</b>를 누르면 인터랙티브 리베이스가 합칠 순서를 채워서 열립니다.</p>
+<h3 id="onto">다른 브랜치에 커밋</h3>
+<p>커밋 입력창의 브랜치 칩에서 다른 브랜치나 <b class="ui">새 브랜치에 커밋</b>을 고르면, 체크아웃하지 않고 스테이징한 변경만 그 브랜치에 커밋합니다. 지금 브랜치와 파일, 스테이징은 그대로입니다. 충돌이 나는 변경이면 아무것도 쓰지 않고 멈춥니다.</p>
+<h2 id="branches">브랜치와 태그</h2>
+<p>브랜치를 더블클릭하거나 오른쪽 클릭해 <b class="ui">체크아웃</b>합니다. 커밋하지 않은 변경이 있으면 <b class="ui">변경사항 유지</b>, <b class="ui">Stash에 저장</b>, <b class="ui">Stash에 저장 후 재적용</b>, <b class="ui">변경사항 폐기</b> 중에서 고릅니다. 원격 브랜치를 체크아웃하면 추적하는 로컬 브랜치를 만듭니다.</p>
+<ul>
+<li><strong>만들기</strong>: <b class="ui">브랜치</b> → <b class="ui">새 브랜치</b>나 커밋·브랜치의 오른쪽 클릭입니다.</li>
+<li><strong>오른쪽 클릭</strong>: 머지, 리베이스, 비교, 이름 바꾸기, 업스트림 설정, 삭제가 있습니다.</li>
+<li><strong>삭제</strong>: 브랜치를 고르고 <kbd>Delete</kbd>를 눌러도 됩니다. 그 브랜치에만 있는 커밋이 있으면 개수를 알려 주고 다시 묻습니다. 지금 체크아웃한 브랜치는 지우지 못합니다.</li>
+<li><strong>태그</strong>: 만들 때 메시지를 적으면 주석 태그가 됩니다. 태그를 오른쪽 클릭해 푸시, 체크아웃, 삭제합니다.</li>
+<li><strong>detached HEAD</strong>: 태그나 커밋을 체크아웃하면 표시가 나옵니다. 이 상태에서는 pull과 push를 할 수 없습니다. <b class="ui">여기서 브랜치 생성</b>을 눌러 브랜치를 만들면 커밋을 잃지 않습니다.</li>
+</ul>
+<h2 id="remotes">원격</h2>
+<p>툴바의 <b class="ui">Fetch</b>, <b class="ui">풀</b>, <b class="ui">푸시</b>, <b class="ui">동기화</b> 단추를 누르면 옵션 창이 열립니다. 원격은 <b class="ui">저장소</b> → <b class="ui">원격 추가</b>로 추가하고, 사이드바의 원격을 오른쪽 클릭해 고치거나 지웁니다.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: 여러 원격을 함께 받을 수 있습니다. 끝나면 새 브랜치, 태그, 커밋 수를 알려 줍니다. 3분마다 자동으로 받으며, 간격은 <b class="ui">설정</b> → <b class="ui">Git 기능</b>에서 바꾸거나 끕니다. 자동 fetch는 올리지 않은 태그와 로컬 브랜치를 지우지 않습니다.</li>
+<li><strong><b class="ui">풀</b></strong>: <b class="ui">Merge (FF only)</b>, <b class="ui">머지</b>, <b class="ui">리베이스</b> 중에서 고릅니다. 커밋하지 않은 변경 때문에 멈추면 스태시로 치우고 다시 시도할지 묻습니다.</li>
+<li><strong><b class="ui">푸시</b></strong>: 업스트림 설정과 태그 함께 보내기를 고를 수 있습니다. <b class="ui">Force</b>는 원격 기록을 덮어씁니다. <b class="ui">Force with lease</b>는 <b class="ui">Git 기능</b>에서 푸시 엔진을 Git CLI로 바꾸면 나옵니다.</li>
+<li><strong><b class="ui">동기화</b></strong>: pull한 뒤 push를 한 번에 합니다. 강제 push는 하지 않습니다.</li>
+</ul>
+<p>진행 중인 작업은 해당 단추나 브랜치 행에 표시되고, 창을 최소화하면 작업 표시줄 아이콘에 진행 막대가 나옵니다.</p>
+<h2 id="merge">머지와 충돌 해결</h2>
+<p>브랜치를 오른쪽 클릭해 지금 브랜치로 머지합니다. 충돌이 나면 <b class="ui">변경 사항</b> 탭에 충돌 파일이 모입니다. 파일을 누르면 병합 편집기가 열립니다.</p>
+<p><a class="shot" href="img/ko/merge.png"><img src="img/ko/merge.png" alt="Ours, Theirs와 결과가 보이는 병합 편집기" loading="lazy" /></a></p>
+<ol>
+<li><kbd>[</kbd>와 <kbd>]</kbd>로 충돌을 오갑니다.</li>
+<li><b class="ui">Ours 사용</b>, <b class="ui">Theirs 사용</b>을 누르거나 결과를 직접 고칩니다.</li>
+<li><b class="ui">해결</b>을 눌러 파일을 끝냅니다. 바이너리 파일은 어느 쪽을 쓸지 고릅니다.</li>
+<li>모두 해결하면 커밋합니다. 리베이스라면 <b class="ui">계속</b>을 누릅니다.</li>
+</ol>
+<p><b class="ui">중단</b>을 누르면 시작 전으로 돌아갑니다. <b class="ui">설정</b> → <b class="ui">편집기</b>에서 <b class="ui">외부 Merge 도구</b>를 골라 두면 그 도구로 열 수도 있습니다. 이 설정은 Git의 <code>merge.tool</code>에 저장됩니다.</p>
+<h3 id="forecast">충돌 예보와 레이더</h3>
+<ul>
+<li><strong>예보</strong>: 브랜치 옆의 <code>✓</code>는 충돌이 없다는 뜻이고, <code>⚠</code>는 충돌이 예상된다는 뜻입니다. 원격의 기본 브랜치에 머지할 때를 보며, 업스트림에 받아올 커밋이 있는 브랜치는 그것을 pull할 때를 봅니다. 판단할 수 없으면 아무것도 표시하지 않습니다. 배지를 누르면 <b class="ui">리뷰</b> 탭에서 해당 파일을 봅니다.</li>
+<li><strong>레이더</strong>: 지금 고치는 파일이 다른 원격 브랜치에서도 바뀌었으면 <b class="ui">변경 사항</b> 목록과 커밋 입력창에 알립니다. 마지막 fetch까지의 내용을 봅니다.</li>
+</ul>
+<p>둘 다 알리기만 하고 작업을 막지 않습니다.</p>
+<h2 id="rebase">리베이스</h2>
+<p>브랜치나 커밋을 오른쪽 클릭해 그 위로 리베이스합니다. 충돌이 나면 위와 같이 해결하고 <b class="ui">계속</b>을 누릅니다.</p>
+<h3 id="interactive">인터랙티브 리베이스</h3>
+<p>커밋을 오른쪽 클릭해 <b class="ui">여기서부터 인터랙티브 리베이스</b>를 고르거나, 브랜치를 오른쪽 클릭해 <b class="ui">인터랙티브 리베이스</b>를 고릅니다. 커밋 목록에서 커밋을 끌어 옮겨도 열립니다.</p>
+<p><a class="shot" href="img/ko/rebase.png"><img src="img/ko/rebase.png" alt="동작을 고르는 커밋 목록이 있는 인터랙티브 리베이스 창" loading="lazy" /></a></p>
+<p>커밋마다 <b class="ui">유지</b>, <b class="ui">메시지 수정</b>, <b class="ui">합치기</b>, <b class="ui">합치기(버림)</b>, <b class="ui">삭제</b> 중 하나를 고릅니다. 행을 끌거나 <kbd>Alt</kbd>+<kbd>↑</kbd>·<kbd>Alt</kbd>+<kbd>↓</kbd>로 순서를 바꾸고, <kbd>Ctrl</kbd>+<kbd>Z</kbd>·<kbd>Ctrl</kbd>+<kbd>Y</kbd>로 되돌립니다. <b class="ui">리베이스 시작</b>을 누르면 적용합니다.</p>
+<p>저장소의 첫 커밋과 연결된 워크트리에서는 쓸 수 없습니다. 머지 커밋은 목록에서 빠지고 일직선이 됩니다. 한 번에 1,000개까지입니다. 이미 푸시한 커밋을 고치면 강제 push가 필요하다고 알려 줍니다.</p>
+<h2 id="pick">체리픽, 되돌리기, 스태시</h2>
+<h3 id="cherry-pick">체리픽</h3>
+<p>커밋을 오른쪽 클릭해 체리픽합니다. 선택한 커밋부터 여기까지 이어서 가져올 수도 있습니다. 옵션 창에서는 <b class="ui">커밋하지 않고 적용</b>, <b class="ui">원본 커밋 출처 기록</b>, <b class="ui">적용할 브랜치</b>를 정합니다. 머지 커밋은 <b class="ui">기준 부모</b>를 골라야 합니다.</p>
+<p>혼자 가져가면 충돌이 나는 커밋은 먼저 알려 주고, 함께 가져갈 만한 앞선 커밋을 보여 줍니다.</p>
+<h3 id="revert">되돌리기</h3>
+<p>커밋을 오른쪽 클릭해 되돌리면 그 변경을 취소하는 새 커밋이 생깁니다. 기록은 그대로 남습니다.</p>
+<h3 id="stash">스태시</h3>
+<p>툴바의 <b class="ui">스태시</b> 단추로 변경을 치워 둡니다. <b class="ui">언스테이지된 파일은 제외</b>와 <b class="ui">스테이징된 파일은 남김</b> 옵션이 있습니다. 사이드바의 스태시를 누르면 내용을 보고 <b class="ui">팝</b>, <b class="ui">적용</b>, <b class="ui">삭제</b>합니다. 적용하다 충돌하면 스태시는 남습니다.</p>
+<h3 id="patch">패치</h3>
+<p>커밋을 오른쪽 클릭해 <b class="ui">패치로 내보내기</b>로 <code>.patch</code> 파일을 만듭니다. 받은 파일은 <b class="ui">저장소</b> → <b class="ui">패치 적용</b>으로 적용합니다. 파일만 바뀌므로 스테이징과 커밋은 직접 합니다.</p>
+<h2 id="review">리뷰와 비교</h2>
+<p><b class="ui">리뷰</b> 탭은 두 지점 사이의 변경을 파일 순서대로 이어서 보입니다.</p>
+<p><a class="shot" href="img/ko/review.png"><img src="img/ko/review.png" alt="위에 범위 칩이 있고 여러 파일의 diff가 이어지는 리뷰 화면" loading="lazy" /></a></p>
+<ul>
+<li>위의 범위 칩에서 <b class="ui">기준</b>과 <b class="ui">비교 대상</b>을 고릅니다. 브랜치, 태그, 최근 커밋, <b class="ui">작업트리</b>를 고를 수 있습니다.</li>
+<li>커밋 목록에서 <kbd>Shift</kbd>를 누른 채 다른 커밋을 누르면 그 사이를 봅니다.</li>
+<li>브랜치·태그·커밋을 오른쪽 클릭해 비교를 골라도 이 화면이 열립니다.</li>
+</ul>
+<p>파일이 1만 개를 넘으면 처음 1만 개만 보입니다.</p>
+<h2 id="files">파일 탐색, 히스토리, Blame</h2>
+<p><b class="ui">파일 탐색기</b> 탭에서 파일을 누르면 내용이 구문 강조와 함께 열립니다. Markdown은 <b class="ui">미리보기</b>와 <b class="ui">원본</b>을, CSV·TSV는 <b class="ui">표</b>와 <b class="ui">원본</b>을 오갑니다. <kbd>Ctrl</kbd>+<kbd>F</kbd>로 파일 안을 찾습니다.</p>
+<p>파일을 오른쪽 클릭하면 다음을 볼 수 있습니다.</p>
+<ul>
+<li><b class="ui">파일 히스토리</b>: 그 파일을 바꾼 커밋 목록</li>
+<li><b class="ui">Blame</b>: 줄마다 마지막으로 바꾼 커밋. 줄을 오른쪽 클릭해 <b class="ui">이 커밋으로 Reblame</b>하면 더 거슬러 올라갑니다.</li>
+</ul>
+<p><b class="ui">변경 사항</b> 목록에서 Blame을 열면 아직 커밋하지 않은 줄도 표시합니다.</p>
+<h2 id="timeline">타임라인으로 되돌리기</h2>
+<p><b class="ui">타임라인</b> 탭은 저장소의 reflog를 시간순으로 보입니다. 커밋, 체크아웃, 리셋, 리베이스처럼 HEAD가 움직인 기록이며, 다른 도구에서 한 작업도 들어 있습니다.</p>
+<p><a class="shot" href="img/ko/timeline.png"><img src="img/ko/timeline.png" alt="시간순 항목과 되돌리기 단추가 있는 타임라인 화면" loading="lazy" /></a></p>
+<p>항목을 골라 다음을 합니다.</p>
+<ul>
+<li><b class="ui">이 시점으로 새 브랜치</b>: 아무것도 바꾸지 않고 그 시점을 브랜치로 남깁니다. 잃어버린 커밋을 찾을 때 먼저 씁니다.</li>
+<li><b class="ui">이 커밋을 현재 브랜치에 체리픽</b></li>
+<li><b class="ui">현재 브랜치를 이 시점으로 되돌리기</b>: hard reset입니다. 추적 중인 파일에 커밋하지 않은 변경이 있으면 실행하지 않습니다. 방금 한 것은 <b class="ui">실행 취소</b>할 수 있습니다.</li>
+</ul>
+<p>커밋한 적 없는 변경은 reflog에 없으므로 되살릴 수 없습니다.</p>
+<h2 id="forge">GitHub·GitLab PR/MR</h2>
+<h3 id="login">로그인</h3>
+<p><b class="ui">설정</b> → <b class="ui">연동</b>에서 <b class="ui">계정 추가</b>를 누릅니다.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">브라우저 코드 로그인</b> 또는 <b class="ui">개인 액세스 토큰</b></li>
+<li><strong>GitLab</strong>: <b class="ui">브라우저 로그인</b> 또는 <b class="ui">개인 액세스 토큰</b></li>
+</ul>
+<p>GitHub Enterprise나 직접 운영하는 GitLab은 주소를 넣으면 종류를 확인합니다. 계정을 여러 개 등록할 수 있고 저장소마다 고른 계정을 기억합니다. 토큰은 Windows 자격 증명 저장소에 둡니다.</p>
+<h3 id="pr">리뷰와 머지</h3>
+<p>PR/MR 탭의 목록에서 항목을 누릅니다. <b class="ui">리뷰</b>, <b class="ui">활동</b>, <b class="ui">커밋</b>, <b class="ui">체크</b>, <b class="ui">변경 파일</b> 탭이 있습니다.</p>
+<ul>
+<li><strong>줄 코멘트</strong>: <b class="ui">변경 파일</b>에서 줄에 코멘트를 달고, 스레드에 답하거나 해결 상태를 바꿉니다.</li>
+<li><strong>리뷰 제출</strong>: <b class="ui">승인</b>, <b class="ui">변경 요청</b>, <b class="ui">코멘트</b>. 고를 수 있는 항목은 서비스에 따라 다릅니다.</li>
+<li><strong>만들기</strong>: 목록 위의 <code>+</code>를 누릅니다. 보낼 브랜치와 받을 브랜치가 채워져 있습니다.</li>
+<li><strong>머지</strong>: <b class="ui">머지</b>를 누르고 방식을 고릅니다. <b class="ui">소스 브랜치 삭제</b>를 함께 고를 수 있습니다.</li>
+<li><strong>뒤처졌을 때</strong>: <b class="ui">브랜치 갱신</b>이나 <b class="ui">리베이스</b> 단추가 나옵니다.</li>
+</ul>
+<p>목록은 저절로 새로 고쳐집니다. 간격은 <b class="ui">연동</b>의 <b class="ui">갱신 주기</b>에서 바꾸거나 끕니다.</p>
+<h3 id="notifications">알림</h3>
+<p>나를 언급했거나 리뷰를 요청받으면 <b class="ui">알림</b> 목록과 Windows 알림으로 알려 줍니다. 5분마다 확인합니다.</p>
+<h2 id="ai">AI 리뷰와 AI 작업</h2>
+<p>이 기능은 PC에 설치하고 로그인한 <strong>Claude Code</strong>나 <strong>Codex</strong> CLI를 Glance가 실행합니다. 사용량과 요금은 그 CLI 계정에서 나갑니다. CLI와 모델은 <b class="ui">설정</b> → <b class="ui">연동</b>에서 고릅니다. AI 작업의 구현 단계에는 Claude Code가 필요합니다.</p>
+<p><strong>밖으로 나가는 것</strong>: 리뷰할 diff와 AI가 읽는 저장소 파일, 작업 지시, 리뷰 지침은 고른 CLI를 거쳐 Anthropic이나 OpenAI로 전송됩니다. PR/MR을 리뷰할 때는 Glance에 연결한 GitHub·GitLab 토큰이 그 실행에 전달되어 PR 내용을 읽습니다. 회사 코드라면 보내도 되는지 먼저 확인하세요.</p>
+<h3 id="ai-review">AI 리뷰</h3>
+<p><b class="ui">리뷰</b> 탭이나 PR/MR 화면에서 <b class="ui">AI 리뷰</b>를 누릅니다. 결과는 심각도가 붙은 지적 목록입니다. 고치고, 뺄 것을 빼고, 선택한 것만 PR/MR에 등록합니다. 설정에서 <b class="ui">바로 등록</b>을 고르면 확인 없이 게시합니다. 자동 리뷰는 켠 저장소에서 새 PR/MR이나 리뷰 요청을 감시합니다.</p>
+<p>Codex는 저장소 밖 파일을 읽지 못하게 막을 수 없습니다. 믿을 수 없는 PR에는 Claude를 쓰세요.</p>
+<h3 id="ai-tasks">AI 작업</h3>
+<p><b class="ui">AI 작업</b> 탭에서 <b class="ui">새 일감</b>을 만듭니다. 직접 적거나 Jira 이슈 링크를 붙입니다.</p>
+<ol>
+<li>AI가 계획을 세우면 읽고 <b class="ui">승인</b>합니다.</li>
+<li>AI가 파일을 고칩니다. 새 워크트리나 지금 있는 워크트리에서 작업합니다. 대화로 지시를 더할 수 있습니다.</li>
+<li>바뀐 파일을 확인해 커밋하거나 되돌립니다. 커밋은 자동으로 하지 않습니다.</li>
+<li>빌드·테스트 명령으로 검사하고 AI 셀프 리뷰를 받습니다.</li>
+<li>확인한 뒤에 push하고 PR/MR을 만듭니다.</li>
+</ol>
+<p>검사는 AI가 고친 코드를 내 PC에서 실행합니다. 무엇이 바뀌었는지 먼저 보세요.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>Glance에는 LFS 기능이 들어 있어 <code>git-lfs</code>를 따로 설치하지 않아도 됩니다. <code>.gitattributes</code>에 <code>filter=lfs</code>가 있으면 그대로 동작합니다. 내려받기를 <code>git-lfs</code>에 맡기려면 <b class="ui">Git 기능</b>에서 바꿉니다.</p>
+<ul>
+<li><strong>잠금</strong>: 파일을 오른쪽 클릭해 <b class="ui">잠그기</b>·<b class="ui">잠금 해제</b>합니다. <b class="ui">락만 보기</b>로 잠긴 파일만 봅니다.</li>
+<li><strong>추적 빠뜨림</strong>: 큰 바이너리 새 파일에 <code>LFS?</code> 배지가 붙습니다. 오른쪽 클릭해 <b class="ui">LFS로 전환</b>합니다.</li>
+<li><strong>복원</strong>: 포인터만 남은 파일은 상단 메뉴의 <b class="ui">LFS</b> → <b class="ui">검사·복원</b>에서 찾아 복원합니다.</li>
+<li><strong>저장 공간</strong>: <b class="ui">LFS</b> → <b class="ui">저장소</b>는 로컬 LFS 파일이 차지하는 용량을 <b class="ui">사용 중</b>(지금 커밋), <b class="ui">보존</b>(브랜치·태그), <b class="ui">오래된 버전</b>(이전 기록), <b class="ui">미참조</b>(어디서도 안 씀)으로 나눠 보입니다. <b class="ui">정리</b> 단추는 <b class="ui">미참조</b> 파일을 지웁니다. <b class="ui">오래된 버전</b>은 옵션을 켰을 때만, 원격에 있는 것만 지웁니다. 지운 파일은 휴지통에 남지 않으므로 목록을 확인하고 진행하세요.</li>
+</ul>
+<p>서브모듈은 사이드바에서 초기화와 업데이트를 하고, <b class="ui">저장소</b> → <b class="ui">서브모듈 추가</b>로 추가합니다.</p>
+<h2 id="ssh">SSH와 서명</h2>
+<p><b class="ui">설정</b> → <b class="ui">SSH 키</b>에서 관리합니다.</p>
+<ol>
+<li><b class="ui">+ 새 키 생성</b>을 눌러 키를 만듭니다. Ed25519를 권장합니다.</li>
+<li>공개 키를 GitHub·GitLab에 등록합니다.</li>
+<li>호스트마다 다른 키를 쓰려면 <b class="ui">+ 호스트 추가</b>를 누릅니다. <code>~/.ssh/config</code>를 직접 고치며, 다른 항목은 그대로 둡니다.</li>
+</ol>
+<p>처음 접속하는 서버는 호스트 키를 확인하고 신뢰할지 묻습니다. 저장한 키와 다르면 이전 지문과 새 지문을 함께 보입니다. 관리자에게 확인하기 전에는 신뢰하지 마세요.</p>
+<h2 id="large">큰 저장소</h2>
+<ul>
+<li>커밋 목록은 보이는 만큼만 그리고, 파일 변경은 바뀐 것만 다시 검사합니다.</li>
+<li>인덱스가 100MB를 넘는 것처럼 아주 큰 저장소에서는 메모리를 아끼려고 pull, 머지 같은 작업을 Git CLI로 넘깁니다. 작업 로그에 한 줄로 남습니다.</li>
+<li><b class="ui">Git 설정</b>에 <b class="ui">거대 저장소 권장 설정</b>이 나오면 내용을 보고 <b class="ui">적용</b>합니다.</li>
+<li>작업이 몇 분씩 걸리고 Windows Defender가 원인이면 알려 줍니다. 신뢰하는 저장소 폴더라면 Windows 보안의 검사 제외에 추가할 수 있습니다.</li>
+</ul>
+<h2 id="settings">설정과 업데이트</h2>
+<p><a class="shot" href="img/ko/settings.png"><img src="img/ko/settings.png" alt="왼쪽에 분류, 오른쪽에 항목이 있는 설정 화면" loading="lazy" /></a></p>
+<p><kbd>Ctrl</kbd>+<kbd>,</kbd>로 설정을 엽니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>분류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git 설정</b></td>
+<td>전역·저장소별 <code>user.name</code>, <code>user.email</code> 등 Git 설정</td>
+</tr>
+<tr>
+<td><b class="ui">Git 기능</b></td>
+<td>Git 실행 파일, 기능별 엔진, 자동 fetch, pull 기본값</td>
+</tr>
+<tr>
+<td><b class="ui">언어 &amp; 용어</b></td>
+<td>언어, Git 용어를 영문으로 쓸지</td>
+</tr>
+<tr>
+<td><b class="ui">외관</b></td>
+<td>테마, 배율, 코드 글꼴과 크기, 날짜 표기, 애니메이션</td>
+</tr>
+<tr>
+<td><b class="ui">편집기</b></td>
+<td>diff 알고리즘, 외부 Diff·Merge 도구</td>
+</tr>
+<tr>
+<td><b class="ui">업데이트</b></td>
+<td>업데이트 확인과 채널</td>
+</tr>
+<tr>
+<td><b class="ui">SSH 키</b></td>
+<td>SSH 키와 호스트</td>
+</tr>
+<tr>
+<td><b class="ui">연동</b></td>
+<td>GitHub·GitLab 계정, Jira 연결, AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>처음 설정은 일부 Git 용어를 영문(Fetch, Blame)으로 둡니다. <b class="ui">언어 &amp; 용어</b>에서 용어별로 바꿉니다.</p>
+<p>업데이트는 앱이 알려 주면 내려받아 <b class="ui">설치 후 재시작</b>합니다. 직접 확인하려면 <b class="ui">도움말</b> → <b class="ui">업데이트 확인</b>입니다. 기본은 Stable 채널이며, <b class="ui">Preview 채널 업데이트도 함께 확인</b>을 켜면 Preview 버전도 받습니다.</p>
+<h2 id="shortcuts">단축키</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>키</th>
+<th>동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>명령 찾아 실행</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>커밋 검색, 파일 보기에서는 파일 안 찾기</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>설정</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>사이드바 접기·펴기</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>터미널 열기·닫기</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>변경 사항 다시 검사</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>선택한 브랜치 삭제</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>이전·다음 변경 덩어리, 병합 편집기에서는 이전·다음 충돌</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>커밋, AI 작업 입력창에서는 보내기</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>창과 메뉴 닫기</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>인터랙티브 리베이스에서 커밋 옮기기</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>인터랙티브 리베이스에서 실행 취소·다시 실행</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>터미널에서 복사·붙여넣기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">문제 해결</h2>
+<p><strong>바뀐 파일이 안 보입니다.</strong> <kbd>F5</kbd>를 누릅니다. 새 파일만 안 보이면 Git 설정 <code>status.showUntrackedFiles</code>가 <code>no</code>인지 확인합니다. 이때는 <b class="ui">변경 사항</b> 화면에 표시가 나옵니다.</p>
+<p><strong>원격이나 저장소 설정이 사라진 것처럼 보입니다.</strong> 저장소 폴더의 소유자가 지금 Windows 계정과 다르면 저장소 설정을 읽지 않고 <b class="ui">저장소 설정 무시됨 (다른 사용자 소유)</b> 표시를 냅니다. 폴더 소유자를 확인하세요.</p>
+<p><strong>"<b class="ui">인덱스 복구</b>" 창이 뜹니다.</strong> Git 인덱스 정보가 손상된 경우입니다. <b class="ui">복구 시작</b>을 누르면 파일 내용을 확인해 인덱스만 다시 씁니다. HEAD 파일이 손상된 경우에도 복구 창이 뜹니다.</p>
+<p><strong>잘못 리셋했거나 브랜치를 지웠습니다.</strong> <a href="#timeline">타임라인</a>에서 그 시점을 찾아 브랜치를 만듭니다.</p>
+<p><strong>앱이 갑자기 종료됐습니다.</strong> 다음에 실행하면 진단 정보를 보낼지 묻습니다(Stable·Preview 버전).</p>
+<p><strong>버그를 알리려면</strong> <b class="ui">도움말</b> → <b class="ui">버그 제보</b>를 씁니다. GitHub 계정은 필요 없습니다. 제목과 설명을 적고, <b class="ui">최근 로그 포함</b>과 <b class="ui">현재 화면 스크린샷 포함</b>은 미리 보고 끌 수 있습니다. 공개로 이야기하려면 <a href="https://github.com/onmcore/glance-releases/issues/new">이슈</a>나 <a href="https://github.com/onmcore/glance-releases/discussions">디스커션</a>을 씁니다.</p>
+<h2 id="privacy">개인정보</h2>
+<p>Glance 사용에는 계정이 필요 없고 사용 통계를 모으지 않습니다. 설정과 저장소 목록은 PC에만 있습니다. 네트워크를 쓰는 경우는 다음과 같습니다.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>언제</th>
+<th>보내는 곳과 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업데이트 확인</td>
+<td>Glance 서버에 현재 버전, 운영체제, CPU 종류</td>
+</tr>
+<tr>
+<td>설정의 업데이트 화면</td>
+<td>최신 Git 버전을 GitHub에서 조회</td>
+</tr>
+<tr>
+<td>작성자 사진 표시</td>
+<td>Gravatar에 이메일의 해시. 계정을 연결했으면 GitHub·GitLab에서도 조회</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>설정한 원격 저장소</td>
+</tr>
+<tr>
+<td>계정을 연결한 경우</td>
+<td>GitHub·GitLab에 PR/MR 조회와 작성, 알림 확인</td>
+</tr>
+<tr>
+<td>PR 설명·Markdown의 그림</td>
+<td>그림이 있는 주소</td>
+</tr>
+<tr>
+<td>AI 기능</td>
+<td>고른 CLI를 거쳐 Anthropic·OpenAI. Jira를 연결했으면 이슈 조회</td>
+</tr>
+<tr>
+<td>충돌 보고</td>
+<td>창에서 보내기를 눌렀을 때만 Sentry(미국)</td>
+</tr>
+<tr>
+<td>버그 제보</td>
+<td>제출했을 때만 비공개 GitHub 저장소</td>
+</tr>
+</tbody>
+</table></div>
+<p>충돌 보고에는 오류 내용, 운영체제와 앱 버전, 가명 기기 식별자, 파일 경로나 브랜치 이름이 들어갈 수 있습니다. Windows 사용자 이름은 지웁니다. 보내기 전에 내용이 창에 보입니다. 자세한 내용은 <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">개인정보 처리방침</a>을 봅니다.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

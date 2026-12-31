@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance 使用手册</title>
+<meta name="description" content="Glance 是一款 Windows 上的 Git 应用。提交历史、暂存、分支、冲突解决、变基和 PR/MR 评审都在一个窗口中完成。它在设计时考虑了提交和文件很多的大型仓库。" />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans" selected>简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">下载</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>目录</summary><nav aria-label="目录"><ol><li><a href="#install">安装与首次运行</a></li><li><a href="#window">窗口布局</a></li><li><a href="#repos">打开和克隆仓库</a></li><li><a href="#history">提交历史</a></li><li><a href="#changes">更改与提交</a></li><li><a href="#branches">分支和标签</a></li><li><a href="#remotes">远程</a></li><li><a href="#merge">合并与解决冲突</a></li><li><a href="#rebase">变基</a></li><li><a href="#pick">拣选、还原与储藏</a></li><li><a href="#review">评审与比较</a></li><li><a href="#files">文件、历史与追溯</a></li><li><a href="#timeline">用时间线回退</a></li><li><a href="#forge">GitHub 和 GitLab 的 PR/MR</a></li><li><a href="#ai">AI 评审与 AI 任务</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH 与签名</a></li><li><a href="#large">大型仓库</a></li><li><a href="#settings">设置与更新</a></li><li><a href="#shortcuts">键盘快捷键</a></li><li><a href="#trouble">故障排除</a></li><li><a href="#privacy">隐私</a></li></ol></nav></details>
+<main>
+<h1>Glance 使用手册</h1>
+<p>Glance 是一款 Windows 上的 Git 应用。提交历史、暂存、分支、冲突解决、变基和 PR/MR 评审都在一个窗口中完成。它在设计时考虑了提交和文件很多的大型仓库。</p>
+<h2 id="install">安装与首次运行</h2>
+<p>从 <a href="https://github.com/onmcore/glance-releases/releases/latest">Releases 页面</a>下载安装程序（<code>…-setup.exe</code>）并运行。适用于 64 位 Windows，可以为这台电脑的所有用户安装，也可以只为自己安装。</p>
+<p>该文件没有 Windows 代码签名证书，因此你可能会看到“Windows 已保护你的电脑”。如果你是从上面的 Releases 页面下载的，请点击<strong>更多信息</strong>，然后点击<strong>仍要运行</strong>。此后应用会通知你有新版本，并自行安装。</p>
+<p>还请安装 <a href="https://git-scm.com/download/win">Git for Windows</a>。部分功能会用到 Git：交互式变基、中止合并、内置终端和 GPG 签名。</p>
+<h3 id="first">第一个仓库</h3>
+<ol>
+<li>启动 Glance，点击<b class="ui">打开仓库</b>，选择仓库文件夹。如果本地还没有该仓库，请从顶部菜单选择<b class="ui">文件</b> → <b class="ui">克隆仓库</b>。</li>
+<li>左侧的<b class="ui">分支</b>标签页显示提交历史。点击某个提交查看详情。</li>
+<li>编辑文件后，<b class="ui">更改</b>标签页上会显示数量。输入说明，按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 即可提交。</li>
+</ol>
+<h2 id="window">窗口布局</h2>
+<p><a class="shot" href="img/zh-Hans/home.png"><img src="img/zh-Hans/home.png" alt="Glance 窗口：左侧是分支，中间是提交图，下方是提交详情" loading="lazy" /></a></p>
+<p>用左侧边栏中的图标切换界面。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>标签页</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">分支</b></td>
+<td>提交图、分支、远程、标签、储藏和子模块</td>
+</tr>
+<tr>
+<td><b class="ui">更改</b></td>
+<td>未提交的更改、暂存和提交</td>
+</tr>
+<tr>
+<td><b class="ui">评审</b></td>
+<td>把任意范围作为一个连续的差异查看</td>
+</tr>
+<tr>
+<td><b class="ui">文件浏览器</b></td>
+<td>仓库中的所有文件</td>
+</tr>
+<tr>
+<td><b class="ui">时间线</b></td>
+<td>HEAD 经过的位置，以及如何回去</td>
+</tr>
+</tbody>
+</table></div>
+<p>为 GitHub 或 GitLab 仓库连接账户后，会出现 PR/MR 标签页。<b class="ui">AI 任务</b>标签页用来把工作交给 AI，底部的齿轮用于打开设置。按 <kbd>Shift</kbd>+<kbd>F</kbd> 可折叠侧边栏。</p>
+<ul>
+<li><strong>工作树标签页</strong>：标题栏下方的一行中，每个工作树对应一个标签页。点击切换，用 <code>+</code> 添加。右键点击可删除。当前所在的工作树不能删除。</li>
+<li><strong>状态栏</strong>：显示更改数量和文件扫描进度。最右端的铃铛是<b class="ui">通知</b>。</li>
+<li><strong>底部面板</strong>：通过<b class="ui">视图</b> → <b class="ui">面板</b>打开<b class="ui">终端</b>（Git Bash）和<b class="ui">操作记录</b>。<b class="ui">操作记录</b>保留过往操作的步骤和耗时。</li>
+<li><strong>布局</strong>：通过<b class="ui">视图</b> → <b class="ui">提交列表布局</b>把提交详情放在下方或右侧。</li>
+</ul>
+<p>按 <kbd>Ctrl</kbd>+<kbd>P</kbd> 可按名称查找菜单命令并执行。</p>
+<h2 id="repos">打开和克隆仓库</h2>
+<p>使用<b class="ui">文件</b> → <b class="ui">打开仓库</b>或<b class="ui">克隆仓库</b>。点击左上角的仓库名称可查看最近的仓库，并从中切换。选择<b class="ui">移除</b>只会把它从列表中去掉，文件会保留。下次启动时会重新打开上次打开的仓库。</p>
+<p>要克隆，请在<b class="ui">仓库 URL</b>中填入 HTTPS 或 SSH 地址，在<b class="ui">本地路径</b>中填入上级文件夹，然后点击<b class="ui">克隆</b>。克隆在后台进行，你可以继续在其他仓库中工作，也可以同时进行多个克隆。<b class="ui">取消克隆</b>会删除未下载完的文件夹。</p>
+<h2 id="history">提交历史</h2>
+<p><b class="ui">分支</b>标签页上的列表显示提交图、提交说明、作者、哈希和日期。点击左侧的某个分支查看其历史，用其他分支旁的眼睛图标把它们也一起显示。</p>
+<ul>
+<li><strong>搜索</strong>：按 <kbd>Ctrl</kbd>+<kbd>F</kbd>。可将范围限定为<b class="ui">提交说明</b>、<b class="ui">作者</b>或<b class="ui">哈希</b>，用 <kbd>Enter</kbd> 和 <kbd>Shift</kbd>+<kbd>Enter</kbd> 在结果间移动。</li>
+<li><strong>仅第一父提交</strong>：列表标题栏中的按钮会收起通过合并进来的提交，只保留主线。当合并使提交图变得很宽时很方便。</li>
+<li><strong>详情</strong>：点击某个提交查看<b class="ui">信息</b>和<b class="ui">更改的文件</b>。<b class="ui">更改的文件</b>在一个滚动视图中显示所有改动过的文件。<b class="ui">在新窗口中打开</b>可让某个提交停留在单独的窗口中，同时查看其他提交。</li>
+<li><strong>右键菜单</strong>：新建分支和标签、拣选、还原、重置、变基、比较和导出补丁都在这里。</li>
+<li><strong>恢复文件</strong>：在提交中的某个文件上选择<b class="ui">恢复此版本</b>，只把该文件恢复到当时的内容。</li>
+</ul>
+<h3 id="reset">重置</h3>
+<p>右键点击某个提交，选择<b class="ui">重置到此提交</b>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft：保留所有更改（暂存）</b></td>
+<td>只移动分支。文件和暂存区保持不变。</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed：保留更改（取消暂存）</b></td>
+<td>移动分支并取消所有暂存。文件保持不变。</td>
+</tr>
+<tr>
+<td><b class="ui">Hard：丢弃所有更改</b></td>
+<td>让文件也与该提交一致。未提交的更改会丢失；新的未跟踪文件会保留。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">更改与提交</h2>
+<p><a class="shot" href="img/zh-Hans/changes.png"><img src="img/zh-Hans/changes.png" alt="更改界面：已暂存和已修改的文件、逐行差异以及提交输入框" loading="lazy" /></a></p>
+<p><b class="ui">更改</b>标签页将已暂存、已修改和冲突的文件分开显示。文件变化会自动反映；如果似乎有遗漏，按 <kbd>F5</kbd> 重新扫描。</p>
+<h3 id="staging">暂存</h3>
+<ul>
+<li><strong>文件和文件夹</strong>：用列表中的按钮或右键菜单进行<b class="ui">暂存</b>和<b class="ui">取消暂存</b>。按住 <kbd>Ctrl</kbd> 或 <kbd>Shift</kbd> 点击可多选。</li>
+<li><strong>复选框</strong>：勾选的文件即使没有暂存，也会进入本次提交。已暂存的文件始终处于勾选状态。</li>
+<li><strong>单独的行</strong>：在差异中点击或拖过若干行，然后只暂存或丢弃这些行。<kbd>[</kbd> 和 <kbd>]</kbd> 在代码块之间跳转。</li>
+<li><strong>丢弃</strong>：<b class="ui">丢弃更改</b>会移除文件或所选行中的更改。丢弃新文件会删除该文件。</li>
+<li><strong>全部丢弃</strong>：已修改列表顶部的垃圾桶按钮会丢弃所有未暂存的更改，并删除新文件。<b class="ui">分支</b> → <b class="ui">丢弃所有更改</b>会把包括已暂存内容在内的一切恢复到 HEAD，但保留新的未跟踪文件。</li>
+</ul>
+<p>差异可以用<b class="ui">统一视图</b>或<b class="ui">分栏视图</b>查看，行内改动的字符会高亮显示。图片用<b class="ui">滑动对比</b>和<b class="ui">叠加对比</b>进行比较。差异标题栏显示文件的编码和换行符；对于尚未暂存的文件，点击该标记可进行转换。</p>
+<h3 id="commit">提交</h3>
+<p>在下方输入框中填写说明，然后点击提交按钮或按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>。按钮旁的标签显示将要提交的内容。如果没有任何已暂存或已勾选的内容，则提交全部。按钮上的箭头提供<b class="ui">提交并推送</b>和<b class="ui">提交并同步</b>。</p>
+<p>在<b class="ui">提交选项</b>中：</p>
+<ul>
+<li><b class="ui">共同作者</b>：输入姓名和邮箱可添加一行 <code>Co-authored-by</code>，也可以从<b class="ui">最近的贡献者</b>中选择。</li>
+<li><b class="ui">Sign-off</b>、<b class="ui">作者</b>、<b class="ui">日期</b></li>
+</ul>
+<p>提交签名遵循你的 Git 配置（<code>commit.gpgsign</code>）。使用未加密的 SSH 密钥时由 Glance 自己签名；GPG 和带密码短语的密钥交给 Git 处理。</p>
+<h3 id="amend">修订与 fixup</h3>
+<p>点击提交框中的提交哈希标签。</p>
+<ul>
+<li>选择最后一个提交（HEAD）即为修订（amend）。说明和作者会自动填好，暂存区显示修订之后的结果。</li>
+<li>选择更早的提交，则为它创建一个 fixup 提交：<b class="ui">丢弃提交说明</b>、<b class="ui">替换提交说明</b>或<b class="ui">合并提交说明</b>。也可以从提交列表的右键菜单开始。</li>
+</ul>
+<p>fixup 提交积累起来后，提交列表上方会出现一个提示栏。点击<b class="ui">合入</b>会打开交互式变基，顺序已经填好。</p>
+<h3 id="onto">提交到另一个分支</h3>
+<p>在提交框的分支标签中选择另一个分支，或选择<b class="ui">提交到新分支</b>。只有已暂存的更改会提交到那里，无需检出。当前分支、文件和暂存区都不会改变。如果这些更改会发生冲突，则不写入任何内容。</p>
+<h2 id="branches">分支和标签</h2>
+<p>双击分支或右键点击分支即可<b class="ui">检出</b>。如果有未提交的更改，可从<b class="ui">保持不变</b>、<b class="ui">储藏</b>、<b class="ui">储藏并重新应用</b>或<b class="ui">丢弃更改</b>中选择。检出远程分支会创建一个跟踪它的本地分支。</p>
+<ul>
+<li><strong>创建</strong>：<b class="ui">分支</b> → <b class="ui">新建分支</b>，或在提交或分支上右键点击。</li>
+<li><strong>右键菜单</strong>：合并、变基、比较、重命名、设置上游和删除。</li>
+<li><strong>删除</strong>：也可以选中分支后按 <kbd>Delete</kbd>。如果有些提交只存在于该分支上，会告诉你数量并再次确认。当前检出的分支不能删除。</li>
+<li><strong>标签</strong>：填写说明会创建附注标签。右键点击标签可推送、检出或删除。</li>
+<li><strong>Detached HEAD</strong>：检出标签或提交后会显示标记，此时无法拉取和推送。点击<b class="ui">在此创建分支</b>创建分支，以免丢失提交。</li>
+</ul>
+<h2 id="remotes">远程</h2>
+<p>工具栏上的<b class="ui">获取</b>、<b class="ui">拉取</b>、<b class="ui">推送</b>和<b class="ui">同步</b>按钮会打开带选项的窗口。通过<b class="ui">仓库</b> → <b class="ui">添加远程</b>添加远程，在侧边栏右键点击远程可编辑或删除。</p>
+<ul>
+<li><strong><b class="ui">获取</b></strong>：一次获取多个远程，并报告新分支、标签和提交数量。它还会每 3 分钟自动运行一次；可在<b class="ui">设置</b> → <b class="ui">Git 功能</b>中更改间隔或关闭。自动获取绝不会删除本地分支或未推送的标签。</li>
+<li><strong><b class="ui">拉取</b></strong>：可选<b class="ui">合并（FF only）</b>、<b class="ui">合并</b>或<b class="ui">变基</b>。如果未提交的更改导致无法进行，会询问是否储藏后重试。</li>
+<li><strong><b class="ui">推送</b></strong>：可设置上游和推送标签。<b class="ui">Force</b>会覆盖远程历史。在<b class="ui">Git 功能</b>中把推送引擎切换为 Git CLI 后，会出现<b class="ui">Force with lease</b>。</li>
+<li><strong><b class="ui">同步</b></strong>：一步完成拉取和推送。绝不强制推送。</li>
+</ul>
+<p>正在进行的操作显示在其按钮或分支行上；窗口最小化时，任务栏图标上显示进度条。</p>
+<h2 id="merge">合并与解决冲突</h2>
+<p>右键点击某个分支，将其合并到当前分支。如果有冲突，相关文件会列在<b class="ui">更改</b>标签页上。点击文件打开合并编辑器。</p>
+<p><a class="shot" href="img/zh-Hans/merge.png"><img src="img/zh-Hans/merge.png" alt="合并编辑器：显示 Ours、Theirs 和结果" loading="lazy" /></a></p>
+<ol>
+<li>用 <kbd>[</kbd> 和 <kbd>]</kbd> 在冲突之间移动。</li>
+<li>点击<b class="ui">使用 Ours</b>或<b class="ui">使用 Theirs</b>，或自行编辑结果。</li>
+<li>点击<b class="ui">解决</b>完成该文件。二进制文件则选择保留哪一方。</li>
+<li>全部解决后进行提交。变基过程中点击<b class="ui">继续</b>。</li>
+</ol>
+<p><b class="ui">中止</b>会让你回到开始之前的状态。在<b class="ui">设置</b> → <b class="ui">编辑器</b>中选择<b class="ui">外部合并工具</b>，即可改用该工具打开文件。此选择保存为 Git 中的 <code>merge.tool</code>。</p>
+<h3 id="forecast">冲突预测与雷达</h3>
+<ul>
+<li><strong>预测</strong>：分支旁的 <code>✓</code> 表示没有冲突，<code>⚠</code> 表示预计会有冲突。它检查的是合并到远程默认分支的情况；对于有待拉取提交的分支，则检查从其上游拉取的情况。Glance 无法判断时什么也不显示。点击标记可在<b class="ui">评审</b>标签页上查看相关文件。</li>
+<li><strong>雷达</strong>：如果你正在编辑的文件在另一个远程分支上也被修改过，<b class="ui">更改</b>列表和提交框会提示。它只知道你上次获取到的内容。</li>
+</ul>
+<p>两者都只是提醒，不会阻止任何操作。</p>
+<h2 id="rebase">变基</h2>
+<p>右键点击某个分支或提交，变基到它之上。按上述方法解决冲突，然后点击<b class="ui">继续</b>。</p>
+<h3 id="interactive">交互式变基</h3>
+<p>右键点击某个提交，选择<b class="ui">从此处开始交互式变基</b>；或右键点击某个分支，选择<b class="ui">交互式变基</b>。在列表中拖动提交也会打开它。</p>
+<p><a class="shot" href="img/zh-Hans/rebase.png"><img src="img/zh-Hans/rebase.png" alt="交互式变基窗口：提交列表及每个提交的操作" loading="lazy" /></a></p>
+<p>为每个提交指定<b class="ui">保留</b>、<b class="ui">修改说明</b>、<b class="ui">压缩合并</b>、<b class="ui">压缩合并（丢弃说明）</b>或<b class="ui">删除</b>。拖动行或用 <kbd>Alt</kbd>+<kbd>↑</kbd> 和 <kbd>Alt</kbd>+<kbd>↓</kbd> 调整顺序，用 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 和 <kbd>Ctrl</kbd>+<kbd>Y</kbd> 撤销或重做。<b class="ui">开始变基</b>会应用该计划。</p>
+<p>对仓库的第一个提交以及在链接工作树中无法使用。合并提交不在列表中，历史会变为线性。上限为 1,000 个提交。如果编辑已经推送过的提交，会提醒你之后需要强制推送。</p>
+<h2 id="pick">拣选、还原与储藏</h2>
+<h3 id="cherry-pick">拣选</h3>
+<p>右键点击某个提交进行拣选，或把从选定提交到该提交的整段一起拣选。选项窗口中有<b class="ui">应用但不提交</b>、<b class="ui">记录来源提交</b>和<b class="ui">应用到</b>。对于合并提交，还要选择<b class="ui">主线父提交</b>。</p>
+<p>如果某个提交单独拣选会发生冲突，会先告知你，并列出值得一起带上的更早提交。</p>
+<h3 id="revert">还原</h3>
+<p>右键点击某个提交进行还原。会生成一个撤销其更改的新提交，历史保持不变。</p>
+<h3 id="stash">储藏</h3>
+<p>工具栏上的<b class="ui">储藏</b>按钮把更改暂时收起，可选<b class="ui">排除未暂存的更改</b>和<b class="ui">在工作区中保留已暂存的更改</b>。点击侧边栏中的某个储藏可查看它，并可执行<b class="ui">弹出</b>、<b class="ui">应用</b>或<b class="ui">删除</b>。如果应用时发生冲突，该储藏会保留。</p>
+<h3 id="patch">补丁</h3>
+<p>右键点击某个提交，用<b class="ui">导出为补丁</b>写出 <code>.patch</code> 文件。收到的补丁用<b class="ui">仓库</b> → <b class="ui">应用补丁</b>应用。只有文件会改变，暂存和提交需要你自己完成。</p>
+<h2 id="review">评审与比较</h2>
+<p><b class="ui">评审</b>标签页按文件依次显示两个位置之间发生的所有变化。</p>
+<p><a class="shot" href="img/zh-Hans/review.png"><img src="img/zh-Hans/review.png" alt="评审界面：顶部是范围标签，下面是多个文件的差异" loading="lazy" /></a></p>
+<ul>
+<li>用范围标签选择<b class="ui">基准</b>和<b class="ui">比较对象</b>：分支、标签、最近的提交或<b class="ui">工作区</b>。</li>
+<li>在提交列表中按住 <kbd>Shift</kbd> 点击第二个提交，查看两者之间的内容。</li>
+<li>在分支、标签或提交的右键菜单中选择比较，也会打开此界面。</li>
+</ul>
+<p>超过 10,000 个文件时，只列出前 10,000 个。</p>
+<h2 id="files">文件、历史与追溯</h2>
+<p>在<b class="ui">文件浏览器</b>标签页点击文件，以语法高亮方式打开。Markdown 可在<b class="ui">预览</b>和<b class="ui">源码</b>之间切换，CSV 和 TSV 可在<b class="ui">表格</b>和<b class="ui">源码</b>之间切换。<kbd>Ctrl</kbd>+<kbd>F</kbd> 在文件内搜索。</p>
+<p>右键点击文件可以使用：</p>
+<ul>
+<li><b class="ui">文件历史记录</b>：修改过该文件的提交</li>
+<li><b class="ui">追溯</b>：每一行最后一次被哪个提交修改。右键点击某一行并选择<b class="ui">在此提交重新追溯</b>，可继续向前追查。</li>
+</ul>
+<p>从<b class="ui">更改</b>列表打开追溯时，未提交的行也会标出。</p>
+<h2 id="timeline">用时间线回退</h2>
+<p><b class="ui">时间线</b>标签页按时间顺序显示仓库的 reflog：每一次提交、检出、重置、变基以及 HEAD 的其他移动，包括用其他工具做的操作。</p>
+<p><a class="shot" href="img/zh-Hans/timeline.png"><img src="img/zh-Hans/timeline.png" alt="时间线界面：按时间排列的条目和恢复按钮" loading="lazy" /></a></p>
+<p>选择一个条目，然后：</p>
+<ul>
+<li><b class="ui">从此时间点新建分支</b>：把该时间点保留为一个分支，不改变任何其他内容。查找丢失的提交时请先尝试这个。</li>
+<li><b class="ui">将此提交拣选到当前分支</b></li>
+<li><b class="ui">将当前分支重置到此时间点</b>：即 hard reset。当跟踪的文件有未提交的更改时不会执行。刚刚做的重置可以<b class="ui">撤销</b>。</li>
+</ul>
+<p>从未提交过的更改不在 reflog 中，无法用这种方式找回。</p>
+<h2 id="forge">GitHub 和 GitLab 的 PR/MR</h2>
+<h3 id="login">登录</h3>
+<p>进入<b class="ui">设置</b> → <b class="ui">集成</b>，点击<b class="ui">添加账户</b>。</p>
+<ul>
+<li><strong>GitHub</strong>：<b class="ui">浏览器验证码登录</b>或<b class="ui">个人访问令牌</b></li>
+<li><strong>GitLab</strong>：<b class="ui">浏览器登录</b>或<b class="ui">个人访问令牌</b></li>
+</ul>
+<p>对于 GitHub Enterprise 或自托管的 GitLab，输入地址后 Glance 会识别是哪一种。可以添加多个账户，每个仓库会记住你选择的账户。令牌保存在 Windows 凭据存储中。</p>
+<h3 id="pr">评审与合并</h3>
+<p>在 PR/MR 标签页的列表中点击某一项。它的标签页有<b class="ui">评审</b>、<b class="ui">动态</b>、<b class="ui">提交</b>、<b class="ui">检查</b>和<b class="ui">更改的文件</b>。</p>
+<ul>
+<li><strong>行评论</strong>：在<b class="ui">更改的文件</b>中对某一行发表评论，回复讨论串，并更改其是否已解决。</li>
+<li><strong>提交评审</strong>：<b class="ui">批准</b>、<b class="ui">请求修改</b>或<b class="ui">评论</b>。可用的选项取决于服务。</li>
+<li><strong>创建</strong>：点击列表上方的 <code>+</code>。源分支和目标分支已经填好。</li>
+<li><strong>合并</strong>：点击<b class="ui">合并</b>并选择方式。还可以选择<b class="ui">删除源分支</b>。</li>
+<li><strong>已落后</strong>：会出现<b class="ui">更新分支</b>或<b class="ui">变基</b>按钮。</li>
+</ul>
+<p>列表会自动刷新。可在<b class="ui">集成</b>下用<b class="ui">刷新间隔</b>更改间隔或关闭。</p>
+<h3 id="notifications">通知</h3>
+<p>提及你和请求你评审的消息会显示在<b class="ui">通知</b>中，并以 Windows 通知推送。Glance 每 5 分钟检查一次。</p>
+<h2 id="ai">AI 评审与 AI 任务</h2>
+<p>这些功能由 Glance 运行你已在电脑上安装并登录的 <strong>Claude Code</strong> 或 <strong>Codex</strong> CLI。用量和费用计入该 CLI 账户。在<b class="ui">设置</b> → <b class="ui">集成</b>中选择 CLI 和模型。AI 任务的实现步骤需要 Claude Code。</p>
+<p><strong>哪些内容会离开你的电脑</strong>：待评审的差异、AI 读取的仓库文件、你的指令和评审指南，会通过你选择的 CLI 发送给 Anthropic 或 OpenAI。评审 PR/MR 时，你连接到 Glance 的 GitHub 或 GitLab 令牌会传给该次运行，以便读取 PR/MR 内容。如果是公司代码，请先确认是否允许发送。</p>
+<h3 id="ai-review">AI 评审</h3>
+<p>在<b class="ui">评审</b>标签页或 PR/MR 上点击<b class="ui">AI 评审</b>。你会得到一份问题清单，每条都带有严重程度。可以编辑、剔除不需要的，只发布选中的项。如果在设置中选择了<b class="ui">直接发布</b>，结果会不经询问直接发布。自动评审会监视你开启它的仓库中新的 PR/MR 或评审请求。</p>
+<p>无法阻止 Codex 读取仓库之外的文件。对于不信任的 PR/MR，请使用 Claude。</p>
+<h3 id="ai-tasks">AI 任务</h3>
+<p>在<b class="ui">AI 任务</b>标签页点击<b class="ui">新任务</b>。可以自己编写，或附上 Jira 问题链接。</p>
+<ol>
+<li>AI 提出计划。阅读后点击<b class="ui">批准</b>。</li>
+<li>AI 在新的工作树或你已有的工作树中修改文件。你可以在对话中追加指令。</li>
+<li>检查改动过的文件，然后提交或撤销。任何内容都不会自动提交。</li>
+<li>运行构建和测试命令，并让 AI 评审自己的成果。</li>
+<li>经你确认后，Glance 会推送并创建 PR/MR。</li>
+</ol>
+<p>检查会在你的电脑上运行 AI 编写的代码。请先查看改了什么。</p>
+<h2 id="lfs">Git LFS</h2>
+<p>内置了 LFS 支持，无需安装 <code>git-lfs</code>。只要 <code>.gitattributes</code> 中指定了 <code>filter=lfs</code>，就会生效。如果希望改由 <code>git-lfs</code> 负责下载，请在<b class="ui">Git 功能</b>中更改。</p>
+<ul>
+<li><strong>锁定</strong>：右键点击文件可进行<b class="ui">锁定</b>和<b class="ui">解锁</b>。<b class="ui">仅看锁定</b>只列出被锁定的文件。</li>
+<li><strong>未纳入 LFS 跟踪的大文件</strong>：新增的大型二进制文件会带有 <code>LFS?</code> 标记。右键点击并选择<b class="ui">转换为 LFS</b>。</li>
+<li><strong>恢复</strong>：通过顶部菜单的<b class="ui">LFS</b> → <b class="ui">检查并恢复</b>查找并恢复仍停留为指针的文件。</li>
+<li><strong>磁盘空间</strong>：<b class="ui">LFS</b> → <b class="ui">存储</b>把本地 LFS 文件占用的空间分为<b class="ui">使用中</b>（当前提交）、<b class="ui">保留</b>（分支和标签）、<b class="ui">旧版本</b>（更早的历史）和<b class="ui">无引用</b>（任何地方都未使用）。<b class="ui">清理</b>按钮删除<b class="ui">无引用</b>的文件。<b class="ui">旧版本</b>只有在你开启该选项时才会删除，而且仅限远程上有的那些。删除的文件不会进入回收站，因此请在继续之前核对列表。</li>
+</ul>
+<p>在侧边栏中初始化和更新子模块，用<b class="ui">仓库</b> → <b class="ui">添加子模块</b>添加子模块。</p>
+<h2 id="ssh">SSH 与签名</h2>
+<p>在<b class="ui">设置</b> → <b class="ui">SSH 密钥</b>中管理。</p>
+<ol>
+<li>点击<b class="ui">+ 生成密钥</b>生成密钥。推荐使用 Ed25519。</li>
+<li>把公钥添加到 GitHub 或 GitLab。</li>
+<li>要为不同主机使用不同密钥，点击<b class="ui">+ 添加主机</b>。这会直接编辑 <code>~/.ssh/config</code>，其他条目保持不变。</li>
+</ol>
+<p>第一次连接某台服务器时，会显示其主机密钥并询问是否信任。如果它与保存的密钥不同，会显示旧指纹和新指纹。在向管理员核实之前，请不要信任。</p>
+<h2 id="large">大型仓库</h2>
+<ul>
+<li>提交列表只绘制可见部分，文件变化只重新扫描改动过的部分。</li>
+<li>在非常大的仓库中（例如索引超过 100 MB），拉取、合并等操作会交给 Git CLI 以节省内存。操作日志中会用一行记录。</li>
+<li>如果<b class="ui">Git 配置</b>下出现<b class="ui">超大仓库推荐设置</b>，请阅读后点击<b class="ui">应用</b>。</li>
+<li>如果某项操作耗时数分钟且原因是 Windows Defender，会告知你。对于你信任的仓库文件夹，可以在 Windows 安全中心中添加排除项。</li>
+</ul>
+<h2 id="settings">设置与更新</h2>
+<p><a class="shot" href="img/zh-Hans/settings.png"><img src="img/zh-Hans/settings.png" alt="设置界面：左侧是分类，右侧是选项" loading="lazy" /></a></p>
+<p>按 <kbd>Ctrl</kbd>+<kbd>,</kbd> 打开设置。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git 配置</b></td>
+<td><code>user.name</code>、<code>user.email</code> 等 Git 配置，全局或按仓库</td>
+</tr>
+<tr>
+<td><b class="ui">Git 功能</b></td>
+<td>Git 可执行文件、按功能选择的引擎、自动获取、拉取默认值</td>
+</tr>
+<tr>
+<td><b class="ui">语言与术语</b></td>
+<td>语言以及 Git 术语的显示方式</td>
+</tr>
+<tr>
+<td><b class="ui">外观</b></td>
+<td>主题、缩放、代码字体和大小、日期格式、动画</td>
+</tr>
+<tr>
+<td><b class="ui">编辑器</b></td>
+<td>差异算法、外部差异和合并工具</td>
+</tr>
+<tr>
+<td><b class="ui">更新</b></td>
+<td>更新检查和通道</td>
+</tr>
+<tr>
+<td><b class="ui">SSH 密钥</b></td>
+<td>SSH 密钥和主机</td>
+</tr>
+<tr>
+<td><b class="ui">集成</b></td>
+<td>GitHub 和 GitLab 账户、Jira 连接、AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>在韩语和日语中，少数 Git 术语（Fetch、Blame）默认使用英语。你可以在<b class="ui">语言与术语</b>中逐个更改。</p>
+<p>当应用提示有更新时，下载后点击<b class="ui">安装并重启</b>。要自行检查，请使用<b class="ui">帮助</b> → <b class="ui">检查更新</b>。默认通道为 Stable；开启<b class="ui">同时检查 Preview 通道的更新</b>还可获得 Preview 版本。</p>
+<h2 id="shortcuts">键盘快捷键</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>查找并执行命令</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>搜索提交，或在正在查看的文件内搜索</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>设置</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>折叠或展开侧边栏</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>打开或关闭终端</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>重新扫描更改</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>删除选中的分支</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>上一个或下一个代码块；在合并编辑器中为上一个或下一个冲突</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>提交；在 AI 任务输入框中为发送</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>关闭窗口和菜单</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>在交互式变基中移动提交</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>在交互式变基中撤销和重做</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>在终端中复制和粘贴</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">故障排除</h2>
+<p><strong>改过的文件没有显示。</strong> 按 <kbd>F5</kbd>。如果只有新文件缺失，请检查 Git 设置 <code>status.showUntrackedFiles</code> 是否为 <code>no</code>。这种情况下<b class="ui">更改</b>界面会给出提示。</p>
+<p><strong>远程或仓库设置似乎不见了。</strong> 如果仓库文件夹归另一个 Windows 账户所有，则不会读取仓库配置，并显示<b class="ui">仓库配置已忽略（属于其他用户）</b>。请检查文件夹的所有者。</p>
+<p><strong>出现“<b class="ui">索引修复</b>”窗口。</strong> Git 索引信息已损坏。<b class="ui">立即修复</b>会核对文件内容，只重写索引。HEAD 文件损坏时也会出现修复窗口。</p>
+<p><strong>重置得太靠前，或删除了某个分支。</strong> 在<a href="#timeline">时间线</a>中找到那个时间点，从它创建一个分支。</p>
+<p><strong>应用意外关闭。</strong> 下次启动时会询问是否发送诊断信息（Stable 和 Preview 版本）。</p>
+<p><strong>要报告问题</strong>，使用<b class="ui">帮助</b> → <b class="ui">报告问题</b>。不需要 GitHub 账户。填写标题和描述；<b class="ui">包含最近的日志</b>和<b class="ui">包含当前窗口的截图</b>可以先预览，也可以关闭。如需公开讨论，请提交 <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> 或发起 <a href="https://github.com/onmcore/glance-releases/discussions">discussion</a>。</p>
+<h2 id="privacy">隐私</h2>
+<p>使用 Glance 无需账户，也不收集使用统计。设置和仓库列表保存在你的电脑上。Glance 在以下情况使用网络。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>时机</th>
+<th>发送到哪里、发送什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检查更新</td>
+<td>Glance 服务器：当前版本、操作系统、CPU 类型</td>
+</tr>
+<tr>
+<td>设置中的更新页面</td>
+<td>在 GitHub 上查询最新的 Git 版本</td>
+</tr>
+<tr>
+<td>显示作者头像</td>
+<td>向 Gravatar 发送邮箱的哈希值。连接了账户时也会向 GitHub 或 GitLab 查询</td>
+</tr>
+<tr>
+<td>fetch、pull、push、LFS</td>
+<td>你设置的远程</td>
+</tr>
+<tr>
+<td>已连接账户</td>
+<td>GitHub 或 GitLab，用于读写 PR/MR 和检查通知</td>
+</tr>
+<tr>
+<td>PR 描述和 Markdown 中的图片</td>
+<td>图片指向的地址</td>
+</tr>
+<tr>
+<td>AI 功能</td>
+<td>通过你选择的 CLI 发给 Anthropic 或 OpenAI。连接了 Jira 时会获取问题</td>
+</tr>
+<tr>
+<td>崩溃报告</td>
+<td>Sentry（美国），仅当你在窗口中点击发送时</td>
+</tr>
+<tr>
+<td>问题报告</td>
+<td>私有 GitHub 仓库，仅当你提交时</td>
+</tr>
+</tbody>
+</table></div>
+<p>崩溃报告可能包含错误内容、操作系统和应用版本、假名化的设备标识符，以及文件路径或分支名称。你的 Windows 用户名会被移除。发送前可以看到全部文本。详情请参阅<a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">隐私政策</a>。</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

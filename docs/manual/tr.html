@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glance Kullanım Kılavuzu</title>
+<meta name="description" content="Glance, Windows için bir Git uygulamasıdır. Geçmiş, hazırlama, dallar, çakışma çözme, rebase ve pull/merge request incelemesi tek pencerede yapılır. Çok sayıda commit ve dosya içeren büyük depolar düşünülerek geliştirilmiştir." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr" selected>Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">İndir</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><ol><li><a href="#install">Kurulum ve ilk çalıştırma</a></li><li><a href="#window">Pencere</a></li><li><a href="#repos">Depoları açma ve klonlama</a></li><li><a href="#history">Commit geçmişi</a></li><li><a href="#changes">Değişiklikler ve commit etme</a></li><li><a href="#branches">Dallar ve etiketler</a></li><li><a href="#remotes">Uzak depolar</a></li><li><a href="#merge">Birleştirme ve çakışma çözme</a></li><li><a href="#rebase">Rebase</a></li><li><a href="#pick">Cherry-pick, revert ve stash</a></li><li><a href="#review">İnceleme ve karşılaştırma</a></li><li><a href="#files">Dosyalar, geçmiş ve blame</a></li><li><a href="#timeline">Zaman çizelgesiyle geri dönme</a></li><li><a href="#forge">GitHub ve GitLab pull request'leri</a></li><li><a href="#ai">YZ incelemesi ve YZ görevleri</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH ve imzalama</a></li><li><a href="#large">Büyük depolar</a></li><li><a href="#settings">Ayarlar ve güncellemeler</a></li><li><a href="#shortcuts">Klavye kısayolları</a></li><li><a href="#trouble">Sorun giderme</a></li><li><a href="#privacy">Gizlilik</a></li></ol></nav></details>
+<main>
+<h1>Glance Kullanım Kılavuzu</h1>
+<p>Glance, Windows için bir Git uygulamasıdır. Geçmiş, hazırlama, dallar, çakışma çözme, rebase ve pull/merge request incelemesi tek pencerede yapılır. Çok sayıda commit ve dosya içeren büyük depolar düşünülerek geliştirilmiştir.</p>
+<h2 id="install">Kurulum ve ilk çalıştırma</h2>
+<p>Kurulum programını (<code>…-setup.exe</code>) <a href="https://github.com/onmcore/glance-releases/releases/latest">Releases sayfasından</a> indirip çalıştırın. 64 bit Windows içindir; bilgisayarın tüm kullanıcıları için ya da yalnızca kendiniz için kurabilirsiniz.</p>
+<p>Dosyanın Windows kod imzalama sertifikası yoktur, bu yüzden "Windows kişisel bilgisayarınızı korudu" iletisini görebilirsiniz. Dosyayı yukarıdaki Releases sayfasından indirdiyseniz <strong>Ek bilgi</strong>, ardından <strong>Yine de çalıştır</strong> düğmesine tıklayın. Bundan sonra uygulama yeni sürümleri kendisi haber verir ve kurar.</p>
+<p><a href="https://git-scm.com/download/win">Git for Windows</a> programını da kurun. Bazı özellikler Git kullanır: etkileşimli rebase, birleştirmeyi yarıda kesme, yerleşik terminal ve GPG imzalama.</p>
+<h3 id="first">İlk deponuz</h3>
+<ol>
+<li>Glance'i başlatın, <b class="ui">Depo aç</b> düğmesine tıklayın ve depo klasörünü seçin. Depo henüz sizde yoksa üst menüden <b class="ui">Dosya</b> → <b class="ui">Depo klonla</b> yolunu seçin.</li>
+<li>Soldaki <b class="ui">Dallar</b> sekmesi commit geçmişini gösterir. Ayrıntıları görmek için bir commit'e tıklayın.</li>
+<li>Bir dosyayı düzenlediğinizde <b class="ui">Değişiklikler</b> sekmesinde bir sayı belirir. Bir ileti yazıp commit etmek için <kbd>Ctrl</kbd>+<kbd>Enter</kbd> tuşlarına basın.</li>
+</ol>
+<h2 id="window">Pencere</h2>
+<p><a class="shot" href="img/tr/home.png"><img src="img/tr/home.png" alt="Solda dallar, ortada commit grafiği ve altta commit ayrıntıları olan Glance penceresi" loading="lazy" /></a></p>
+<p>Sol kenar çubuğundaki simgeler ekranlar arasında geçiş yapar.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sekme</th>
+<th>Ne gösterir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Dallar</b></td>
+<td>Commit grafiği, dallar, uzak depolar, etiketler, stash'ler ve alt modüller</td>
+</tr>
+<tr>
+<td><b class="ui">Değişiklikler</b></td>
+<td>Commit edilmemiş değişiklikler, hazırlama ve commit etme</td>
+</tr>
+<tr>
+<td><b class="ui">İnceleme</b></td>
+<td>Herhangi bir aralık, kesintisiz tek bir diff olarak</td>
+</tr>
+<tr>
+<td><b class="ui">Dosya gezgini</b></td>
+<td>Depodaki tüm dosyalar</td>
+</tr>
+<tr>
+<td><b class="ui">Zaman çizelgesi</b></td>
+<td>HEAD'in nerelerde bulunduğu ve oraya nasıl dönüleceği</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bir GitHub veya GitLab deposuna hesap bağladığınızda bir PR/MR sekmesi görünür. <b class="ui">YZ görevleri</b> sekmesinde yapay zekâya iş verirsiniz; alttaki dişli ayarları açar. <kbd>Shift</kbd>+<kbd>F</kbd> kenar çubuğunu daraltır.</p>
+<ul>
+<li><strong>Worktree sekmeleri</strong>: başlık çubuğunun altındaki şeritte her worktree için bir sekme vardır. Geçmek için tıklayın, yeni eklemek için <code>+</code> kullanın. Kaldırmak için sağ tıklayın. İçinde bulunduğunuz worktree kaldırılamaz.</li>
+<li><strong>Durum çubuğu</strong>: değişiklik sayılarını ve dosya tarama ilerlemesini gösterir. Sağ uçtaki zil <b class="ui">Bildirimler</b> simgesidir.</li>
+<li><strong>Alt panel</strong>: <b class="ui">Görünüm</b> → <b class="ui">Panel</b> yolu <b class="ui">Terminal</b> (Git Bash) ve <b class="ui">Geçmiş</b> bölümlerini açar. <b class="ui">Geçmiş</b> bölümü geçmiş işlemlerin adımlarını ve sürelerini saklar.</li>
+<li><strong>Yerleşim</strong>: <b class="ui">Görünüm</b> → <b class="ui">Commit listesi düzeni</b> commit ayrıntılarını alta veya sağa yerleştirir.</li>
+</ul>
+<p>Bir menü komutunu adıyla bulup çalıştırmak için <kbd>Ctrl</kbd>+<kbd>P</kbd> tuşlarına basın.</p>
+<h2 id="repos">Depoları açma ve klonlama</h2>
+<p><b class="ui">Dosya</b> → <b class="ui">Depo aç</b> veya <b class="ui">Depo klonla</b> yolunu kullanın. Son depolarınızı görmek ve aralarında geçiş yapmak için sol üstteki depo adına tıklayın. <b class="ui">Kaldır</b> seçeneği depoyu yalnızca listeden çıkarır; dosyalar kalır. Son açık depo bir sonraki başlatmada geri gelir.</p>
+<p>Klonlamak için <b class="ui">Depo URL&#x27;si</b> alanına bir HTTPS veya SSH adresi, <b class="ui">Yerel yol</b> alanına bir üst klasör girip <b class="ui">Klonla</b> düğmesine tıklayın. Klonlama arka planda çalışır, bu sırada başka yerde çalışabilirsiniz; birkaç klonlama aynı anda yürüyebilir. <b class="ui">Klonlamayı iptal et</b> komutu yarım kalan klasörü siler.</p>
+<h2 id="history">Commit geçmişi</h2>
+<p><b class="ui">Dallar</b> sekmesindeki liste grafiği, iletiyi, yazarı, sağlamayı ve tarihi gösterir. Bir dalın geçmişini görmek için soldan ona tıklayın; diğer dalları da göstermek için yanlarındaki göz simgesini kullanın.</p>
+<ul>
+<li><strong>Arama</strong>: <kbd>Ctrl</kbd>+<kbd>F</kbd> tuşlarına basın. Aramayı <b class="ui">İleti</b>, <b class="ui">Yazar</b> veya <b class="ui">Sağlama</b> ile sınırlayın; sonuçlar arasında <kbd>Enter</kbd> ve <kbd>Shift</kbd>+<kbd>Enter</kbd> ile gezin.</li>
+<li><strong>Yalnızca ilk üst commit</strong>: liste başlığındaki düğme birleştirmelerle gelen commit'leri daraltır ve ana çizgiyi bırakır. Birleştirmeler grafiği genişlettiğinde kullanışlıdır.</li>
+<li><strong>Ayrıntılar</strong>: <b class="ui">Bilgi</b> ve <b class="ui">Değişiklikler</b> için bir commit'e tıklayın. <b class="ui">Değişiklikler</b> sekmesi değişen tüm dosyaları tek bir kaydırmada gösterir. <b class="ui">Yeni pencerede aç</b> komutu, başkalarına bakarken bir commit'i ayrı pencerede tutar.</li>
+<li><strong>Sağ tıklama</strong>: yeni dal ve etiket, cherry-pick, revert, reset, rebase, karşılaştırma ve yama dışa aktarma buradadır.</li>
+<li><strong>Dosyayı geri yükleme</strong>: yalnızca o dosyayı o zamanki haline döndürmek için bir commit'teki dosyada <b class="ui">Bu sürümü geri yükle</b> seçeneğini seçin.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Bir commit'e sağ tıklayıp <b class="ui">Bu commit&#x27;e reset et</b> seçeneğini seçin.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — Tüm değişiklikleri koru (hazırlanmış)</b></td>
+<td>Yalnızca dalı taşır. Dosyalar ve hazırlık alanı olduğu gibi kalır.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — Değişiklikleri koru (hazırlanmamış)</b></td>
+<td>Dalı taşır ve her şeyi hazırlıktan çıkarır. Dosyalar kalır.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — Tüm değişiklikleri at</b></td>
+<td>Dosyaları da commit'e uydurur. Commit edilmemiş değişiklikler kaybolur; yeni izlenmeyen dosyalara dokunulmaz.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Değişiklikler ve commit etme</h2>
+<p><a class="shot" href="img/tr/changes.png"><img src="img/tr/changes.png" alt="Hazırlanmış ve değiştirilmiş dosyalar, satır satır diff ve commit kutusu olan değişiklikler ekranı" loading="lazy" /></a></p>
+<p><b class="ui">Değişiklikler</b> sekmesi hazırlanmış, değiştirilmiş ve çakışmalı dosyaları ayırır. Dosya değişiklikleri kendiliğinden görünür; bir şey eksik gibiyse yeniden taramak için <kbd>F5</kbd> tuşuna basın.</p>
+<h3 id="staging">Hazırlama</h3>
+<ul>
+<li><strong>Dosyalar ve klasörler</strong>: <b class="ui">Hazırla</b> ve <b class="ui">Hazırlıktan çıkar</b> işlemlerini listedeki düğmelerle veya sağ tıklayarak yapın. <kbd>Ctrl</kbd> veya <kbd>Shift</kbd> ile tıklayarak birkaçını seçin.</li>
+<li><strong>Onay kutuları</strong>: işaretli bir dosya, hazırlamamış olsanız da bu commit'e girer. Hazırlanmış dosyalar her zaman işaretlidir.</li>
+<li><strong>Tek tek satırlar</strong>: diff'te satırlara tıklayın veya sürükleyin, sonra yalnızca onları hazırlayın ya da atın. <kbd>[</kbd> ve <kbd>]</kbd> hunk'lar arasında atlar.</li>
+<li><strong>Atma</strong>: <b class="ui">Değişiklikleri at</b> komutu bir dosyadaki veya seçili satırlardaki değişiklikleri kaldırır. Yeni bir dosyayı atmak onu siler.</li>
+<li><strong>Her şeyi atma</strong>: değiştirilmiş dosyalar listesinin başındaki çöp kutusu düğmesi hazırlanmamış tüm değişiklikleri atar ve yeni dosyaları siler. <b class="ui">Dal</b> → <b class="ui">Tüm değişiklikleri at</b> hazırlananlar dahil her şeyi HEAD'e döndürür, ancak yeni izlenmeyen dosyaları korur.</li>
+</ul>
+<p>Diff'ler <b class="ui">Birleşik görünüm</b> veya <b class="ui">Bölünmüş görünüm</b> olabilir; her satırın içinde değişen karakterler vurgulanır. Görseller <b class="ui">Kaydırarak</b> ve <b class="ui">Üst üste</b> modlarıyla karşılaştırılır. Diff başlığı dosyanın kodlamasını ve satır sonlarını gösterir; hazırlamadığınız bir dosyada dönüştürmek için bu etikete tıklayın.</p>
+<h3 id="commit">Commit etme</h3>
+<p>Alttaki kutuya bir ileti yazıp commit düğmesine veya <kbd>Ctrl</kbd>+<kbd>Enter</kbd> tuşlarına basın. Düğmenin yanındaki çipler nelerin commit edileceğini gösterir. Hiçbir şey hazırlanmamış veya işaretlenmemişse her şey commit edilir. Düğmedeki ok <b class="ui">Commit ve Push</b> ve <b class="ui">Commit ve Eşitle</b> seçeneklerini sunar.</p>
+<p><b class="ui">Commit seçenekleri</b> bölümünde:</p>
+<ul>
+<li><b class="ui">Ortak yazarlar</b>: bir <code>Co-authored-by</code> satırı eklemek için ad ve e-posta girin ya da <b class="ui">Son katkıda bulunanlar</b> listesinden seçin.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Yazar</b>, <b class="ui">Tarih</b></li>
+</ul>
+<p>Commit imzalama Git yapılandırmanıza (<code>commit.gpgsign</code>) uyar. Glance şifrelenmemiş bir SSH anahtarıyla kendisi imzalar; GPG ve parola korumalı anahtarlar Git'e devredilir.</p>
+<h3 id="amend">Amend ve fixup</h3>
+<p>Commit kutusundaki commit sağlaması çipine tıklayın.</p>
+<ul>
+<li>Amend etmek için son commit'i (HEAD) seçin. İleti ve yazar doldurulur; hazırlık alanı amend sonucunu gösterir.</li>
+<li>Bir fixup commit'i oluşturmak için daha eski bir commit seçin: <b class="ui">iletiyi at</b>, <b class="ui">iletiyi değiştir</b> veya <b class="ui">iletileri topla</b>. Commit listesindeki sağ tıklama menüsünden de başlayabilirsiniz.</li>
+</ul>
+<p>Fixup commit'leri birikince commit listesinin üstünde bir çubuk belirir. <b class="ui">Topla</b> düğmesi, sıra önceden doldurulmuş halde etkileşimli rebase'i açar.</p>
+<h3 id="onto">Başka bir dala commit etme</h3>
+<p>Commit kutusundaki dal çipinden başka bir dal veya <b class="ui">Yeni bir dala commit et</b> seçeneğini seçin. Oraya yalnızca hazırlanan değişiklikler commit edilir, checkout yapılmaz. Geçerli dalınız, dosyalarınız ve hazırlık alanı değişmez. Değişiklikler çakışacaksa hiçbir şey yazılmaz.</p>
+<h2 id="branches">Dallar ve etiketler</h2>
+<p><b class="ui">Checkout</b> için bir dala çift tıklayın veya sağ tıklayın. Commit edilmemiş değişiklikler varsa <b class="ui">Değişiklikleri koru</b>, <b class="ui">Stash&#x27;le</b>, <b class="ui">Stash&#x27;le ve yeniden uygula</b> veya <b class="ui">At</b> seçeneklerinden birini seçersiniz. Uzak bir dalı checkout etmek onu izleyen yerel bir dal oluşturur.</p>
+<ul>
+<li><strong>Oluşturma</strong>: <b class="ui">Dal</b> → <b class="ui">Yeni dal</b> veya bir commit'e ya da dala sağ tıklama.</li>
+<li><strong>Sağ tıklama</strong>: birleştirme, rebase, karşılaştırma, yeniden adlandırma, upstream ayarlama ve silme.</li>
+<li><strong>Silme</strong>: bir dalı seçip <kbd>Delete</kbd> tuşuna da basabilirsiniz. Bazı commit'ler yalnızca o dalda varsa kaç tane olduğu söylenir ve yeniden sorulur. Checkout edilmiş dal silinemez.</li>
+<li><strong>Etiketler</strong>: açıklamalı etiket oluşturmak için bir ileti ekleyin. Bir etiketi push etmek, checkout etmek veya silmek için sağ tıklayın.</li>
+<li><strong>Detached HEAD</strong>: bir etiketi veya commit'i checkout ettiğinizde bir işaret görünür; pull ve push kullanılamaz. Commit'leriniz kaybolmasın diye dal oluşturmak için <b class="ui">Burada dal oluştur</b> düğmesine tıklayın.</li>
+</ul>
+<h2 id="remotes">Uzak depolar</h2>
+<p>Araç çubuğundaki <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b> ve <b class="ui">Eşitle</b> düğmeleri seçeneklerini içeren bir pencere açar. <b class="ui">Depo</b> → <b class="ui">Uzak depo ekle</b> ile uzak depo ekleyin; düzenlemek veya kaldırmak için kenar çubuğunda uzak depoya sağ tıklayın.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: birkaç uzak depoyu aynı anda alabilir; yeni dalları, etiketleri ve commit sayılarını bildirir. Ayrıca her 3 dakikada bir çalışır; aralığı <b class="ui">Ayarlar</b> → <b class="ui">Git özellikleri</b> bölümünden değiştirin veya kapatın. Otomatik fetch push edilmemiş etiketleri ve yerel dalları asla silmez.</li>
+<li><strong><b class="ui">Pull</b></strong>: <b class="ui">Birleştir (yalnızca FF)</b>, <b class="ui">Birleştir</b> veya <b class="ui">Rebase</b> seçeneklerinden birini seçin. Commit edilmemiş değişiklikler engellerse bunları stash'leyip yeniden denemek isteyip istemediğiniz sorulur.</li>
+<li><strong><b class="ui">Push</b></strong>: upstream ayarlama ve etiketleri push etme seçenekleri. <b class="ui">Force</b> seçeneği uzak geçmişin üzerine yazar. <b class="ui">Force with lease</b> seçeneği, <b class="ui">Git özellikleri</b> bölümünde push motorunu Git CLI yaptığınızda görünür.</li>
+<li><strong><b class="ui">Eşitle</b></strong>: tek adımda önce pull, sonra push yapar. Asla zorla push etmez.</li>
+</ul>
+<p>Süren bir işlem kendi düğmesinde veya dal satırında, pencere simge durumuna küçültüldüğünde ise görev çubuğu simgesinde gösterilir.</p>
+<h2 id="merge">Birleştirme ve çakışma çözme</h2>
+<p>Bir dalı geçerli dala birleştirmek için ona sağ tıklayın. Çakışma varsa dosyalar <b class="ui">Değişiklikler</b> sekmesinde listelenir. Birleştirme düzenleyicisini açmak için birine tıklayın.</p>
+<p><a class="shot" href="img/tr/merge.png"><img src="img/tr/merge.png" alt="Ours, Theirs ve sonucu gösteren birleştirme düzenleyicisi" loading="lazy" /></a></p>
+<ol>
+<li><kbd>[</kbd> ve <kbd>]</kbd> ile çakışmalar arasında gezin.</li>
+<li><b class="ui">Ours&#x27;u kullan</b> veya <b class="ui">Theirs&#x27;ü kullan</b> düğmesine tıklayın ya da sonucu kendiniz düzenleyin.</li>
+<li>Dosyayı bitirmek için <b class="ui">Çöz</b> düğmesine tıklayın. İkili dosyalarda hangi tarafın tutulacağını seçin.</li>
+<li>Her şey çözülünce commit edin. Rebase sırasında <b class="ui">Devam</b> düğmesine tıklayın.</li>
+</ol>
+<p><b class="ui">Yarıda kes</b> düğmesi sizi başladığınız yere döndürür. Dosyaları başka bir araçta açmak için <b class="ui">Ayarlar</b> → <b class="ui">Düzenleyici</b> bölümünden bir <b class="ui">Harici birleştirme aracı</b> seçin. Seçim Git'te <code>merge.tool</code> olarak saklanır.</p>
+<h3 id="forecast">Çakışma tahmini ve radar</h3>
+<ul>
+<li><strong>Tahmin</strong>: bir dalın yanındaki <code>✓</code> çakışma olmadığını, <code>⚠</code> çakışma beklendiğini gösterir. Uzak deponun varsayılan dalına birleştirmeye, gelen commit'leri olan bir dalda ise upstream'inden pull yapmaya bakar. Glance belirleyemezse hiçbir şey göstermez. Dosyaları <b class="ui">İnceleme</b> sekmesinde görmek için bir rozete tıklayın.</li>
+<li><strong>Radar</strong>: düzenlediğiniz bir dosya başka bir uzak dalda da değiştiyse <b class="ui">Değişiklikler</b> listesi ve commit kutusu bunu belirtir. Radar son fetch'inizin getirdiğini bilir.</li>
+</ul>
+<p>İkisi de yalnızca bilgi verir; hiçbiri bir şeyi engellemez.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Bir dalın veya commit'in üzerine rebase yapmak için ona sağ tıklayın. Çakışmaları yukarıdaki gibi çözüp <b class="ui">Devam</b> düğmesine tıklayın.</p>
+<h3 id="interactive">Etkileşimli rebase</h3>
+<p>Bir commit'e sağ tıklayıp <b class="ui">Buradan itibaren etkileşimli rebase</b> seçeneğini ya da bir dala sağ tıklayıp <b class="ui">Etkileşimli rebase</b> seçeneğini seçin. Listede bir commit'i sürüklemek de açar.</p>
+<p><a class="shot" href="img/tr/rebase.png"><img src="img/tr/rebase.png" alt="Commit listesi ve her biri için bir eylem olan etkileşimli rebase penceresi" loading="lazy" /></a></p>
+<p>Her commit'e <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b> veya <b class="ui">drop</b> atayın. Satırları sürükleyerek ya da <kbd>Alt</kbd>+<kbd>↑</kbd> ve <kbd>Alt</kbd>+<kbd>↓</kbd> ile sırayı değiştirin; <kbd>Ctrl</kbd>+<kbd>Z</kbd> ve <kbd>Ctrl</kbd>+<kbd>Y</kbd> ile geri alın veya yineleyin. <b class="ui">Rebase&#x27;i başlat</b> planı uygular.</p>
+<p>Deponun ilk commit'i için ve bağlı bir worktree'de kullanılamaz. Birleştirme commit'leri listeye alınmaz ve geçmiş doğrusal hale gelir. Sınır 1.000 commit'tir. Zaten push ettiğiniz commit'leri düzenlerseniz zorla push gerekeceği konusunda uyarılırsınız.</p>
+<h2 id="pick">Cherry-pick, revert ve stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Cherry-pick için bir commit'e sağ tıklayın ya da seçili commit'ten buna kadar olan diziyi birlikte alın. Seçenekler penceresinde <b class="ui">Commit etmeden uygula</b>, <b class="ui">Kaynak commit&#x27;i kaydet</b> ve <b class="ui">Uygulanacak dal</b> bulunur. Birleştirme commit'i için ayrıca <b class="ui">Mainline üst commit&#x27;i</b> seçeneğini de seçmeniz gerekir.</p>
+<p>Bir commit tek başına çakışacaksa önceden bildirilir ve birlikte almaya değer daha eski commit'ler gösterilir.</p>
+<h3 id="revert">Revert</h3>
+<p>Bir commit'i revert etmek için ona sağ tıklayın. Yeni bir commit onun değişikliklerini geri alır ve geçmiş kalır.</p>
+<h3 id="stash">Stash</h3>
+<p>Araç çubuğundaki <b class="ui">Stash</b> düğmesi değişiklikleri bir kenara koyar; <b class="ui">Hazırlanmamış değişiklikleri hariç tut</b> ve <b class="ui">Hazırlanan değişiklikleri çalışma ağacında bırak</b> seçenekleri vardır. Bir stash'i görüntülemek ve onda <b class="ui">Geri getir</b>, <b class="ui">Uygula</b> veya <b class="ui">Sil</b> işlemi yapmak için kenar çubuğunda ona tıklayın. Uygulama çakışırsa stash saklanır.</p>
+<h3 id="patch">Yamalar</h3>
+<p>Bir <code>.patch</code> dosyası yazmak için commit'e sağ tıklayıp <b class="ui">Yama olarak dışa aktar</b> seçeneğini kullanın. Size gelen bir yamayı <b class="ui">Depo</b> → <b class="ui">Yama uygula</b> ile uygulayın. Yalnızca dosyalar değişir; hazırlama ve commit işlemlerini kendiniz yapın.</p>
+<h2 id="review">İnceleme ve karşılaştırma</h2>
+<p><b class="ui">İnceleme</b> sekmesi iki nokta arasında değişen her şeyi dosya dosya gösterir.</p>
+<p><a class="shot" href="img/tr/review.png"><img src="img/tr/review.png" alt="Üstte aralık çipleri ve birkaç dosyanın diff&#x27;i olan inceleme ekranı" loading="lazy" /></a></p>
+<ul>
+<li><b class="ui">Temel</b> ve <b class="ui">Karşılaştırılan</b> alanlarını aralık çipleriyle belirleyin: dallar, etiketler, son commit'ler veya <b class="ui">Çalışma ağacı</b>.</li>
+<li>Commit listesinde aradakileri görmek için ikinci bir commit'e <kbd>Shift</kbd> ile tıklayın.</li>
+<li>Bir dalın, etiketin veya commit'in sağ tıklama menüsünden karşılaştırmayı seçmek de bu ekranı açar.</li>
+</ul>
+<p>10.000 dosyanın üzerinde yalnızca ilk 10.000 tanesi listelenir.</p>
+<h2 id="files">Dosyalar, geçmiş ve blame</h2>
+<p>Sözdizimi vurgulamasıyla açmak için <b class="ui">Dosya gezgini</b> sekmesinde bir dosyaya tıklayın. Markdown <b class="ui">Önizleme</b> ile <b class="ui">Kaynak</b> arasında, CSV ve TSV <b class="ui">Tablo</b> ile <b class="ui">Kaynak</b> arasında geçiş yapar. <kbd>Ctrl</kbd>+<kbd>F</kbd> dosyanın içinde arar.</p>
+<p>Bir dosyaya sağ tıklayınca şunlar gelir:</p>
+<ul>
+<li><b class="ui">Dosya geçmişi</b>: onu değiştiren commit'ler</li>
+<li><b class="ui">Blame</b>: her satırı en son değiştiren commit. Daha geriye gitmek için bir satıra sağ tıklayıp <b class="ui">Bu commit&#x27;te yeniden blame</b> seçeneğini seçin.</li>
+</ul>
+<p>Blame'i <b class="ui">Değişiklikler</b> listesinden açarsanız commit edilmemiş satırlar da işaretlenir.</p>
+<h2 id="timeline">Zaman çizelgesiyle geri dönme</h2>
+<p><b class="ui">Zaman çizelgesi</b> sekmesi deponun reflog'unu zaman sırasıyla gösterir: her commit, checkout, reset, rebase ve HEAD'in diğer tüm hareketleri, başka araçlarla yapılanlar dahil.</p>
+<p><a class="shot" href="img/tr/timeline.png"><img src="img/tr/timeline.png" alt="Zaman sırasındaki kayıtlar ve kurtarma düğmeleriyle zaman çizelgesi ekranı" loading="lazy" /></a></p>
+<p>Bir kayıt seçin, sonra:</p>
+<ul>
+<li><b class="ui">Bu noktadan yeni dal</b>: başka hiçbir şeyi değiştirmeden o noktayı dal olarak saklar. Kaybolan commit'leri ararken önce bunu deneyin.</li>
+<li><b class="ui">Bu commit&#x27;i geçerli dala cherry-pick et</b></li>
+<li><b class="ui">Geçerli dalı bu noktaya reset et</b>: hard reset'tir. İzlenen dosyalarda commit edilmemiş değişiklik varken çalışmaz. Az önce yaptığınızı <b class="ui">Geri al</b> düğmesiyle geri alabilirsiniz.</li>
+</ul>
+<p>Hiç commit etmediğiniz değişiklikler reflog'da yoktur ve bu yolla geri getirilemez.</p>
+<h2 id="forge">GitHub ve GitLab pull request'leri</h2>
+<h3 id="login">Oturum açma</h3>
+<p><b class="ui">Ayarlar</b> → <b class="ui">Entegrasyonlar</b> bölümüne gidip <b class="ui">Hesap ekle</b> düğmesine tıklayın.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Tarayıcıda kodla giriş</b> veya <b class="ui">Kişisel erişim belirteci</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Tarayıcıyla giriş</b> veya <b class="ui">Kişisel erişim belirteci</b></li>
+</ul>
+<p>GitHub Enterprise ya da kendi yönettiğiniz GitLab için adresi girin; Glance hangisi olduğunu algılar. Birkaç hesap ekleyebilirsiniz ve her depo seçtiğinizi hatırlar. Belirteçler Windows kimlik bilgisi deposunda tutulur.</p>
+<h3 id="pr">İnceleme ve birleştirme</h3>
+<p>PR/MR sekmesindeki listede bir öğeye tıklayın. Sekmeleri <b class="ui">İncelemeler</b>, <b class="ui">Etkinlik</b>, <b class="ui">Commit&#x27;ler</b>, <b class="ui">Denetimler</b> ve <b class="ui">Değişen dosyalar</b> şeklindedir.</p>
+<ul>
+<li><strong>Satır yorumları</strong>: <b class="ui">Değişen dosyalar</b> altında bir satıra yorum yapın, konuları yanıtlayın ve çözülüp çözülmediğini değiştirin.</li>
+<li><strong>İnceleme gönderme</strong>: <b class="ui">Onayla</b>, <b class="ui">Değişiklik iste</b> veya <b class="ui">Yorum</b>. Hangilerinin sunulduğu hizmete bağlıdır.</li>
+<li><strong>Oluşturma</strong>: listenin üstündeki <code>+</code> düğmesine tıklayın. Kaynak ve hedef dallar doldurulmuştur.</li>
+<li><strong>Birleştirme</strong>: <b class="ui">Birleştir</b> düğmesine tıklayıp bir yöntem seçin. <b class="ui">Kaynak dalı sil</b> seçeneğini de işaretleyebilirsiniz.</li>
+<li><strong>Güncel değil</strong>: <b class="ui">Dalı güncelle</b> veya <b class="ui">Rebase</b> düğmesi belirir.</li>
+</ul>
+<p>Liste kendiliğinden yenilenir. Aralığı <b class="ui">Entegrasyonlar</b> altındaki <b class="ui">Yenileme aralığı</b> ayarından değiştirin veya kapatın.</p>
+<h3 id="notifications">Bildirimler</h3>
+<p>Sizden bahsedilmeler ve inceleme istekleri <b class="ui">Bildirimler</b> listesinde ve Windows bildirimi olarak görünür. Glance her 5 dakikada bir denetler.</p>
+<h2 id="ai">YZ incelemesi ve YZ görevleri</h2>
+<p>Bu özellikler için Glance, bilgisayarınıza kurup oturum açtığınız <strong>Claude Code</strong> veya <strong>Codex</strong> CLI'sini çalıştırır. Kullanım ve ücretler o CLI hesabına yazılır. CLI'yi ve modeli <b class="ui">Ayarlar</b> → <b class="ui">Entegrasyonlar</b> altından seçin. YZ görevlerinin uygulama adımı Claude Code gerektirir.</p>
+<p><strong>Bilgisayarınızdan neler çıkar</strong>: incelenecek diff, yapay zekânın okuduğu depo dosyaları, talimatlarınız ve inceleme yönergeleri seçtiğiniz CLI üzerinden Anthropic'e veya OpenAI'a gider. Bir pull request incelenirken, Glance'e bağladığınız GitHub veya GitLab belirteci, isteği okuyabilmesi için o çalıştırmaya aktarılır. Şirket kodu için göndermeye izniniz olup olmadığını denetleyin.</p>
+<h3 id="ai-review">YZ incelemesi</h3>
+<p><b class="ui">İnceleme</b> sekmesinde veya bir pull request'te <b class="ui">YZ incelemesi</b> düğmesine tıklayın. Her biri bir önem derecesine sahip bulgulardan oluşan bir liste alırsınız. Düzenleyin, istemediklerinizi dışarıda bırakın ve yalnızca seçilenleri gönderin. Ayarlarda <b class="ui">Doğrudan gönder</b> seçeneğini belirlerseniz sonuçlar sorulmadan gönderilir. Otomatik inceleme, açtığınız depoları yeni pull request'ler veya inceleme istekleri için izler.</p>
+<p>Codex'in depo dışındaki dosyaları okuması engellenemez. Güvenmediğiniz pull request'ler için Claude kullanın.</p>
+<h3 id="ai-tasks">YZ görevleri</h3>
+<p><b class="ui">YZ görevleri</b> sekmesinde <b class="ui">Yeni görev</b> düğmesine tıklayın. Görevi kendiniz yazın veya bir Jira issue bağlantısı ekleyin.</p>
+<ol>
+<li>Yapay zekâ bir plan önerir. Okuyup <b class="ui">Onayla</b> düğmesine tıklayın.</li>
+<li>Yapay zekâ dosyaları yeni bir worktree'de ya da var olan birinde düzenler. Sohbete talimat ekleyebilirsiniz.</li>
+<li>Değişen dosyaları denetleyin, sonra commit edin veya değişiklikleri geri alın. Hiçbir şey kendiliğinden commit edilmez.</li>
+<li>Derleme ve test komutlarınızı çalıştırın ve yapay zekânın kendi işini incelemesine izin verin.</li>
+<li>Siz onayladıktan sonra Glance push eder ve pull request'i açar.</li>
+</ol>
+<p>Denetimler, yapay zekânın yazdığı kodu bilgisayarınızda çalıştırır. Önce neyin değiştiğine bakın.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>LFS desteği yerleşiktir, <code>git-lfs</code> kurmanız gerekmez. <code>.gitattributes</code> dosyasında <code>filter=lfs</code> yazan her yerde çalışır. İndirmeyi <code>git-lfs</code> yapsın isterseniz <b class="ui">Git özellikleri</b> altından değiştirin.</p>
+<ul>
+<li><strong>Kilitler</strong>: <b class="ui">Kilitle</b> ve <b class="ui">Kilidi aç</b> için bir dosyaya sağ tıklayın. <b class="ui">Yalnızca kilitliler</b> yalnızca kilitli dosyaları listeler.</li>
+<li><strong>LFS ile izlenmeyen büyük dosyalar</strong>: büyük, yeni bir ikili dosya <code>LFS?</code> rozeti alır. Sağ tıklayıp <b class="ui">LFS&#x27;ye dönüştür</b> seçeneğini seçin.</li>
+<li><strong>Geri yükleme</strong>: işaretçi olarak kalmış dosyaları üst menüdeki <b class="ui">LFS</b> → <b class="ui">Denetle ve geri yükle</b> ile bulup geri yükleyin.</li>
+<li><strong>Disk alanı</strong>: <b class="ui">LFS</b> → <b class="ui">Depolama alanı</b> yerel LFS dosyalarının kapladığı alanı <b class="ui">Kullanımda</b> (geçerli commit), <b class="ui">Saklanan</b> (dallar ve etiketler), <b class="ui">Eski sürümler</b> (daha eski geçmiş) ve <b class="ui">Yetim</b> (hiçbir yerde kullanılmayan) olarak ayırır. <b class="ui">Temizle</b> düğmesi <b class="ui">Yetim</b> kategorisindeki dosyaları siler. <b class="ui">Eski sürümler</b> kategorisindeki dosyalar yalnızca bu seçeneği açarsanız ve yalnızca uzak depoda varsa silinir. Silinen dosyalar Geri Dönüşüm Kutusu'na gitmez, bu yüzden devam etmeden önce listeyi denetleyin.</li>
+</ul>
+<p>Alt modülleri kenar çubuğundan başlatıp güncelleyin; <b class="ui">Depo</b> → <b class="ui">Alt modül ekle</b> ile yenisini ekleyin.</p>
+<h2 id="ssh">SSH ve imzalama</h2>
+<p>Bunları <b class="ui">Ayarlar</b> → <b class="ui">SSH anahtarları</b> altında yönetin.</p>
+<ol>
+<li>Anahtar oluşturmak için <b class="ui">+ Anahtar üret</b> düğmesine tıklayın. Ed25519 önerilir.</li>
+<li>Açık anahtarı GitHub'a veya GitLab'a ekleyin.</li>
+<li>Her sunucu için farklı anahtar kullanmak üzere <b class="ui">+ Sunucu ekle</b> düğmesine tıklayın. Bu, <code>~/.ssh/config</code> dosyasını doğrudan düzenler ve diğer girdilere dokunmaz.</li>
+</ol>
+<p>Bir sunucuya ilk kez bağlandığınızda sunucu anahtarı gösterilir ve güvenip güvenmediğiniz sorulur. Kayıtlı olandan farklıysa eski ve yeni parmak izlerini görürsünüz. Yöneticiyle doğrulamadan ona güvenmeyin.</p>
+<h2 id="large">Büyük depolar</h2>
+<ul>
+<li>Commit listesi yalnızca görünen kısmı çizer; dosya değişikliklerinde yalnızca değişenler yeniden taranır.</li>
+<li>İndeksi 100 MB'ı aşanlar gibi çok büyük depolarda pull, birleştirme ve benzeri işlemler bellekten tasarruf için Git CLI'ye devredilir. İşlem günlüğü bunu tek satırla belirtir.</li>
+<li><b class="ui">Git yapılandırması</b> altında <b class="ui">Çok büyük depolar için önerilen</b> bölümü görünürse okuyup <b class="ui">Uygula</b> düğmesine tıklayın.</li>
+<li>Bir işlem dakikalar sürüyorsa ve nedeni Windows Defender ise size bildirilir. Güvendiğiniz bir depo klasörü için Windows Güvenliği'nde bir dışlama ekleyebilirsiniz.</li>
+</ul>
+<h2 id="settings">Ayarlar ve güncellemeler</h2>
+<p><a class="shot" href="img/tr/settings.png"><img src="img/tr/settings.png" alt="Solda kategoriler, sağda seçenekler olan ayarlar ekranı" loading="lazy" /></a></p>
+<p>Ayarları açmak için <kbd>Ctrl</kbd>+<kbd>,</kbd> tuşlarına basın.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>İçeriği</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git yapılandırması</b></td>
+<td><code>user.name</code> ve <code>user.email</code> gibi Git yapılandırması, genel veya depo bazında</td>
+</tr>
+<tr>
+<td><b class="ui">Git özellikleri</b></td>
+<td>Git programı, özellik başına motor, otomatik fetch, pull varsayılanı</td>
+</tr>
+<tr>
+<td><b class="ui">Dil ve terimler</b></td>
+<td>Dil ve Git terimlerinin gösterimi</td>
+</tr>
+<tr>
+<td><b class="ui">Görünüm</b></td>
+<td>Tema, ölçek, kod yazı tipi ve boyutu, tarih biçimi, animasyonlar</td>
+</tr>
+<tr>
+<td><b class="ui">Düzenleyici</b></td>
+<td>Diff algoritması, harici diff ve birleştirme araçları</td>
+</tr>
+<tr>
+<td><b class="ui">Güncellemeler</b></td>
+<td>Güncelleme denetimleri ve kanal</td>
+</tr>
+<tr>
+<td><b class="ui">SSH anahtarları</b></td>
+<td>SSH anahtarları ve sunucular</td>
+</tr>
+<tr>
+<td><b class="ui">Entegrasyonlar</b></td>
+<td>GitHub ve GitLab hesapları, Jira bağlantısı, yapay zekâ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Korece ve Japoncada birkaç Git terimi (Fetch, Blame) başlangıçta İngilizcedir. Her birini <b class="ui">Dil ve terimler</b> altından değiştirebilirsiniz.</p>
+<p>Uygulama bir güncelleme sunduğunda indirip <b class="ui">Kur ve yeniden başlat</b> düğmesine tıklayın. Kendiniz denetlemek için <b class="ui">Yardım</b> → <b class="ui">Güncellemeleri denetle</b> yolunu kullanın. Varsayılan kanal Stable'dır; Preview derlemelerini de almak için <b class="ui">Preview kanalı güncellemelerini de denetle</b> seçeneğini açın.</p>
+<h2 id="shortcuts">Klavye kısayolları</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tuşlar</th>
+<th>Eylem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Komut bul ve çalıştır</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Commit'lerde veya görüntülediğiniz dosyanın içinde ara</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Ayarlar</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Kenar çubuğunu daralt veya genişlet</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Terminali aç veya kapat</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Değişiklikleri yeniden tara</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Seçili dalı sil</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Önceki veya sonraki hunk; birleştirme düzenleyicisinde önceki veya sonraki çakışma</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Commit et; YZ görevi kutusunda gönder</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Pencereleri ve menüleri kapat</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Etkileşimli rebase'te bir commit'i taşı</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Etkileşimli rebase'te geri al ve yinele</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Terminalde kopyala ve yapıştır</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Sorun giderme</h2>
+<p><strong>Değiştirilen bir dosya görünmüyor.</strong> <kbd>F5</kbd> tuşuna basın. Yalnızca yeni dosyalar eksikse Git ayarı <code>status.showUntrackedFiles</code> değerinin <code>no</code> olup olmadığına bakın. Böyleyse <b class="ui">Değişiklikler</b> ekranı bunu belirtir.</p>
+<p><strong>Uzak depolar veya depo ayarları kaybolmuş gibi görünüyor.</strong> Depo klasörünün sahibi farklı bir Windows hesabıysa depo yapılandırması okunmaz ve <b class="ui">Depo yapılandırması yok sayılıyor (başka bir kullanıcıya ait)</b> iletisi gösterilir. Klasörün kime ait olduğunu denetleyin.</p>
+<p><strong><b class="ui">İndeks onarımı</b> penceresi açılıyor.</strong> Git indeks bilgisi hasarlıdır. <b class="ui">Şimdi onar</b> düğmesi dosya içeriklerini denetler ve yalnızca indeksi yeniden yazar. Hasarlı bir HEAD dosyası için de onarım penceresi açılır.</p>
+<p><strong>Fazla geriye reset yaptınız veya bir dalı sildiniz.</strong> O noktayı <a href="#timeline">zaman çizelgesinde</a> bulup ondan bir dal oluşturun.</p>
+<p><strong>Uygulama beklenmedik şekilde kapandı.</strong> Bir sonraki başlatışınızda tanılama verisi gönderilip gönderilmeyeceği sorulur (Stable ve Preview derlemeleri).</p>
+<p><strong>Hata bildirmek için</strong> <b class="ui">Yardım</b> → <b class="ui">Hata bildir</b> yolunu kullanın. GitHub hesabı gerekmez. Bir başlık ve açıklama yazın; <b class="ui">Son günlüğü ekle</b> ve <b class="ui">Geçerli pencerenin ekran görüntüsünü ekle</b> seçeneklerini önizleyebilir veya kapatabilirsiniz. Herkese açık tartışma için bir <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> veya <a href="https://github.com/onmcore/glance-releases/discussions">tartışma</a> açın.</p>
+<h2 id="privacy">Gizlilik</h2>
+<p>Glance kullanmak için hesap gerekmez ve kullanım istatistiği toplanmaz. Ayarlar ve depo listeniz bilgisayarınızda kalır. Glance ağı şu durumlarda kullanır.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ne zaman</th>
+<th>Nereye ve ne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Güncelleme denetimi</td>
+<td>Glance sunucusu: geçerli sürüm, işletim sistemi, CPU türü</td>
+</tr>
+<tr>
+<td>Ayarlardaki güncelleme sayfası</td>
+<td>GitHub'da en son Git sürümüne bakar</td>
+</tr>
+<tr>
+<td>Yazar resimlerini gösterme</td>
+<td>E-postanın sağlaması Gravatar'a. Bağlı hesap varsa GitHub veya GitLab'a da sorulur</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>Kurduğunuz uzak depolar</td>
+</tr>
+<tr>
+<td>Bağlı hesapla</td>
+<td>Pull request okuyup yazmak ve bildirimleri denetlemek için GitHub veya GitLab</td>
+</tr>
+<tr>
+<td>PR açıklamaları ve Markdown'daki görseller</td>
+<td>Görselin işaret ettiği adres</td>
+</tr>
+<tr>
+<td>Yapay zekâ özellikleri</td>
+<td>Seçtiğiniz CLI üzerinden Anthropic veya OpenAI. Jira bağlıysa issue alınır</td>
+</tr>
+<tr>
+<td>Çökme raporları</td>
+<td>Sentry (Amerika Birleşik Devletleri), yalnızca pencerede gönder'e tıkladığınızda</td>
+</tr>
+<tr>
+<td>Hata bildirimleri</td>
+<td>Özel bir GitHub deposu, yalnızca gönderdiğinizde</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bir çökme raporu hatayı, işletim sistemi ve uygulama sürümünü, takma adlı bir cihaz tanımlayıcısını ve dosya yollarını veya dal adlarını içerebilir. Windows kullanıcı adınız çıkarılır. Metni gönderilmeden önce görürsünüz. Ayrıntılar için <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">gizlilik politikasını</a> okuyun.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

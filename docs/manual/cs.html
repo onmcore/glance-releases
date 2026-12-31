@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Příručka ke Glance</title>
+<meta name="description" content="Glance je aplikace Git pro Windows. Historie, stage, větve, řešení konfliktů, rebase i revize pull a merge requestů probíhají v jednom okně. Vznikl s ohledem na velké repozitáře s mnoha commity a soubory." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs" selected>Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">Stáhnout</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Obsah</summary><nav aria-label="Obsah"><ol><li><a href="#install">Instalace a první spuštění</a></li><li><a href="#window">Okno</a></li><li><a href="#repos">Otevírání a klonování repozitářů</a></li><li><a href="#history">Historie commitů</a></li><li><a href="#changes">Změny a commit</a></li><li><a href="#branches">Větve a tagy</a></li><li><a href="#remotes">Remote</a></li><li><a href="#merge">Merge a řešení konfliktů</a></li><li><a href="#rebase">Rebase</a></li><li><a href="#pick">Cherry-pick, revert a stash</a></li><li><a href="#review">Revize a porovnání</a></li><li><a href="#files">Soubory, historie a blame</a></li><li><a href="#timeline">Návrat pomocí časové osy</a></li><li><a href="#forge">Pull requesty na GitHubu a GitLabu</a></li><li><a href="#ai">AI revize a úkoly AI</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH a podepisování</a></li><li><a href="#large">Velké repozitáře</a></li><li><a href="#settings">Nastavení a aktualizace</a></li><li><a href="#shortcuts">Klávesové zkratky</a></li><li><a href="#trouble">Řešení potíží</a></li><li><a href="#privacy">Soukromí</a></li></ol></nav></details>
+<main>
+<h1>Příručka ke Glance</h1>
+<p>Glance je aplikace Git pro Windows. Historie, stage, větve, řešení konfliktů, rebase i revize pull a merge requestů probíhají v jednom okně. Vznikl s ohledem na velké repozitáře s mnoha commity a soubory.</p>
+<h2 id="install">Instalace a první spuštění</h2>
+<p>Stáhněte instalátor (<code>…-setup.exe</code>) ze <a href="https://github.com/onmcore/glance-releases/releases/latest">stránky Releases</a> a spusťte ho. Je určen pro 64bitové Windows a můžete ho nainstalovat pro všechny uživatele počítače, nebo jen pro sebe.</p>
+<p>Soubor nemá certifikát pro podepisování kódu ve Windows, takže se může zobrazit „Systém Windows ochránil váš počítač“. Pokud jste ho stáhli z výše uvedené stránky Releases, klikněte na <strong>Další informace</strong> a potom na <strong>Přesto spustit</strong>. Od té chvíle aplikace sama oznamuje nové verze a instaluje je.</p>
+<p>Nainstalujte také <a href="https://git-scm.com/download/win">Git for Windows</a>. Některé funkce používají Git: interaktivní rebase, přerušení merge, vestavěný terminál a podepisování GPG.</p>
+<h3 id="first">Váš první repozitář</h3>
+<ol>
+<li>Spusťte Glance, klikněte na <b class="ui">Otevřít repozitář</b> a vyberte složku repozitáře. Pokud ho ještě nemáte, zvolte v horní nabídce <b class="ui">Soubor</b> → <b class="ui">Klonovat repozitář</b>.</li>
+<li>Karta <b class="ui">Větve</b> vlevo ukazuje historii commitů. Kliknutím na commit zobrazíte jeho podrobnosti.</li>
+<li>Když upravíte soubor, na kartě <b class="ui">Změny</b> se objeví počet. Napište zprávu a stisknutím <kbd>Ctrl</kbd>+<kbd>Enter</kbd> vytvořte commit.</li>
+</ol>
+<h2 id="window">Okno</h2>
+<p><a class="shot" href="img/cs/home.png"><img src="img/cs/home.png" alt="Okno Glance s větvemi vlevo, grafem commitů uprostřed a podrobnostmi commitu dole" loading="lazy" /></a></p>
+<p>Ikonami v levém postranním panelu přepínáte obrazovky.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Karta</th>
+<th>Co ukazuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Větve</b></td>
+<td>Graf commitů, větve, remote, tagy, stashe a submoduly</td>
+</tr>
+<tr>
+<td><b class="ui">Změny</b></td>
+<td>Necommitované změny, stage a commit</td>
+</tr>
+<tr>
+<td><b class="ui">Revize</b></td>
+<td>Libovolný rozsah jako jeden souvislý diff</td>
+</tr>
+<tr>
+<td><b class="ui">Průzkumník souborů</b></td>
+<td>Všechny soubory v repozitáři</td>
+</tr>
+<tr>
+<td><b class="ui">Časová osa</b></td>
+<td>Kde byl HEAD a jak se tam vrátit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Po připojení účtu k repozitáři na GitHubu nebo GitLabu se objeví karta PR/MR. Na kartě <b class="ui">Úkoly AI</b> zadáváte práci AI a ozubené kolo dole otevírá nastavení. <kbd>Shift</kbd>+<kbd>F</kbd> sbalí postranní panel.</p>
+<ul>
+<li><strong>Karty worktree</strong>: pruh pod záhlavím okna má jednu kartu na každý worktree. Kliknutím přepnete, tlačítkem <code>+</code> přidáte další. Odstranit ho lze kliknutím pravým tlačítkem. Worktree, ve kterém právě jste, odstranit nelze.</li>
+<li><strong>Stavový řádek</strong>: ukazuje počty změn a průběh prohledávání souborů. Zvonek na pravém konci je <b class="ui">Oznámení</b>.</li>
+<li><strong>Spodní panel</strong>: <b class="ui">Zobrazit</b> → <b class="ui">Panel</b> otevře <b class="ui">Terminál</b> (Git Bash) a <b class="ui">Historie operací</b>. <b class="ui">Historie operací</b> uchovává kroky a dobu trvání dřívějších operací.</li>
+<li><strong>Rozložení</strong>: <b class="ui">Zobrazit</b> → <b class="ui">Rozložení seznamu commitů</b> umístí podrobnosti commitu dolů nebo doprava.</li>
+</ul>
+<p>Stisknutím <kbd>Ctrl</kbd>+<kbd>P</kbd> najdete příkaz nabídky podle názvu a spustíte ho.</p>
+<h2 id="repos">Otevírání a klonování repozitářů</h2>
+<p>Použijte <b class="ui">Soubor</b> → <b class="ui">Otevřít repozitář</b> nebo <b class="ui">Klonovat repozitář</b>. Kliknutím na název repozitáře vlevo nahoře zobrazíte nedávné repozitáře a můžete mezi nimi přepínat. Volba <b class="ui">Odebrat</b> ho jen odebere ze seznamu; soubory zůstanou. Naposledy otevřený repozitář se při příštím spuštění vrátí.</p>
+<p>Pro klonování zadejte adresu HTTPS nebo SSH do pole <b class="ui">URL repozitáře</b> a nadřazenou složku do pole <b class="ui">Místní cesta</b> a klikněte na <b class="ui">Klonovat</b>. Klonování běží na pozadí, takže můžete pracovat jinde, a najednou může běžet několik klonů. Akce <b class="ui">Zrušit klonování</b> odstraní částečně staženou složku.</p>
+<h2 id="history">Historie commitů</h2>
+<p>Seznam na kartě <b class="ui">Větve</b> ukazuje graf, zprávu, autora, hash a datum. Kliknutím na větev vlevo zobrazíte její historii a ikonou oka vedle jiných větví je zobrazíte také.</p>
+<ul>
+<li><strong>Hledání</strong>: stiskněte <kbd>Ctrl</kbd>+<kbd>F</kbd>. Zúžit ho můžete na pole <b class="ui">Zpráva</b>, <b class="ui">Autor</b> nebo <b class="ui">Hash</b> a mezi výsledky přecházíte klávesami <kbd>Enter</kbd> a <kbd>Shift</kbd>+<kbd>Enter</kbd>.</li>
+<li><strong>Jen první rodič</strong>: tlačítko v záhlaví seznamu sbalí commity, které přišly přes merge, a ponechá hlavní linii. Hodí se, když merge graf rozšiřují.</li>
+<li><strong>Podrobnosti</strong>: kliknutím na commit zobrazíte <b class="ui">Informace</b> a <b class="ui">Změny</b>. <b class="ui">Změny</b> ukazuje všechny změněné soubory v jednom posuvném zobrazení. Akcí <b class="ui">Otevřít v novém okně</b> si commit ponecháte v samostatném okně, zatímco prohlížíte jiné.</li>
+<li><strong>Pravé tlačítko myši</strong>: nová větev a tag, cherry-pick, revert, reset, rebase, porovnání a export patche jsou zde.</li>
+<li><strong>Obnovení souboru</strong>: u souboru v commitu zvolte <b class="ui">Obnovit tuto verzi</b> a vrátíte jen tento soubor do tehdejší podoby.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Klikněte pravým tlačítkem na commit a zvolte <b class="ui">Reset na tento commit</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Režim</th>
+<th>Výsledek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — ponechat všechny změny (ve stage)</b></td>
+<td>Přesune jen větev. Soubory a stage zůstanou, jak jsou.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — ponechat změny (mimo stage)</b></td>
+<td>Přesune větev a vše odebere ze stage. Soubory zůstanou.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — zahodit všechny změny</b></td>
+<td>Srovná s commitem i soubory. Necommitované změny se ztratí; nové nesledované soubory zůstanou nedotčené.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Změny a commit</h2>
+<p><a class="shot" href="img/cs/changes.png"><img src="img/cs/changes.png" alt="Obrazovka změn se soubory ve stage a upravenými soubory, diffem po řádcích a polem pro commit" loading="lazy" /></a></p>
+<p>Karta <b class="ui">Změny</b> odděluje soubory ve stage, upravené a konfliktní. Změny souborů se zobrazují samy; pokud se zdá, že něco chybí, stiskněte <kbd>F5</kbd> a prohledejte znovu.</p>
+<h3 id="staging">Stage</h3>
+<ul>
+<li><strong>Soubory a složky</strong>: akce <b class="ui">Stage</b> a <b class="ui">Unstage</b> provedete tlačítky v seznamu nebo pravým tlačítkem myši. Více položek vyberete kliknutím s <kbd>Ctrl</kbd> nebo <kbd>Shift</kbd>.</li>
+<li><strong>Zaškrtávací políčka</strong>: zaškrtnutý soubor půjde do tohoto commitu, i když jste ho nedali do stage. Soubory ve stage jsou vždy zaškrtnuté.</li>
+<li><strong>Jednotlivé řádky</strong>: klikněte nebo táhněte přes řádky v diffu a pak dejte do stage nebo zahoďte jen je. <kbd>[</kbd> a <kbd>]</kbd> přeskakují mezi hunky.</li>
+<li><strong>Zahození</strong>: <b class="ui">Zahodit změny</b> odstraní změny v souboru nebo ve vybraných řádcích. Zahození nového souboru ho smaže.</li>
+<li><strong>Zahození všeho</strong>: tlačítko koše v záhlaví seznamu upravených souborů zahodí všechny změny mimo stage a smaže nové soubory. <b class="ui">Větev</b> → <b class="ui">Zahodit všechny změny</b> vrátí vše včetně stage na HEAD, ale nové nesledované soubory ponechá.</li>
+</ul>
+<p>Diffy lze zobrazit jako <b class="ui">Sjednocené zobrazení</b> nebo <b class="ui">Rozdělené zobrazení</b>, se zvýrazněnými změněnými znaky v každém řádku. Obrázky se porovnávají režimy <b class="ui">Posuvník</b> a <b class="ui">Prolnutí</b>. Záhlaví diffu ukazuje kódování a konce řádků souboru; u souboru mimo stage kliknutím na tento štítek soubor převedete.</p>
+<h3 id="commit">Commit</h3>
+<p>Do pole dole napište zprávu a stiskněte tlačítko commitu nebo <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Štítky vedle tlačítka ukazují, co bude commitováno. Není-li nic ve stage ani zaškrtnuto, commituje se vše. Šipka na tlačítku nabízí <b class="ui">Commit a Push</b> a <b class="ui">Commit a Synchronizovat</b>.</p>
+<p>V nabídce <b class="ui">Možnosti commitu</b>:</p>
+<ul>
+<li><b class="ui">Spoluautoři</b>: zadáním jména a e-mailu přidáte řádek <code>Co-authored-by</code>, nebo vyberte ze seznamu <b class="ui">Nedávní přispěvatelé</b>.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Autor</b>, <b class="ui">Datum</b></li>
+</ul>
+<p>Podepisování commitů se řídí vaší konfigurací Git (<code>commit.gpgsign</code>). Nešifrovaným klíčem SSH podepisuje Glance sám; GPG a klíče chráněné heslem předává Gitu.</p>
+<h3 id="amend">Amend a fixup</h3>
+<p>Klikněte na štítek s hashem commitu v poli pro commit.</p>
+<ul>
+<li>Vyberte poslední commit (HEAD) a upravíte ho přes amend. Zpráva a autor se vyplní a oblast stage ukazuje výsledek amendu.</li>
+<li>Vyberte dřívější commit a vytvoříte pro něj fixup commit: <b class="ui">zahodit zprávu</b>, <b class="ui">nahradit zprávu</b> nebo <b class="ui">sloučit zprávu</b>. Začít můžete i z kontextové nabídky v seznamu commitů.</li>
+</ul>
+<p>Jakmile se fixup commity nahromadí, nad seznamem commitů se objeví lišta. <b class="ui">Sloučit</b> otevře interaktivní rebase s už vyplněným pořadím.</p>
+<h3 id="onto">Commit do jiné větve</h3>
+<p>Ve štítku větve v poli pro commit vyberte jinou větev nebo <b class="ui">Commitnout do nové větve</b>. Commitují se tam jen změny ve stage, bez checkoutu. Aktuální větev, soubory ani stage se nezmění. Pokud by změny vedly ke konfliktu, nic se nezapíše.</p>
+<h2 id="branches">Větve a tagy</h2>
+<p>Poklepáním na větev nebo kliknutím pravým tlačítkem provedete <b class="ui">Checkout</b>. Máte-li necommitované změny, vyberete <b class="ui">Ponechat změny</b>, <b class="ui">Stash</b>, <b class="ui">Stash a obnovit</b> nebo <b class="ui">Zahodit</b>. Checkout vzdálené větve vytvoří místní větev, která ji sleduje.</p>
+<ul>
+<li><strong>Vytvoření</strong>: <b class="ui">Větev</b> → <b class="ui">Nová větev</b>, nebo kliknutí pravým tlačítkem na commit či větev.</li>
+<li><strong>Pravé tlačítko myši</strong>: merge, rebase, porovnání, přejmenování, nastavení upstreamu a smazání.</li>
+<li><strong>Smazání</strong>: větev můžete také vybrat a stisknout <kbd>Delete</kbd>. Pokud některé commity existují jen na této větvi, dozvíte se, kolik jich je, a budete dotázáni znovu. Větev, na které máte checkout, smazat nelze.</li>
+<li><strong>Tagy</strong>: přidáním zprávy vytvoříte anotovaný tag. Kliknutím pravým tlačítkem na tag ho můžete pushnout, udělat na něj checkout nebo ho smazat.</li>
+<li><strong>Detached HEAD</strong>: checkout tagu nebo commitu zobrazí značku a pull a push nejsou dostupné. Klikněte na <b class="ui">Vytvořit zde větev</b> a vytvořte větev, abyste o commity nepřišli.</li>
+</ul>
+<h2 id="remotes">Remote</h2>
+<p>Tlačítka <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b> a <b class="ui">Synchronizace</b> na panelu nástrojů otevírají okno s možnostmi. Remote přidáte přes <b class="ui">Repozitář</b> → <b class="ui">Přidat remote</b> a kliknutím pravým tlačítkem na remote v postranním panelu ho upravíte nebo odeberete.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: může stáhnout několik remote najednou a oznámí nové větve, tagy a počty commitů. Běží také každé 3 minuty; interval změníte nebo funkci vypnete v <b class="ui">Nastavení</b> → <b class="ui">Funkce Git</b>. Automatický fetch nikdy nemaže nepushnuté tagy ani místní větve.</li>
+<li><strong><b class="ui">Pull</b></strong>: vyberte <b class="ui">Merge (FF only)</b>, <b class="ui">Merge</b> nebo <b class="ui">Rebase</b>. Brání-li tomu necommitované změny, zeptá se vás, zda je uložit do stashe a zkusit to znovu.</li>
+<li><strong><b class="ui">Push</b></strong>: možnosti pro nastavení upstreamu a pushnutí tagů. <b class="ui">Force</b> přepíše historii na remote. <b class="ui">Force with lease</b> se objeví, když v sekci <b class="ui">Funkce Git</b> přepnete engine pro push na Git CLI.</li>
+<li><strong><b class="ui">Synchronizace</b></strong>: pull a potom push v jednom kroku. Nikdy nedělá force-push.</li>
+</ul>
+<p>Běžící operace je vidět na svém tlačítku nebo v řádku větve a při minimalizovaném okně na ikoně na hlavním panelu.</p>
+<h2 id="merge">Merge a řešení konfliktů</h2>
+<p>Kliknutím pravým tlačítkem na větev ji sloučíte do aktuální. Dojde-li ke konfliktům, soubory jsou uvedeny na kartě <b class="ui">Změny</b>. Kliknutím na soubor otevřete editor merge.</p>
+<p><a class="shot" href="img/cs/merge.png"><img src="img/cs/merge.png" alt="Editor merge zobrazující Ours, Theirs a výsledek" loading="lazy" /></a></p>
+<ol>
+<li>Mezi konflikty přecházejte klávesami <kbd>[</kbd> a <kbd>]</kbd>.</li>
+<li>Klikněte na <b class="ui">Použít Ours</b> nebo <b class="ui">Použít Theirs</b>, nebo výsledek upravte sami.</li>
+<li>Kliknutím na <b class="ui">Vyřešit</b> soubor dokončíte. U binárních souborů vyberte, kterou stranu ponechat.</li>
+<li>Až bude vše vyřešeno, commitněte. Během rebase klikněte na <b class="ui">Pokračovat</b>.</li>
+</ol>
+<p><b class="ui">Přerušit</b> vás vrátí tam, kde jste začali. V <b class="ui">Nastavení</b> → <b class="ui">Editor</b> zvolte <b class="ui">Externí nástroj merge</b>, chcete-li soubory otevírat v něm. Volba se uloží v Gitu jako <code>merge.tool</code>.</p>
+<h3 id="forecast">Předpověď konfliktů a radar</h3>
+<ul>
+<li><strong>Předpověď</strong>: <code>✓</code> vedle větve znamená bez konfliktů, <code>⚠</code> znamená, že se konflikty očekávají. Posuzuje se merge do výchozí větve remote, nebo u větve s příchozími commity pull z jejího upstreamu. Když to Glance nedokáže určit, nezobrazí nic. Kliknutím na odznak zobrazíte soubory na kartě <b class="ui">Revize</b>.</li>
+<li><strong>Radar</strong>: pokud se soubor, který upravujete, změnil i na jiné vzdálené větvi, upozorní na to seznam <b class="ui">Změny</b> a pole pro commit. Radar zná to, co přinesl poslední fetch.</li>
+</ul>
+<p>Obojí jen informuje; nic neblokuje.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Kliknutím pravým tlačítkem na větev nebo commit na ně provedete rebase. Konflikty vyřešte jako výše a klikněte na <b class="ui">Pokračovat</b>.</p>
+<h3 id="interactive">Interaktivní rebase</h3>
+<p>Klikněte pravým tlačítkem na commit a zvolte <b class="ui">Interaktivní rebase odsud</b>, nebo pravým tlačítkem na větev a zvolte <b class="ui">Interaktivní rebase</b>. Otevře ho i přetažení commitu v seznamu.</p>
+<p><a class="shot" href="img/cs/rebase.png"><img src="img/cs/rebase.png" alt="Okno interaktivního rebase se seznamem commitů a akcí pro každý" loading="lazy" /></a></p>
+<p>Každému commitu přiřaďte <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b> nebo <b class="ui">drop</b>. Pořadí změníte přetažením řádků nebo klávesami <kbd>Alt</kbd>+<kbd>↑</kbd> a <kbd>Alt</kbd>+<kbd>↓</kbd>, zpět a znovu je <kbd>Ctrl</kbd>+<kbd>Z</kbd> a <kbd>Ctrl</kbd>+<kbd>Y</kbd>. <b class="ui">Spustit rebase</b> plán provede.</p>
+<p>Není k dispozici pro první commit repozitáře ani v propojeném worktree. Merge commity jsou ze seznamu vynechány a historie se stane lineární. Limit je 1 000 commitů. Upravíte-li už pushnuté commity, budete upozorněni, že bude potřeba force-push.</p>
+<h2 id="pick">Cherry-pick, revert a stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Kliknutím pravým tlačítkem na commit provedete cherry-pick, nebo vezměte celou řadu od vybraného commitu až po tento. Okno s možnostmi obsahuje <b class="ui">Použít bez commitu</b>, <b class="ui">Zaznamenat zdrojový commit</b> a <b class="ui">Použít na</b>. U merge commitu musíte vybrat také položku <b class="ui">Základní rodič</b>.</p>
+<p>Pokud by commit sám o sobě vedl ke konfliktu, dozvíte se to předem a uvidíte dřívější commity, které stojí za to vzít s sebou.</p>
+<h3 id="revert">Revert</h3>
+<p>Kliknutím pravým tlačítkem na commit ho revertujete. Nový commit vrátí jeho změny a historie zůstane.</p>
+<h3 id="stash">Stash</h3>
+<p>Tlačítko <b class="ui">Stash</b> na panelu nástrojů odloží změny stranou, s možnostmi <b class="ui">Vynechat změny mimo stage</b> a <b class="ui">Ponechat změny ve stage v pracovním stromu</b>. Kliknutím na stash v postranním panelu ho zobrazíte a můžete použít <b class="ui">Pop</b>, <b class="ui">Použít</b> nebo <b class="ui">Smazat</b>. Pokud použití skončí konfliktem, stash zůstane zachován.</p>
+<h3 id="patch">Patche</h3>
+<p>Klikněte pravým tlačítkem na commit a akcí <b class="ui">Exportovat jako patch</b> zapište soubor <code>.patch</code>. Přijatý patch použijete přes <b class="ui">Repozitář</b> → <b class="ui">Použít patch</b>. Mění se jen soubory, takže stage a commit udělejte sami.</p>
+<h2 id="review">Revize a porovnání</h2>
+<p>Karta <b class="ui">Revize</b> ukazuje vše, co se změnilo mezi dvěma body, soubor po souboru.</p>
+<p><a class="shot" href="img/cs/review.png"><img src="img/cs/review.png" alt="Obrazovka revize se štítky rozsahu nahoře a diffy několika souborů" loading="lazy" /></a></p>
+<ul>
+<li>Položky <b class="ui">Základ</b> a <b class="ui">Porovnat s</b> nastavíte štítky rozsahu: větve, tagy, nedávné commity nebo <b class="ui">Pracovní strom</b>.</li>
+<li>V seznamu commitů klikněte na druhý commit s <kbd>Shift</kbd> a uvidíte, co leží mezi nimi.</li>
+<li>Volba porovnání v kontextové nabídce větve, tagu nebo commitu otevře tuto obrazovku také.</li>
+</ul>
+<p>Nad 10 000 souborů se vypíše jen prvních 10 000.</p>
+<h2 id="files">Soubory, historie a blame</h2>
+<p>Kliknutím na soubor na kartě <b class="ui">Průzkumník souborů</b> ho otevřete se zvýrazněním syntaxe. Markdown přepíná mezi <b class="ui">Náhled</b> a <b class="ui">Zdroj</b>, CSV a TSV mezi <b class="ui">Tabulka</b> a <b class="ui">Zdroj</b>. <kbd>Ctrl</kbd>+<kbd>F</kbd> hledá uvnitř souboru.</p>
+<p>Kliknutím pravým tlačítkem na soubor získáte:</p>
+<ul>
+<li><b class="ui">Historie souboru</b>: commity, které ho změnily</li>
+<li><b class="ui">Blame</b>: poslední commit, který změnil každý řádek. Klikněte pravým tlačítkem na řádek a volbou <b class="ui">Blame od tohoto commitu</b> se vraťte dál do minulosti.</li>
+</ul>
+<p>Otevřete-li Blame ze seznamu <b class="ui">Změny</b>, budou označeny i necommitované řádky.</p>
+<h2 id="timeline">Návrat pomocí časové osy</h2>
+<p>Karta <b class="ui">Časová osa</b> ukazuje reflog repozitáře v časovém pořadí: každý commit, checkout, reset, rebase a jiný pohyb HEAD, včetně těch provedených jinými nástroji.</p>
+<p><a class="shot" href="img/cs/timeline.png"><img src="img/cs/timeline.png" alt="Obrazovka časové osy se záznamy v časovém pořadí a tlačítky pro obnovu" loading="lazy" /></a></p>
+<p>Vyberte záznam a potom:</p>
+<ul>
+<li><b class="ui">Nová větev od tohoto bodu</b>: uchová tento bod jako větev, aniž by cokoli dalšího změnilo. Zkuste to jako první, když hledáte ztracené commity.</li>
+<li><b class="ui">Cherry-pick tohoto commitu na aktuální větev</b></li>
+<li><b class="ui">Resetovat aktuální větev na tento bod</b>: hard reset. Neprovede se, dokud mají sledované soubory necommitované změny. Právě provedený reset můžete vrátit tlačítkem <b class="ui">Vrátit zpět</b>.</li>
+</ul>
+<p>Změny, které jste nikdy necommitovali, v reflogu nejsou a tímto způsobem je nelze obnovit.</p>
+<h2 id="forge">Pull requesty na GitHubu a GitLabu</h2>
+<h3 id="login">Přihlášení</h3>
+<p>Přejděte do <b class="ui">Nastavení</b> → <b class="ui">Integrace</b> a klikněte na <b class="ui">Přidat účet</b>.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Přihlášení kódem v prohlížeči</b> nebo <b class="ui">Osobní přístupový token</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Přihlášení v prohlížeči</b> nebo <b class="ui">Osobní přístupový token</b></li>
+</ul>
+<p>U GitHub Enterprise nebo vlastní instance GitLabu zadejte adresu a Glance rozpozná, o kterou službu jde. Můžete přidat více účtů a každý repozitář si pamatuje vybraný. Tokeny se uchovávají v úložišti přihlašovacích údajů Windows.</p>
+<h3 id="pr">Revize a merge</h3>
+<p>Na kartě PR/MR klikněte na položku v seznamu. Její karty jsou <b class="ui">Revize</b>, <b class="ui">Aktivita</b>, <b class="ui">Commity</b>, <b class="ui">Kontroly</b> a <b class="ui">Změněné soubory</b>.</p>
+<ul>
+<li><strong>Komentáře k řádkům</strong>: na kartě <b class="ui">Změněné soubory</b> komentujte řádek, odpovídejte ve vláknech a měňte, zda jsou vyřešená.</li>
+<li><strong>Odeslání revize</strong>: <b class="ui">Schválit</b>, <b class="ui">Požádat o změny</b> nebo <b class="ui">Komentovat</b>. Které možnosti dostanete, závisí na službě.</li>
+<li><strong>Vytvoření</strong>: klikněte na <code>+</code> nad seznamem. Zdrojová a cílová větev jsou předvyplněné.</li>
+<li><strong>Merge</strong>: klikněte na <b class="ui">Merge</b> a vyberte metodu. Můžete také zvolit možnost <b class="ui">Smazat zdrojovou větev</b>.</li>
+<li><strong>Zastaralá větev</strong>: objeví se tlačítko <b class="ui">Aktualizovat větev</b> nebo <b class="ui">Rebase</b>.</li>
+</ul>
+<p>Seznam se obnovuje sám. Interval změníte nebo vypnete v položce <b class="ui">Interval obnovování</b> v sekci <b class="ui">Integrace</b>.</p>
+<h3 id="notifications">Oznámení</h3>
+<p>Zmínky a žádosti o revizi se zobrazují v sekci <b class="ui">Oznámení</b> a jako oznámení Windows. Glance je kontroluje každých 5 minut.</p>
+<h2 id="ai">AI revize a úkoly AI</h2>
+<p>Pro tyto funkce Glance spouští CLI <strong>Claude Code</strong> nebo <strong>Codex</strong>, které máte nainstalované a přihlášené na počítači. Využití a poplatky jdou na tento účet CLI. CLI a model vyberete v <b class="ui">Nastavení</b> → <b class="ui">Integrace</b>. Krok implementace u úkolů AI vyžaduje Claude Code.</p>
+<p><strong>Co opouští váš počítač</strong>: diff k revizi, soubory repozitáře, které AI čte, vaše pokyny a pokyny pro revizi jdou přes zvolené CLI společnosti Anthropic nebo OpenAI. Při revizi pull requestu se tomuto spuštění předá token GitHubu nebo GitLabu, který jste připojili ke Glance, aby mohlo request přečíst. U firemního kódu si ověřte, že ho smíte odeslat.</p>
+<h3 id="ai-review">AI revize</h3>
+<p>Klikněte na <b class="ui">AI revize</b> na kartě <b class="ui">Revize</b> nebo u pull requestu. Dostanete seznam připomínek, každou se závažností. Upravte je, vynechte, co nechcete, a publikujte jen vybrané. Nastavíte-li v nastavení <b class="ui">Publikovat přímo</b>, výsledky se publikují bez dotazu. Automatická revize sleduje vámi zapnuté repozitáře kvůli novým pull requestům a žádostem o revizi.</p>
+<p>Codexu nelze zabránit ve čtení souborů mimo repozitář. U pull requestů, kterým nedůvěřujete, používejte Claude.</p>
+<h3 id="ai-tasks">Úkoly AI</h3>
+<p>Klikněte na <b class="ui">Nový úkol</b> na kartě <b class="ui">Úkoly AI</b>. Úkol napište sami nebo připojte odkaz na issue v Jira.</p>
+<ol>
+<li>AI navrhne plán. Přečtěte si ho a klikněte na <b class="ui">Schválit</b>.</li>
+<li>AI upravuje soubory v novém worktree nebo v tom, který už máte. V chatu můžete přidávat pokyny.</li>
+<li>Zkontrolujte změněné soubory a potom je commitněte, nebo změny vraťte. Nic se necommituje samo.</li>
+<li>Spusťte příkazy pro sestavení a testy a nechte AI zrevidovat vlastní práci.</li>
+<li>Po vašem potvrzení Glance změny pushne a otevře pull request.</li>
+</ol>
+<p>Kontroly spouštějí na vašem počítači kód, který napsala AI. Nejdřív se podívejte, co se změnilo.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>Podpora LFS je vestavěná, takže <code>git-lfs</code> instalovat nemusíte. Funguje všude, kde <code>.gitattributes</code> uvádí <code>filter=lfs</code>. Chcete-li, aby stahování prováděl <code>git-lfs</code>, změňte to v sekci <b class="ui">Funkce Git</b>.</p>
+<ul>
+<li><strong>Zámky</strong>: kliknutím pravým tlačítkem na soubor použijete <b class="ui">Uzamknout</b> a <b class="ui">Odemknout</b>. <b class="ui">Jen zámky</b> vypíše jen uzamčené soubory.</li>
+<li><strong>Velké soubory mimo LFS</strong>: velký nový binární soubor dostane odznak <code>LFS?</code>. Klikněte na něj pravým tlačítkem a zvolte <b class="ui">Převést na LFS</b>.</li>
+<li><strong>Obnovení</strong>: soubory, které zůstaly jako ukazatele, najdete a obnovíte v horní nabídce přes <b class="ui">LFS</b> → <b class="ui">Zkontrolovat a obnovit</b>.</li>
+<li><strong>Místo na disku</strong>: <b class="ui">LFS</b> → <b class="ui">Úložiště</b> rozdělí místo zabrané místními soubory LFS na <b class="ui">Používané</b> (aktuální commit), <b class="ui">Uchovávané</b> (větve a tagy), <b class="ui">Staré verze</b> (dřívější historie) a <b class="ui">Osiřelé</b> (nikde nepoužité). Tlačítko <b class="ui">Vyčistit</b> smaže soubory z kategorie <b class="ui">Osiřelé</b>. Soubory z kategorie <b class="ui">Staré verze</b> se smažou jen tehdy, když tuto možnost zapnete, a jen pokud je má remote. Smazané soubory nejdou do Koše, takže před pokračováním zkontrolujte seznam.</li>
+</ul>
+<p>Submoduly inicializujete a aktualizujete v postranním panelu a nový přidáte přes <b class="ui">Repozitář</b> → <b class="ui">Přidat submodul</b>.</p>
+<h2 id="ssh">SSH a podepisování</h2>
+<p>Spravujete je v <b class="ui">Nastavení</b> → <b class="ui">Klíče SSH</b>.</p>
+<ol>
+<li>Kliknutím na <b class="ui">+ Generovat klíč</b> vytvoříte klíč. Doporučuje se Ed25519.</li>
+<li>Veřejný klíč přidejte na GitHub nebo GitLab.</li>
+<li>Chcete-li pro každého hostitele jiný klíč, klikněte na <b class="ui">+ Přidat hostitele</b>. Tím se upraví přímo <code>~/.ssh/config</code> a ostatní položky zůstanou beze změny.</li>
+</ol>
+<p>Při prvním připojení k serveru se zobrazí jeho klíč hostitele a dotaz, zda mu důvěřujete. Liší-li se od uloženého, uvidíte starý a nový otisk. Nedůvěřujte mu, dokud to neověříte u správce.</p>
+<h2 id="large">Velké repozitáře</h2>
+<ul>
+<li>Seznam commitů kreslí jen to, co je vidět, a při změnách souborů se znovu prohledá jen to, co se změnilo.</li>
+<li>Ve velmi velkých repozitářích, například s indexem nad 100 MB, se pull, merge a podobné operace kvůli úspoře paměti předávají Git CLI. V logu operací je to zaznamenáno jedním řádkem.</li>
+<li>Objeví-li se v sekci <b class="ui">Konfigurace Git</b> položka <b class="ui">Doporučeno pro obrovské repozitáře</b>, přečtěte si ji a klikněte na <b class="ui">Použít</b>.</li>
+<li>Trvá-li operace minuty a příčinou je Windows Defender, budete na to upozorněni. Pro složku repozitáře, které důvěřujete, můžete přidat výjimku v aplikaci Zabezpečení Windows.</li>
+</ul>
+<h2 id="settings">Nastavení a aktualizace</h2>
+<p><a class="shot" href="img/cs/settings.png"><img src="img/cs/settings.png" alt="Obrazovka nastavení s kategoriemi vlevo a volbami vpravo" loading="lazy" /></a></p>
+<p>Nastavení otevřete stisknutím <kbd>Ctrl</kbd>+<kbd>,</kbd>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kategorie</th>
+<th>Co obsahuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Konfigurace Git</b></td>
+<td>Konfigurace Git, například <code>user.name</code> a <code>user.email</code>, globálně nebo pro repozitář</td>
+</tr>
+<tr>
+<td><b class="ui">Funkce Git</b></td>
+<td>Program Git, engine pro jednotlivé funkce, automatický fetch, výchozí pull</td>
+</tr>
+<tr>
+<td><b class="ui">Jazyk a termíny</b></td>
+<td>Jazyk a způsob zobrazení termínů Git</td>
+</tr>
+<tr>
+<td><b class="ui">Vzhled</b></td>
+<td>Motiv, měřítko, písmo a velikost kódu, formát data, animace</td>
+</tr>
+<tr>
+<td><b class="ui">Editor</b></td>
+<td>Algoritmus diffu, externí nástroje diff a merge</td>
+</tr>
+<tr>
+<td><b class="ui">Aktualizace</b></td>
+<td>Kontroly aktualizací a kanál</td>
+</tr>
+<tr>
+<td><b class="ui">Klíče SSH</b></td>
+<td>Klíče SSH a hostitelé</td>
+</tr>
+<tr>
+<td><b class="ui">Integrace</b></td>
+<td>Účty GitHub a GitLab, připojení k Jira, AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>V korejštině a japonštině jsou některé termíny Git (Fetch, Blame) zpočátku anglicky. Každý z nich můžete změnit v sekci <b class="ui">Jazyk a termíny</b>.</p>
+<p>Když aplikace nabídne aktualizaci, stáhněte ji a klikněte na <b class="ui">Nainstalovat a restartovat</b>. Ručně zkontrolovat ji můžete přes <b class="ui">Nápověda</b> → <b class="ui">Zkontrolovat aktualizace</b>. Výchozím kanálem je Stable; zapnutím volby <b class="ui">Kontrolovat i aktualizace z kanálu Preview</b> získáte i sestavení Preview.</p>
+<h2 id="shortcuts">Klávesové zkratky</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Klávesy</th>
+<th>Akce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Najít a spustit příkaz</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Hledat commity, nebo uvnitř zobrazeného souboru</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Nastavení</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Sbalit nebo rozbalit postranní panel</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Otevřít nebo zavřít terminál</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Znovu prohledat změny</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Smazat vybranou větev</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Předchozí nebo další hunk; předchozí nebo další konflikt v editoru merge</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Commit; v poli úkolu AI odeslat</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Zavřít okna a nabídky</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Přesunout commit v interaktivním rebase</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Zpět a znovu v interaktivním rebase</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Kopírovat a vložit v terminálu</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Řešení potíží</h2>
+<p><strong>Změněný soubor se nezobrazuje.</strong> Stiskněte <kbd>F5</kbd>. Chybí-li jen nové soubory, zkontrolujte, zda nastavení Git <code>status.showUntrackedFiles</code> není <code>no</code>. Obrazovka <b class="ui">Změny</b> to v takovém případě uvádí.</p>
+<p><strong>Zdá se, že zmizely remote nebo nastavení repozitáře.</strong> Vlastní-li složku repozitáře jiný účet Windows, konfigurace repozitáře se nečte a zobrazí se <b class="ui">Konfigurace repozitáře se ignoruje (patří jinému uživateli)</b>. Zkontrolujte, komu složka patří.</p>
+<p><strong>Objeví se okno <b class="ui">Oprava indexu</b>.</strong> Informace v indexu Git jsou poškozené. <b class="ui">Opravit nyní</b> zkontroluje obsah souborů a přepíše jen index. Okno opravy se zobrazí i u poškozeného souboru HEAD.</p>
+<p><strong>Resetovali jste příliš daleko nebo smazali větev.</strong> Najděte ten bod na <a href="#timeline">časové ose</a> a vytvořte z něj větev.</p>
+<p><strong>Aplikace se neočekávaně ukončila.</strong> Při příštím spuštění budete dotázáni, zda odeslat diagnostická data (sestavení Stable a Preview).</p>
+<p><strong>Chcete-li nahlásit chybu</strong>, použijte <b class="ui">Nápověda</b> → <b class="ui">Nahlásit chybu</b>. Účet GitHub není potřeba. Napište název a popis; možnosti <b class="ui">Přiložit nedávný log</b> a <b class="ui">Přiložit snímek aktuálního okna</b> si můžete předem prohlédnout nebo je vypnout. Pro veřejnou diskusi otevřete <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> nebo <a href="https://github.com/onmcore/glance-releases/discussions">diskusi</a>.</p>
+<h2 id="privacy">Soukromí</h2>
+<p>K používání Glance nepotřebujete účet a neshromažďují se žádné statistiky používání. Nastavení a seznam repozitářů zůstávají ve vašem počítači. Glance používá síť v těchto případech.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kdy</th>
+<th>Kam a co</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kontrola aktualizací</td>
+<td>Server Glance: aktuální verze, operační systém, typ procesoru</td>
+</tr>
+<tr>
+<td>Stránka aktualizací v nastavení</td>
+<td>Zjišťuje nejnovější verzi Git na GitHubu</td>
+</tr>
+<tr>
+<td>Zobrazování obrázků autorů</td>
+<td>Hash e-mailu službě Gravatar. S připojeným účtem se posílá dotaz také na GitHub nebo GitLab</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>Remote, které jste nastavili</td>
+</tr>
+<tr>
+<td>S připojeným účtem</td>
+<td>GitHub nebo GitLab, pro čtení a zápis pull requestů a kontrolu oznámení</td>
+</tr>
+<tr>
+<td>Obrázky v popisech PR a Markdownu</td>
+<td>Adresa, na kterou obrázek odkazuje</td>
+</tr>
+<tr>
+<td>Funkce AI</td>
+<td>Anthropic nebo OpenAI přes zvolené CLI. S připojenou Jira se načte issue</td>
+</tr>
+<tr>
+<td>Hlášení o pádech</td>
+<td>Sentry (Spojené státy), jen když v okně kliknete na odeslání</td>
+</tr>
+<tr>
+<td>Hlášení chyb</td>
+<td>Soukromý repozitář na GitHubu, jen když ho odešlete</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hlášení o pádu může obsahovat chybu, operační systém a verzi aplikace, pseudonymní identifikátor zařízení a cesty k souborům nebo názvy větví. Vaše uživatelské jméno ve Windows se odstraňuje. Text vidíte před odesláním. Podrobnosti najdete v <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">zásadách ochrany osobních údajů</a>.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

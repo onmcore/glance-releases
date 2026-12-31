@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hướng dẫn sử dụng Glance</title>
+<meta name="description" content="Glance là ứng dụng Git cho Windows. Lịch sử, stage, nhánh, giải quyết xung đột, rebase và review pull/merge request đều diễn ra trong một cửa sổ. Ứng dụng được xây dựng cho các kho lớn, có nhiều commit và tệp." />
+<link rel="icon" type="image/png" href="../assets/glance-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/glance-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/glance-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/glance-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/glance-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/glance-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/glance-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/glance-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/glance-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/glance-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/glance-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/glance-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/glance-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/glance-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/glance-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/glance-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/glance-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/glance-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/glance-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/glance-icon.png" alt="" />Glance</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi" selected>Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/glance-releases/releases/latest">Tải xuống</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Mục lục</summary><nav aria-label="Mục lục"><ol><li><a href="#install">Cài đặt và chạy lần đầu</a></li><li><a href="#window">Cửa sổ chính</a></li><li><a href="#repos">Mở và clone kho</a></li><li><a href="#history">Lịch sử commit</a></li><li><a href="#changes">Thay đổi và commit</a></li><li><a href="#branches">Nhánh và tag</a></li><li><a href="#remotes">Remote</a></li><li><a href="#merge">Merge và giải quyết xung đột</a></li><li><a href="#rebase">Rebase</a></li><li><a href="#pick">Cherry-pick, revert và stash</a></li><li><a href="#review">Review và so sánh</a></li><li><a href="#files">Tệp, lịch sử và blame</a></li><li><a href="#timeline">Quay lại bằng dòng thời gian</a></li><li><a href="#forge">PR/MR GitHub và GitLab</a></li><li><a href="#ai">Review AI và tác vụ AI</a></li><li><a href="#lfs">Git LFS</a></li><li><a href="#ssh">SSH và ký</a></li><li><a href="#large">Kho lớn</a></li><li><a href="#settings">Cài đặt và cập nhật</a></li><li><a href="#shortcuts">Phím tắt</a></li><li><a href="#trouble">Khắc phục sự cố</a></li><li><a href="#privacy">Quyền riêng tư</a></li></ol></nav></details>
+<main>
+<h1>Hướng dẫn sử dụng Glance</h1>
+<p>Glance là ứng dụng Git cho Windows. Lịch sử, stage, nhánh, giải quyết xung đột, rebase và review pull/merge request đều diễn ra trong một cửa sổ. Ứng dụng được xây dựng cho các kho lớn, có nhiều commit và tệp.</p>
+<h2 id="install">Cài đặt và chạy lần đầu</h2>
+<p>Tải trình cài đặt (<code>…-setup.exe</code>) từ <a href="https://github.com/onmcore/glance-releases/releases/latest">trang Releases</a> rồi chạy. Trình cài đặt dành cho Windows 64-bit, bạn có thể cài cho mọi người dùng trên máy hoặc chỉ cho mình.</p>
+<p>Tệp không có chứng chỉ ký mã của Windows, nên bạn có thể thấy thông báo “Windows đã bảo vệ PC của bạn”. Nếu bạn tải tệp từ trang Releases ở trên, hãy bấm <strong>Thông tin thêm</strong>, rồi bấm <strong>Vẫn chạy</strong>. Từ đó trở đi ứng dụng sẽ báo cho bạn khi có phiên bản mới và tự cài đặt.</p>
+<p>Cài cả <a href="https://git-scm.com/download/win">Git for Windows</a>. Một số tính năng dùng Git: rebase tương tác, hủy merge, terminal tích hợp và ký GPG.</p>
+<h3 id="first">Kho đầu tiên</h3>
+<ol>
+<li>Mở Glance, bấm <b class="ui">Mở kho</b> và chọn thư mục kho. Nếu bạn chưa có kho, chọn <b class="ui">Tệp</b> → <b class="ui">Clone kho</b> từ menu trên cùng.</li>
+<li>Thẻ <b class="ui">Nhánh</b> bên trái hiển thị lịch sử commit. Bấm vào một commit để xem chi tiết.</li>
+<li>Khi bạn sửa một tệp, thẻ <b class="ui">Thay đổi</b> sẽ hiện số lượng. Nhập thông điệp rồi nhấn <kbd>Ctrl</kbd>+<kbd>Enter</kbd> để commit.</li>
+</ol>
+<h2 id="window">Cửa sổ chính</h2>
+<p><a class="shot" href="img/vi/home.png"><img src="img/vi/home.png" alt="Cửa sổ Glance với các nhánh bên trái, đồ thị commit ở giữa và chi tiết commit phía dưới" loading="lazy" /></a></p>
+<p>Các biểu tượng ở thanh bên trái dùng để chuyển màn hình.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thẻ</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Nhánh</b></td>
+<td>Đồ thị commit, nhánh, remote, tag, stash và submodule</td>
+</tr>
+<tr>
+<td><b class="ui">Thay đổi</b></td>
+<td>Thay đổi chưa commit, stage và commit</td>
+</tr>
+<tr>
+<td><b class="ui">Review</b></td>
+<td>Một khoảng bất kỳ dưới dạng một diff liền mạch</td>
+</tr>
+<tr>
+<td><b class="ui">Trình duyệt tệp</b></td>
+<td>Mọi tệp trong kho</td>
+</tr>
+<tr>
+<td><b class="ui">Dòng thời gian</b></td>
+<td>HEAD đã đi qua đâu, và cách quay lại</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kết nối tài khoản với kho GitHub hoặc GitLab thì thẻ PR/MR sẽ xuất hiện. Thẻ <b class="ui">Tác vụ AI</b> là nơi bạn giao việc cho AI, còn bánh răng ở dưới cùng mở cài đặt. <kbd>Shift</kbd>+<kbd>F</kbd> thu gọn thanh bên.</p>
+<ul>
+<li><strong>Thẻ worktree</strong>: dải ngay dưới thanh tiêu đề có một thẻ cho mỗi worktree. Bấm để chuyển và dùng <code>+</code> để thêm. Bấm chuột phải để gỡ. Bạn không thể gỡ worktree đang đứng.</li>
+<li><strong>Thanh trạng thái</strong>: hiển thị số thay đổi và tiến trình quét tệp. Chuông ở đầu bên phải là <b class="ui">Thông báo</b>.</li>
+<li><strong>Bảng phía dưới</strong>: <b class="ui">Xem</b> → <b class="ui">Bảng</b> mở <b class="ui">Terminal</b> (Git Bash) và <b class="ui">Lịch sử thao tác</b>. <b class="ui">Lịch sử thao tác</b> lưu các bước và thời lượng của những thao tác đã qua.</li>
+<li><strong>Bố cục</strong>: <b class="ui">Xem</b> → <b class="ui">Bố cục danh sách commit</b> đặt chi tiết commit ở dưới hoặc bên phải.</li>
+</ul>
+<p>Nhấn <kbd>Ctrl</kbd>+<kbd>P</kbd> để tìm lệnh menu theo tên và chạy.</p>
+<h2 id="repos">Mở và clone kho</h2>
+<p>Dùng <b class="ui">Tệp</b> → <b class="ui">Mở kho</b> hoặc <b class="ui">Clone kho</b>. Bấm vào tên kho ở góc trên bên trái để xem các kho gần đây và chuyển từ đó. Chọn <b class="ui">Gỡ</b> chỉ bỏ kho khỏi danh sách; các tệp vẫn còn. Kho bạn mở gần nhất sẽ được mở lại vào lần khởi động sau.</p>
+<p>Để clone, nhập địa chỉ HTTPS hoặc SSH vào <b class="ui">URL của kho</b> và thư mục cha vào <b class="ui">Đường dẫn cục bộ</b>, rồi bấm <b class="ui">Clone</b>. Việc clone chạy nền, nên bạn vẫn làm việc được ở kho khác, và có thể chạy nhiều lượt clone cùng lúc. <b class="ui">Hủy clone</b> sẽ xóa thư mục tải dở.</p>
+<h2 id="history">Lịch sử commit</h2>
+<p>Danh sách trên thẻ <b class="ui">Nhánh</b> hiển thị đồ thị, thông điệp, tác giả, hash và ngày. Bấm vào một nhánh bên trái để xem lịch sử của nó, và dùng biểu tượng con mắt cạnh các nhánh khác để hiển thị cùng.</p>
+<ul>
+<li><strong>Tìm kiếm</strong>: nhấn <kbd>Ctrl</kbd>+<kbd>F</kbd>. Thu hẹp theo <b class="ui">Thông điệp</b>, <b class="ui">Tác giả</b> hoặc <b class="ui">Hash</b>, và di chuyển giữa các kết quả bằng <kbd>Enter</kbd> và <kbd>Shift</kbd>+<kbd>Enter</kbd>.</li>
+<li><strong>Chỉ cha đầu tiên</strong>: nút trên tiêu đề danh sách gập các commit vào qua merge và chỉ giữ dòng chính. Tiện khi merge làm đồ thị quá rộng.</li>
+<li><strong>Chi tiết</strong>: bấm vào một commit để xem <b class="ui">Thông tin</b> và <b class="ui">Thay đổi</b>. <b class="ui">Thay đổi</b> hiển thị mọi tệp đã đổi trong một lần cuộn. <b class="ui">Mở trong cửa sổ mới</b> giữ một commit trong cửa sổ riêng trong khi bạn xem commit khác.</li>
+<li><strong>Chuột phải</strong>: tạo nhánh và tag mới, cherry-pick, revert, reset, rebase, so sánh và xuất patch đều nằm ở đây.</li>
+<li><strong>Khôi phục tệp</strong>: chọn <b class="ui">Khôi phục phiên bản này</b> trên một tệp trong commit để chỉ đưa tệp đó về như lúc đó.</li>
+</ul>
+<h3 id="reset">Reset</h3>
+<p>Bấm chuột phải vào một commit và chọn <b class="ui">Reset về commit này</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Soft — Giữ mọi thay đổi (đã stage)</b></td>
+<td>Chỉ di chuyển nhánh. Tệp và stage giữ nguyên.</td>
+</tr>
+<tr>
+<td><b class="ui">Mixed — Giữ thay đổi (chưa stage)</b></td>
+<td>Di chuyển nhánh và bỏ stage tất cả. Tệp giữ nguyên.</td>
+</tr>
+<tr>
+<td><b class="ui">Hard — Bỏ mọi thay đổi</b></td>
+<td>Đưa cả tệp về khớp với commit. Thay đổi chưa commit sẽ mất; tệp mới chưa được theo dõi không bị đụng tới.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changes">Thay đổi và commit</h2>
+<p><a class="shot" href="img/vi/changes.png"><img src="img/vi/changes.png" alt="Màn hình thay đổi với tệp đã stage và tệp đã sửa, diff từng dòng và ô commit" loading="lazy" /></a></p>
+<p>Thẻ <b class="ui">Thay đổi</b> tách riêng tệp đã stage, tệp đã sửa và tệp xung đột. Thay đổi của tệp tự hiện ra; nếu có vẻ thiếu, nhấn <kbd>F5</kbd> để quét lại.</p>
+<h3 id="staging">Stage</h3>
+<ul>
+<li><strong>Tệp và thư mục</strong>: <b class="ui">Stage</b> và <b class="ui">Unstage</b> bằng các nút trong danh sách hoặc bằng chuột phải. Chọn nhiều mục bằng <kbd>Ctrl</kbd> hoặc <kbd>Shift</kbd> và bấm.</li>
+<li><strong>Ô đánh dấu</strong>: tệp được đánh dấu sẽ vào commit này dù bạn chưa stage. Tệp đã stage luôn được đánh dấu.</li>
+<li><strong>Từng dòng</strong>: bấm hoặc kéo trên các dòng trong diff, rồi stage hoặc bỏ riêng những dòng đó. <kbd>[</kbd> và <kbd>]</kbd> nhảy giữa các hunk.</li>
+<li><strong>Bỏ thay đổi</strong>: <b class="ui">Bỏ thay đổi</b> xóa các thay đổi trong tệp hoặc trong những dòng đã chọn. Bỏ một tệp mới sẽ xóa tệp đó.</li>
+<li><strong>Bỏ tất cả</strong>: nút thùng rác ở đầu danh sách tệp đã sửa bỏ mọi thay đổi chưa stage và xóa các tệp mới. <b class="ui">Nhánh</b> → <b class="ui">Bỏ tất cả thay đổi</b> đưa mọi thứ, kể cả phần đã stage, về HEAD nhưng giữ lại các tệp mới chưa được theo dõi.</li>
+</ul>
+<p>Diff có thể xem ở dạng <b class="ui">Xem hợp nhất</b> hoặc <b class="ui">Xem chia đôi</b>, ký tự thay đổi được tô sáng trong từng dòng. Ảnh được so sánh bằng <b class="ui">Trượt so sánh</b> và <b class="ui">Chồng mờ</b>. Tiêu đề diff cho biết bảng mã và kiểu xuống dòng của tệp; với tệp chưa stage, bấm vào nhãn đó để chuyển đổi.</p>
+<h3 id="commit">Commit</h3>
+<p>Nhập thông điệp vào ô phía dưới rồi bấm nút commit hoặc <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Các nhãn cạnh nút cho biết những gì sẽ được commit. Nếu không có gì được stage hay đánh dấu, mọi thứ sẽ được commit. Mũi tên trên nút có <b class="ui">Commit và Push</b> và <b class="ui">Commit và Đồng bộ</b>.</p>
+<p>Trong <b class="ui">Tùy chọn commit</b>:</p>
+<ul>
+<li><b class="ui">Đồng tác giả</b>: nhập tên và email để thêm dòng <code>Co-authored-by</code>, hoặc chọn từ <b class="ui">Người đóng góp gần đây</b>.</li>
+<li><b class="ui">Sign-off</b>, <b class="ui">Tác giả</b>, <b class="ui">Ngày</b></li>
+</ul>
+<p>Việc ký commit theo cấu hình Git của bạn (<code>commit.gpgsign</code>). Glance tự ký bằng khóa SSH không mã hóa; khóa GPG và khóa có cụm mật khẩu được giao cho Git.</p>
+<h3 id="amend">Amend và fixup</h3>
+<p>Bấm vào nhãn hash trong ô commit.</p>
+<ul>
+<li>Chọn commit cuối (HEAD) để amend. Thông điệp và tác giả được điền sẵn, vùng stage hiển thị kết quả sau amend.</li>
+<li>Chọn một commit cũ hơn để tạo commit fixup cho nó: <b class="ui">bỏ thông điệp</b>, <b class="ui">thay thông điệp</b> hoặc <b class="ui">gộp thông điệp</b>. Bạn cũng có thể bắt đầu từ menu chuột phải trong danh sách commit.</li>
+</ul>
+<p>Khi các commit fixup dồn lại, một thanh sẽ hiện phía trên danh sách commit. <b class="ui">Gộp</b> mở rebase tương tác với thứ tự đã điền sẵn.</p>
+<h3 id="onto">Commit vào nhánh khác</h3>
+<p>Chọn nhánh khác, hoặc <b class="ui">Commit vào nhánh mới</b>, từ nhãn nhánh trong ô commit. Chỉ các thay đổi đã stage được commit vào đó, không cần checkout. Nhánh hiện tại, tệp và stage của bạn không đổi. Nếu thay đổi sẽ gây xung đột thì không có gì được ghi.</p>
+<h2 id="branches">Nhánh và tag</h2>
+<p>Bấm đúp vào một nhánh, hoặc bấm chuột phải, để <b class="ui">Checkout</b>. Khi có thay đổi chưa commit, bạn chọn <b class="ui">Giữ nguyên</b>, <b class="ui">Stash</b>, <b class="ui">Stash rồi áp dụng lại</b> hoặc <b class="ui">Bỏ</b>. Checkout một nhánh remote sẽ tạo nhánh cục bộ theo dõi nó.</p>
+<ul>
+<li><strong>Tạo</strong>: <b class="ui">Nhánh</b> → <b class="ui">Nhánh mới</b>, hoặc bấm chuột phải vào commit hay nhánh.</li>
+<li><strong>Chuột phải</strong>: merge, rebase, so sánh, đổi tên, đặt upstream và xóa.</li>
+<li><strong>Xóa</strong>: bạn cũng có thể chọn nhánh rồi nhấn <kbd>Delete</kbd>. Nếu có commit chỉ tồn tại trên nhánh đó, bạn được báo số lượng và được hỏi lại. Không thể xóa nhánh đang checkout.</li>
+<li><strong>Tag</strong>: thêm thông điệp để tạo tag chú thích. Bấm chuột phải vào tag để push, checkout hoặc xóa.</li>
+<li><strong>Detached HEAD</strong>: checkout một tag hoặc commit sẽ hiện dấu báo, và không pull hay push được. Bấm <b class="ui">Tạo nhánh tại đây</b> để tạo nhánh, tránh mất commit.</li>
+</ul>
+<h2 id="remotes">Remote</h2>
+<p>Các nút <b class="ui">Fetch</b>, <b class="ui">Pull</b>, <b class="ui">Push</b> và <b class="ui">Đồng bộ</b> trên thanh công cụ mở cửa sổ kèm tùy chọn. Thêm remote bằng <b class="ui">Kho</b> → <b class="ui">Thêm remote</b>, và bấm chuột phải vào remote ở thanh bên để sửa hoặc gỡ.</p>
+<ul>
+<li><strong><b class="ui">Fetch</b></strong>: fetch nhiều remote cùng lúc và báo nhánh mới, tag và số commit. Nó cũng tự chạy mỗi 3 phút; đổi chu kỳ hoặc tắt trong <b class="ui">Cài đặt</b> → <b class="ui">Tính năng Git</b>. Fetch tự động không bao giờ xóa tag chưa push hay nhánh cục bộ.</li>
+<li><strong><b class="ui">Pull</b></strong>: chọn <b class="ui">Merge (chỉ FF)</b>, <b class="ui">Merge</b> hoặc <b class="ui">Rebase</b>. Nếu thay đổi chưa commit làm thao tác dừng lại, bạn được hỏi có muốn stash rồi thử lại không.</li>
+<li><strong><b class="ui">Push</b></strong>: tùy chọn đặt upstream và push tag. <b class="ui">Force</b> ghi đè lịch sử trên remote. <b class="ui">Force with lease</b> xuất hiện khi bạn đổi engine push sang Git CLI trong <b class="ui">Tính năng Git</b>.</li>
+<li><strong><b class="ui">Đồng bộ</b></strong>: pull rồi push trong một bước. Không bao giờ force push.</li>
+</ul>
+<p>Thao tác đang chạy hiện trên nút hoặc hàng nhánh tương ứng, và trên biểu tượng ở thanh tác vụ, kèm thanh tiến trình, khi cửa sổ bị thu nhỏ.</p>
+<h2 id="merge">Merge và giải quyết xung đột</h2>
+<p>Bấm chuột phải vào một nhánh để merge nó vào nhánh hiện tại. Nếu có xung đột, các tệp được liệt kê trên thẻ <b class="ui">Thay đổi</b>. Bấm vào một tệp để mở trình merge.</p>
+<p><a class="shot" href="img/vi/merge.png"><img src="img/vi/merge.png" alt="Trình merge hiển thị Ours, Theirs và kết quả" loading="lazy" /></a></p>
+<ol>
+<li>Di chuyển giữa các xung đột bằng <kbd>[</kbd> và <kbd>]</kbd>.</li>
+<li>Bấm <b class="ui">Dùng Ours</b> hoặc <b class="ui">Dùng Theirs</b>, hoặc tự sửa kết quả.</li>
+<li>Bấm <b class="ui">Giải quyết</b> để hoàn tất tệp. Với tệp nhị phân, hãy chọn giữ bên nào.</li>
+<li>Khi đã giải quyết hết, hãy commit. Trong lúc rebase, bấm <b class="ui">Tiếp tục</b>.</li>
+</ol>
+<p><b class="ui">Abort</b> đưa bạn về lại điểm bắt đầu. Chọn <b class="ui">Công cụ merge ngoài</b> trong <b class="ui">Cài đặt</b> → <b class="ui">Trình soạn thảo</b> để mở tệp bằng công cụ đó. Lựa chọn được lưu vào Git dưới dạng <code>merge.tool</code>.</p>
+<h3 id="forecast">Dự báo xung đột và radar</h3>
+<ul>
+<li><strong>Dự báo</strong>: <code>✓</code> cạnh một nhánh nghĩa là không có xung đột, <code>⚠</code> nghĩa là dự kiến có xung đột. Nó xét việc merge vào nhánh mặc định của remote, hoặc với nhánh có commit đang chờ nhận, xét việc pull từ upstream. Khi Glance không xác định được thì không hiện gì. Bấm vào dấu báo để xem các tệp trên thẻ <b class="ui">Review</b>.</li>
+<li><strong>Radar</strong>: nếu tệp bạn đang sửa cũng đã thay đổi trên một nhánh remote khác, danh sách <b class="ui">Thay đổi</b> và ô commit sẽ báo. Radar biết những gì lần fetch gần nhất mang về.</li>
+</ul>
+<p>Cả hai chỉ thông báo; không cái nào chặn thao tác.</p>
+<h2 id="rebase">Rebase</h2>
+<p>Bấm chuột phải vào một nhánh hoặc commit để rebase lên nó. Giải quyết xung đột như trên, rồi bấm <b class="ui">Tiếp tục</b>.</p>
+<h3 id="interactive">Rebase tương tác</h3>
+<p>Bấm chuột phải vào một commit và chọn <b class="ui">Rebase tương tác từ đây</b>, hoặc bấm chuột phải vào nhánh và chọn <b class="ui">Rebase tương tác</b>. Kéo một commit trong danh sách cũng mở nó.</p>
+<p><a class="shot" href="img/vi/rebase.png"><img src="img/vi/rebase.png" alt="Cửa sổ rebase tương tác với danh sách commit và hành động cho từng commit" loading="lazy" /></a></p>
+<p>Gán cho mỗi commit <b class="ui">pick</b>, <b class="ui">reword</b>, <b class="ui">squash</b>, <b class="ui">fixup</b> hoặc <b class="ui">drop</b>. Đổi thứ tự bằng cách kéo hàng hoặc dùng <kbd>Alt</kbd>+<kbd>↑</kbd> và <kbd>Alt</kbd>+<kbd>↓</kbd>, hoàn tác hoặc làm lại bằng <kbd>Ctrl</kbd>+<kbd>Z</kbd> và <kbd>Ctrl</kbd>+<kbd>Y</kbd>. <b class="ui">Bắt đầu rebase</b> áp dụng kế hoạch.</p>
+<p>Không dùng được cho commit đầu tiên của kho hoặc trong worktree liên kết. Commit merge không nằm trong danh sách và lịch sử trở thành một đường thẳng. Giới hạn là 1.000 commit. Nếu bạn sửa những commit đã push, bạn sẽ được cảnh báo là cần force push.</p>
+<h2 id="pick">Cherry-pick, revert và stash</h2>
+<h3 id="cherry-pick">Cherry-pick</h3>
+<p>Bấm chuột phải vào một commit để cherry-pick, hoặc lấy cả dải từ commit đã chọn đến commit này. Cửa sổ tùy chọn có <b class="ui">Áp dụng mà không commit</b>, <b class="ui">Ghi lại commit nguồn</b> và <b class="ui">Áp dụng lên</b>. Với commit merge, bạn còn phải chọn <b class="ui">Cha mainline</b>.</p>
+<p>Nếu một commit sẽ gây xung đột khi lấy riêng, bạn được báo trước và được xem các commit cũ hơn nên lấy kèm.</p>
+<h3 id="revert">Revert</h3>
+<p>Bấm chuột phải vào một commit để revert. Một commit mới sẽ hoàn lại thay đổi của nó và lịch sử được giữ nguyên.</p>
+<h3 id="stash">Stash</h3>
+<p>Nút <b class="ui">Stash</b> trên thanh công cụ cất tạm thay đổi, với tùy chọn <b class="ui">Loại trừ thay đổi chưa stage</b> và <b class="ui">Giữ thay đổi đã stage trong cây làm việc</b>. Bấm vào một stash ở thanh bên để xem và <b class="ui">Pop</b>, <b class="ui">Áp dụng</b> hoặc <b class="ui">Drop</b> nó. Nếu áp dụng bị xung đột, stash được giữ lại.</p>
+<h3 id="patch">Patch</h3>
+<p>Bấm chuột phải vào một commit và dùng <b class="ui">Xuất thành patch</b> để ghi tệp <code>.patch</code>. Áp dụng patch nhận được bằng <b class="ui">Kho</b> → <b class="ui">Áp dụng patch</b>. Chỉ tệp thay đổi, nên bạn tự stage và commit.</p>
+<h2 id="review">Review và so sánh</h2>
+<p>Thẻ <b class="ui">Review</b> hiển thị mọi thay đổi giữa hai điểm, lần lượt từng tệp.</p>
+<p><a class="shot" href="img/vi/review.png"><img src="img/vi/review.png" alt="Màn hình review với các nhãn khoảng ở trên cùng và diff của nhiều tệp" loading="lazy" /></a></p>
+<ul>
+<li>Chọn <b class="ui">Gốc</b> và <b class="ui">So sánh với</b> bằng các nhãn khoảng: nhánh, tag, commit gần đây hoặc <b class="ui">Cây làm việc</b>.</li>
+<li>Trong danh sách commit, giữ <kbd>Shift</kbd> và bấm vào commit thứ hai để xem những gì nằm giữa.</li>
+<li>Chọn so sánh trong menu chuột phải của nhánh, tag hoặc commit cũng mở màn hình này.</li>
+</ul>
+<p>Khi có hơn 10.000 tệp, chỉ 10.000 tệp đầu tiên được liệt kê.</p>
+<h2 id="files">Tệp, lịch sử và blame</h2>
+<p>Bấm vào một tệp trên thẻ <b class="ui">Trình duyệt tệp</b> để mở với tô màu cú pháp. Markdown chuyển giữa <b class="ui">Xem trước</b> và <b class="ui">Mã nguồn</b>, CSV và TSV giữa <b class="ui">Bảng</b> và <b class="ui">Mã nguồn</b>. <kbd>Ctrl</kbd>+<kbd>F</kbd> tìm trong tệp.</p>
+<p>Bấm chuột phải vào tệp để dùng:</p>
+<ul>
+<li><b class="ui">Lịch sử tệp</b>: các commit đã thay đổi tệp</li>
+<li><b class="ui">Blame</b>: commit cuối cùng thay đổi từng dòng. Bấm chuột phải vào một dòng và chọn <b class="ui">Blame lại tại commit này</b> để lùi xa hơn.</li>
+</ul>
+<p>Mở Blame từ danh sách <b class="ui">Thay đổi</b> thì các dòng chưa commit cũng được đánh dấu.</p>
+<h2 id="timeline">Quay lại bằng dòng thời gian</h2>
+<p>Thẻ <b class="ui">Dòng thời gian</b> hiển thị reflog của kho theo thứ tự thời gian: mọi commit, checkout, reset, rebase và những lần HEAD di chuyển khác, kể cả những lần thực hiện bằng công cụ khác.</p>
+<p><a class="shot" href="img/vi/timeline.png"><img src="img/vi/timeline.png" alt="Màn hình dòng thời gian với các mục theo thời gian và nút khôi phục" loading="lazy" /></a></p>
+<p>Chọn một mục, rồi:</p>
+<ul>
+<li><b class="ui">Nhánh mới từ thời điểm này</b>: giữ thời điểm đó thành một nhánh mà không đổi gì khác. Khi tìm commit bị mất, hãy thử cách này trước.</li>
+<li><b class="ui">Cherry-pick commit này vào nhánh hiện tại</b></li>
+<li><b class="ui">Reset nhánh hiện tại về thời điểm này</b>: là reset hard. Nó không chạy khi các tệp được theo dõi còn thay đổi chưa commit. Nút <b class="ui">Hoàn tác</b> hoàn tác lần reset vừa thực hiện.</li>
+</ul>
+<p>Những thay đổi chưa từng commit không nằm trong reflog và không thể lấy lại bằng cách này.</p>
+<h2 id="forge">PR/MR GitHub và GitLab</h2>
+<h3 id="login">Đăng nhập</h3>
+<p>Vào <b class="ui">Cài đặt</b> → <b class="ui">Tích hợp</b> và bấm <b class="ui">Thêm tài khoản</b>.</p>
+<ul>
+<li><strong>GitHub</strong>: <b class="ui">Đăng nhập bằng mã trên trình duyệt</b> hoặc <b class="ui">Personal access token</b></li>
+<li><strong>GitLab</strong>: <b class="ui">Đăng nhập qua trình duyệt</b> hoặc <b class="ui">Personal access token</b></li>
+</ul>
+<p>Với GitHub Enterprise hoặc GitLab tự quản lý, hãy nhập địa chỉ và Glance sẽ nhận ra đó là loại nào. Bạn có thể thêm nhiều tài khoản, mỗi kho nhớ tài khoản bạn đã chọn. Token được lưu trong kho thông tin đăng nhập của Windows.</p>
+<h3 id="pr">Review và merge</h3>
+<p>Bấm vào một mục trong danh sách trên thẻ PR/MR. Các thẻ của nó là <b class="ui">Review</b>, <b class="ui">Hoạt động</b>, <b class="ui">Commit</b>, <b class="ui">Kiểm tra</b> và <b class="ui">Tệp thay đổi</b>.</p>
+<ul>
+<li><strong>Bình luận dòng</strong>: bình luận trên một dòng trong <b class="ui">Tệp thay đổi</b>, trả lời trong chuỗi thảo luận và đổi trạng thái đã giải quyết.</li>
+<li><strong>Gửi review</strong>: <b class="ui">Phê duyệt</b>, <b class="ui">Yêu cầu thay đổi</b> hoặc <b class="ui">Bình luận</b>. Bạn có những lựa chọn nào tùy thuộc vào dịch vụ.</li>
+<li><strong>Tạo</strong>: bấm <code>+</code> phía trên danh sách. Nhánh nguồn và nhánh đích được điền sẵn.</li>
+<li><strong>Merge</strong>: bấm <b class="ui">Merge</b> và chọn phương thức. Bạn cũng có thể chọn <b class="ui">Xóa nhánh nguồn</b>.</li>
+<li><strong>Bị tụt hậu</strong>: xuất hiện nút <b class="ui">Cập nhật nhánh</b> hoặc <b class="ui">Rebase</b>.</li>
+</ul>
+<p>Danh sách tự làm mới. Đổi chu kỳ hoặc tắt bằng <b class="ui">Chu kỳ làm mới</b> trong <b class="ui">Tích hợp</b>.</p>
+<h3 id="notifications">Thông báo</h3>
+<p>Lượt nhắc đến bạn và yêu cầu review xuất hiện trong <b class="ui">Thông báo</b> và dưới dạng thông báo Windows. Glance kiểm tra mỗi 5 phút.</p>
+<h2 id="ai">Review AI và tác vụ AI</h2>
+<p>Với các tính năng này, Glance chạy CLI <strong>Claude Code</strong> hoặc <strong>Codex</strong> mà bạn đã cài và đăng nhập trên máy. Lượng sử dụng và chi phí tính vào tài khoản của CLI đó. Chọn CLI và mô hình trong <b class="ui">Cài đặt</b> → <b class="ui">Tích hợp</b>. Bước hiện thực của tác vụ AI cần Claude Code.</p>
+<p><strong>Những gì rời khỏi máy bạn</strong>: diff cần review, các tệp trong kho mà AI đọc, chỉ dẫn của bạn và hướng dẫn review được gửi qua CLI bạn chọn đến Anthropic hoặc OpenAI. Khi review PR/MR, token GitHub hoặc GitLab mà bạn kết nối với Glance được chuyển cho lượt chạy đó để nó đọc được yêu cầu. Với mã nguồn của công ty, hãy kiểm tra xem bạn có được phép gửi đi không.</p>
+<h3 id="ai-review">Review AI</h3>
+<p>Bấm <b class="ui">Review AI</b> trên thẻ <b class="ui">Review</b> hoặc trên một PR/MR. Bạn nhận được danh sách nhận xét, mỗi nhận xét có mức độ nghiêm trọng. Hãy sửa, loại bỏ những gì không muốn và chỉ đăng những mục đã chọn. Nếu đặt <b class="ui">Đăng trực tiếp</b> trong cài đặt, kết quả được đăng mà không hỏi. Review tự động theo dõi PR/MR mới hoặc yêu cầu review ở những kho bạn bật.</p>
+<p>Không thể ngăn Codex đọc tệp bên ngoài kho. Hãy dùng Claude cho các PR/MR bạn không tin cậy.</p>
+<h3 id="ai-tasks">Tác vụ AI</h3>
+<p>Bấm <b class="ui">Tác vụ mới</b> trên thẻ <b class="ui">Tác vụ AI</b>. Tự viết nội dung hoặc đính kèm liên kết issue Jira.</p>
+<ol>
+<li>AI đề xuất kế hoạch. Đọc rồi bấm <b class="ui">Phê duyệt</b>.</li>
+<li>AI sửa tệp, trong worktree mới hoặc worktree bạn đã có. Bạn có thể thêm chỉ dẫn trong khung chat.</li>
+<li>Kiểm tra các tệp đã đổi, rồi commit hoặc hoàn tác chúng. Không có gì tự được commit.</li>
+<li>Chạy lệnh build và test của bạn, và để AI tự review công việc của nó.</li>
+<li>Sau khi bạn xác nhận, Glance push và mở PR/MR.</li>
+</ol>
+<p>Bước kiểm tra chạy mã do AI viết trên máy của bạn. Hãy xem trước những gì đã thay đổi.</p>
+<h2 id="lfs">Git LFS</h2>
+<p>Hỗ trợ LFS được tích hợp sẵn, nên bạn không cần cài <code>git-lfs</code>. Nó hoạt động ở bất cứ đâu <code>.gitattributes</code> khai báo <code>filter=lfs</code>. Để <code>git-lfs</code> đảm nhận việc tải xuống, hãy đổi trong <b class="ui">Tính năng Git</b>.</p>
+<ul>
+<li><strong>Khóa tệp</strong>: bấm chuột phải vào tệp để <b class="ui">Khóa</b> và <b class="ui">Mở khóa</b>. <b class="ui">Chỉ tệp bị khóa</b> chỉ liệt kê các tệp bị khóa.</li>
+<li><strong>Tệp lớn chưa được LFS theo dõi</strong>: tệp nhị phân mới có dung lượng lớn sẽ có dấu <code>LFS?</code>. Bấm chuột phải và chọn <b class="ui">Chuyển sang LFS</b>.</li>
+<li><strong>Khôi phục</strong>: tìm và khôi phục các tệp còn ở dạng con trỏ bằng <b class="ui">LFS</b> → <b class="ui">Kiểm tra &amp; khôi phục</b> trên menu trên cùng.</li>
+<li><strong>Dung lượng đĩa</strong>: <b class="ui">LFS</b> → <b class="ui">Lưu trữ</b> chia dung lượng mà tệp LFS cục bộ chiếm thành <b class="ui">Đang dùng</b> (commit hiện tại), <b class="ui">Được giữ</b> (nhánh và tag), <b class="ui">Phiên bản cũ</b> (lịch sử cũ hơn) và <b class="ui">Mồ côi</b> (không dùng ở đâu). Nút <b class="ui">Dọn dẹp</b> xóa các tệp thuộc nhóm <b class="ui">Mồ côi</b>. Nhóm <b class="ui">Phiên bản cũ</b> chỉ bị xóa khi bạn bật tùy chọn đó, và chỉ khi remote đang có chúng. Tệp đã xóa không vào Thùng rác, nên hãy kiểm tra danh sách trước khi tiếp tục.</li>
+</ul>
+<p>Khởi tạo và cập nhật submodule từ thanh bên, và thêm submodule bằng <b class="ui">Kho</b> → <b class="ui">Thêm submodule</b>.</p>
+<h2 id="ssh">SSH và ký</h2>
+<p>Quản lý trong <b class="ui">Cài đặt</b> → <b class="ui">Khóa SSH</b>.</p>
+<ol>
+<li>Bấm <b class="ui">+ Tạo khóa</b> để tạo khóa. Nên dùng Ed25519.</li>
+<li>Thêm khóa công khai vào GitHub hoặc GitLab.</li>
+<li>Để dùng khóa khác nhau cho từng máy chủ, bấm <b class="ui">+ Thêm máy chủ</b>. Thao tác này sửa trực tiếp <code>~/.ssh/config</code> và không đụng tới các mục khác.</li>
+</ol>
+<p>Lần đầu kết nối đến một máy chủ, bạn được xem khóa máy chủ và được hỏi có tin cậy không. Nếu khóa khác với khóa đã lưu, bạn sẽ thấy dấu vân tay cũ và mới. Đừng tin cậy cho đến khi đã xác nhận với quản trị viên.</p>
+<h2 id="large">Kho lớn</h2>
+<ul>
+<li>Danh sách commit chỉ vẽ phần đang hiển thị, và khi tệp thay đổi chỉ quét lại phần đã đổi.</li>
+<li>Ở những kho rất lớn, chẳng hạn có index trên 100 MB, pull, merge và các thao tác tương tự được giao cho Git CLI để tiết kiệm bộ nhớ. Log thao tác ghi lại điều này trong một dòng.</li>
+<li>Nếu <b class="ui">Đề xuất cho kho rất lớn</b> xuất hiện trong <b class="ui">Git Config</b>, hãy đọc rồi bấm <b class="ui">Áp dụng</b>.</li>
+<li>Nếu một thao tác mất nhiều phút do Windows Defender, bạn sẽ được báo. Với thư mục kho bạn tin cậy, bạn có thể thêm loại trừ trong Bảo mật Windows.</li>
+</ul>
+<h2 id="settings">Cài đặt và cập nhật</h2>
+<p><a class="shot" href="img/vi/settings.png"><img src="img/vi/settings.png" alt="Màn hình cài đặt với các mục phân loại bên trái và tùy chọn bên phải" loading="lazy" /></a></p>
+<p>Nhấn <kbd>Ctrl</kbd>+<kbd>,</kbd> để mở cài đặt.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phân loại</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Git Config</b></td>
+<td>Cấu hình Git như <code>user.name</code> và <code>user.email</code>, toàn cục hoặc theo kho</td>
+</tr>
+<tr>
+<td><b class="ui">Tính năng Git</b></td>
+<td>Tệp thực thi Git, engine theo tính năng, tự động fetch, mặc định của pull</td>
+</tr>
+<tr>
+<td><b class="ui">Ngôn ngữ &amp; thuật ngữ</b></td>
+<td>Ngôn ngữ và cách hiển thị thuật ngữ Git</td>
+</tr>
+<tr>
+<td><b class="ui">Giao diện</b></td>
+<td>Chủ đề, tỷ lệ, phông và cỡ chữ mã, định dạng ngày, hiệu ứng</td>
+</tr>
+<tr>
+<td><b class="ui">Trình soạn thảo</b></td>
+<td>Thuật toán diff, công cụ diff và merge ngoài</td>
+</tr>
+<tr>
+<td><b class="ui">Cập nhật</b></td>
+<td>Kiểm tra cập nhật và kênh</td>
+</tr>
+<tr>
+<td><b class="ui">Khóa SSH</b></td>
+<td>Khóa SSH và máy chủ</td>
+</tr>
+<tr>
+<td><b class="ui">Tích hợp</b></td>
+<td>Tài khoản GitHub và GitLab, kết nối Jira, AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trong tiếng Hàn và tiếng Nhật, một vài thuật ngữ Git (Fetch, Blame) ban đầu để bằng tiếng Anh. Bạn có thể đổi từng thuật ngữ trong <b class="ui">Ngôn ngữ &amp; thuật ngữ</b>.</p>
+<p>Khi ứng dụng báo có bản cập nhật, hãy tải về rồi bấm <b class="ui">Cài đặt &amp; khởi động lại</b>. Để tự kiểm tra, dùng <b class="ui">Trợ giúp</b> → <b class="ui">Kiểm tra cập nhật</b>. Kênh mặc định là Stable; bật <b class="ui">Kiểm tra cả cập nhật kênh Preview</b> để nhận thêm các bản Preview.</p>
+<h2 id="shortcuts">Phím tắt</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phím</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Tìm và chạy lệnh</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Tìm commit, hoặc tìm trong tệp đang xem</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+<td>Cài đặt</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td>Thu gọn hoặc mở rộng thanh bên</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>`</kbd></td>
+<td>Mở hoặc đóng terminal</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Quét lại thay đổi</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Xóa nhánh đã chọn</td>
+</tr>
+<tr>
+<td><kbd>[</kbd> <kbd>]</kbd></td>
+<td>Hunk trước hoặc sau; xung đột trước hoặc sau trong trình merge</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+<td>Commit; gửi, trong ô tác vụ AI</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Đóng cửa sổ và menu</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Di chuyển commit trong rebase tương tác</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Hoàn tác và làm lại trong rebase tương tác</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Sao chép và dán trong terminal</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trouble">Khắc phục sự cố</h2>
+<p><strong>Một tệp đã đổi không hiện ra.</strong> Nhấn <kbd>F5</kbd>. Nếu chỉ thiếu tệp mới, hãy kiểm tra xem cấu hình Git <code>status.showUntrackedFiles</code> có đang là <code>no</code> không. Khi đó màn hình <b class="ui">Thay đổi</b> sẽ báo.</p>
+<p><strong>Remote hoặc cài đặt của kho dường như đã biến mất.</strong> Nếu thư mục kho thuộc một tài khoản Windows khác, cấu hình kho không được đọc và hiện <b class="ui">Cấu hình kho bị bỏ qua (thuộc người dùng khác)</b>. Hãy kiểm tra ai là chủ sở hữu thư mục.</p>
+<p><strong>Cửa sổ <b class="ui">Sửa index</b> xuất hiện.</strong> Thông tin index của Git bị hỏng. <b class="ui">Sửa ngay</b> kiểm tra nội dung tệp và chỉ ghi lại index. Tệp HEAD bị hỏng cũng mở cửa sổ sửa chữa.</p>
+<p><strong>Bạn reset quá xa hoặc đã xóa một nhánh.</strong> Tìm thời điểm đó trong <a href="#timeline">dòng thời gian</a> và tạo nhánh từ đó.</p>
+<p><strong>Ứng dụng đóng bất ngờ.</strong> Lần khởi động sau, bạn được hỏi có muốn gửi thông tin chẩn đoán không (bản Stable và Preview).</p>
+<p><strong>Để báo lỗi</strong>, dùng <b class="ui">Trợ giúp</b> → <b class="ui">Báo lỗi</b>. Không cần tài khoản GitHub. Viết tiêu đề và mô tả; bạn có thể xem trước <b class="ui">Kèm log gần đây</b> và <b class="ui">Kèm ảnh chụp cửa sổ hiện tại</b>, hoặc tắt chúng. Để trao đổi công khai, hãy mở một <a href="https://github.com/onmcore/glance-releases/issues/new">issue</a> hoặc <a href="https://github.com/onmcore/glance-releases/discussions">discussion</a>.</p>
+<h2 id="privacy">Quyền riêng tư</h2>
+<p>Dùng Glance không cần tài khoản, và không có số liệu sử dụng nào được thu thập. Cài đặt và danh sách kho nằm trên máy của bạn. Glance dùng mạng trong các trường hợp sau.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Khi nào</th>
+<th>Gửi đến đâu, gửi gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm tra cập nhật</td>
+<td>Máy chủ Glance: phiên bản hiện tại, hệ điều hành, loại CPU</td>
+</tr>
+<tr>
+<td>Trang cập nhật trong cài đặt</td>
+<td>Tra phiên bản Git mới nhất trên GitHub</td>
+</tr>
+<tr>
+<td>Hiển thị ảnh tác giả</td>
+<td>Mã băm (hash) của email đến Gravatar. Nếu đã kết nối tài khoản, GitHub hoặc GitLab cũng được hỏi</td>
+</tr>
+<tr>
+<td>fetch, pull, push, LFS</td>
+<td>Các remote bạn đã thiết lập</td>
+</tr>
+<tr>
+<td>Khi đã kết nối tài khoản</td>
+<td>GitHub hoặc GitLab, để đọc và viết PR/MR và kiểm tra thông báo</td>
+</tr>
+<tr>
+<td>Ảnh trong mô tả PR và Markdown</td>
+<td>Địa chỉ mà ảnh trỏ tới</td>
+</tr>
+<tr>
+<td>Tính năng AI</td>
+<td>Anthropic hoặc OpenAI qua CLI bạn chọn. Nếu đã kết nối Jira, issue được tải về</td>
+</tr>
+<tr>
+<td>Báo cáo sự cố</td>
+<td>Sentry (Hoa Kỳ), chỉ khi bạn bấm gửi trong cửa sổ</td>
+</tr>
+<tr>
+<td>Báo cáo lỗi</td>
+<td>Một kho GitHub riêng tư, chỉ khi bạn gửi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Báo cáo sự cố có thể chứa lỗi, phiên bản hệ điều hành và ứng dụng, mã định danh thiết bị giả danh, cùng đường dẫn tệp hoặc tên nhánh. Tên người dùng Windows của bạn được loại bỏ. Bạn xem được nội dung trước khi gửi. Để biết chi tiết, hãy đọc <a href="https://github.com/onmcore/glance-releases/blob/main/PRIVACY.md">chính sách quyền riêng tư</a>.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("glance-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

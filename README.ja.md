@@ -16,18 +16,18 @@ Glance は一つの執着を持って一から作られた Git GUI です：**�
 
 Glance は**今すぐ個人・商用問わず完全に無料**で使えます — 試用期限なし、機能ロックなし、アカウント登録不要。（将来のバージョンで有料の商用ライセンスを導入予定ですが、すでに入手したバージョンには影響しません。）
 
-一人で開発しています — 本業は C++ ゲーム開発ですが、このプロジェクトでは Rust、Tauri、Solid.js を学びながら、AI ペアリングを活用して開発しています。
+一人で開発しています — 本業は C++ ゲーム開発ですが、このプロジェクトでは Rust を学びながら、AI ペアリングを活用して開発しています。
 
 ### ハイライト
 
-- **他のツールが遅くなる場面で高速** — エンタープライズ規模のモノレポで即座に応答 — [実際に見てみる](docs/manual/performance.ja.md)
+- **他のツールが遅くなる場面で高速** — エンタープライズ規模のモノレポで即座に応答 — [実際に見てみる](https://onmcore.github.io/glance-releases/manual/ja.html#large)
 - **軽いメモリフットプリント** — ギガバイト級の使用量ではありません
-- **Tauri ランタイム** — 小さいインストーラ、Electron 並みのフットプリントではなく、Windows タスクバーの進行状況表示など、ネイティブなディテールまで
+- **ネイティブアプリ** — Rust 製。組み込みブラウザを使わず GPU で直接描画し、Windows タスクバーの進行状況表示など、ネイティブなディテールまで
 - **完全な Git ワークフロー** — branch、merge、rebase、stash、cherry-pick、blame、履歴可視化
-- **組み込みの競合解決** — merge・rebase・cherry-pick 中の競合に対応する、ビジュアルな 3-way [マージエディタ](docs/manual/workflows.ja.md#競合を解決)
-- **Interactive Rebase、ターミナル不要** — 履歴ログでドラッグして並べ替え・squash、または専用エディタで pick/reword/fixup/drop; [Interactive Rebase](docs/manual/workflows.ja.md#interactive-rebase) を参照
-- **ネイティブな Worktree（タブ形式）** — 現在のブランチに影響を与えずに別のブランチを独立したフォルダにチェックアウトでき、メニューをもぐることなくタブストリップで切り替え可能 — [Worktrees](docs/manual/workflows.ja.md#ワークツリー) を参照
-- **ネイティブな Git LFS（ファイルロック機能付き）** — 純 Rust クライアント、外部の `git-lfs` バイナリ不要 — ファイル単位ではなくバッチ処理でダウンロードしてインラインプレビューもサポート、さらに組み込みファイルロック機能と、容量がどこに消えたか一目でわかる[ストレージ分析・ワンクリック整理](docs/manual/workflows.ja.md#lfs-ストレージ整理)も付属（ほとんどの Git GUI はロックも整理も CLI に任せている） — [Git LFS](docs/manual/workflows.ja.md#ファイルを探索) を参照
+- **組み込みの競合解決** — merge・rebase・cherry-pick 中の競合に対応する、ビジュアルな 3-way [マージエディタ](https://onmcore.github.io/glance-releases/manual/ja.html#merge)
+- **Interactive Rebase、ターミナル不要** — 履歴ログでドラッグして並べ替え・squash、または専用エディタで pick/reword/fixup/drop; [Interactive Rebase](https://onmcore.github.io/glance-releases/manual/ja.html#interactive) を参照
+- **ネイティブな Worktree（タブ形式）** — 現在のブランチに影響を与えずに別のブランチを独立したフォルダにチェックアウトでき、メニューをもぐることなくタブストリップで切り替え可能 — [Worktrees](https://onmcore.github.io/glance-releases/manual/ja.html#window) を参照
+- **ネイティブな Git LFS（ファイルロック機能付き）** — 純 Rust クライアント、外部の `git-lfs` バイナリ不要 — ファイル単位ではなくバッチ処理でダウンロードしてインラインプレビューもサポート、さらに組み込みファイルロック機能と、容量がどこに消えたか一目でわかる[ストレージ分析・ワンクリック整理](https://onmcore.github.io/glance-releases/manual/ja.html#lfs)も付属（ほとんどの Git GUI はロックも整理も CLI に任せている） — [Git LFS](https://onmcore.github.io/glance-releases/manual/ja.html#files) を参照
 
 ### こんな人向け
 
@@ -50,7 +50,7 @@ Glance は**今すぐ個人・商用問わず完全に無料**で使えます �
 
 ## マニュアル
 
-Glance が初めてですか？ [マニュアル](docs/manual/README.ja.md) では、始め方、コアワークフロー、キーボードショートカット、トラブルシューティングを扱っています。
+Glance が初めてですか？ [マニュアル](https://onmcore.github.io/glance-releases/manual/ja.html) では、始め方、コアワークフロー、キーボードショートカット、トラブルシューティングを扱っています。
 
 ## Glance を支援する
 
