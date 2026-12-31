@@ -15,6 +15,66 @@ Release notes management (Model A — single file):
 
 ## [Unreleased]
 
+## [0.90.8] - 2027-01-01
+
+### Added
+- 18 display languages. New: Simplified and Traditional Chinese, French,
+  Spanish, Italian, Brazilian Portuguese, Dutch, Polish, Czech, Russian,
+  Ukrainian, Turkish, Vietnamese and Indonesian
+- A new manual with screenshots in all 18 languages:
+  https://onmcore.github.io/glance-releases/manual/
+- Skip a commit when a revert stops on a conflict
+- Deleting a branch now tells you how many commits exist only on that branch
+- Glance asks before aborting a merge, rebase, cherry-pick or revert, before
+  dropping a stash, and before undoing a step in the timeline
+- A warning that shows the old and new fingerprints when an SSH server's key
+  has changed
+- GitHub Sponsors in the Donate menu
+
+### Changed
+- Glance now draws its own interface natively instead of running a browser
+  engine (WebView2) inside the app, so it uses much less memory. Your
+  repositories, settings and connected accounts carry over
+- Auto fetch only cleans up remote-tracking branches. Tags you have not pushed
+  and local branches are kept
+- The Fetch dialog cleans up branches only by default
+- Crash reports contain only the text shown in the dialog and no longer
+  include your PC name
+
+### Fixed
+- Edits made within the same second as staging could look unchanged and be
+  overwritten by a checkout or merge
+- Merges in rare cases combined overlapping changes that git reports as a
+  conflict
+- Actions confirmed after switching repositories, such as discard, hard reset
+  and branch deletion, could run in the wrong repository
+- Resolving a conflict right after switching files could save the wrong
+  content. An external merge tool that closed without saving no longer counts
+  as resolved
+- Pushing with an empty branch name through the Git CLI could delete the remote
+  branch
+- Undoing a whole AI task no longer discards your own edits without asking
+- Auto review could post comments to a pull request while showing "draft"
+- Saving SSH hosts or Git settings could change or remove unrelated lines
+- Conflicts while reapplying a stash after a checkout are now reported
+- Cherry-picks and reverts of several commits started outside Glance continue
+  through the remaining commits
+- Canceling a clone removes the partial folder
+- Renamed files show under their new name with only the lines that changed, and
+  restoring them no longer deletes the file
+- Files in legacy encodings such as EUC-KR show readable text in diffs, and
+  changed lines are no longer hidden or lost when you discard single lines
+- Conflicts in files that are not UTF-8 no longer save garbled text
+- Changes made outside Glance show up in every open worktree
+- The terminal tells you when the shell has exited
+- Long dates are no longer cut off in commit lists
+- Local folder remotes are no longer shown as SSH
+- LFS checks that were canceled or failed no longer report "clean"
+- The conflict forecast updates when you change the diff algorithm
+
+### Security
+- Updated third-party dependencies
+
 ## [0.90.7] - 2026-12-23
 
 ### Added
